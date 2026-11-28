@@ -185,7 +185,7 @@ function drawAgrafFx() {
       for (const o of [-12, 12]) { ctx.beginPath(); ctx.moveTo(56, o); ctx.lineTo(AGRAF.len, o); ctx.stroke(); }   // deux rails de pointillés, comme une agrafe vue de dessus
       ctx.restore();
     }
-    if (e.pin > 0 && !(e.datee > 0)) drawStaple(e.x, e.y - e.r * 0.2, e.pinA + Math.PI / 2, Math.max(18, e.r * 1.2), Math.min(1, e.pin * 3));
+    if (e.pin > 0 && !(e.datee > 0) && !(e.tieUntil > G.t)) drawStaple(e.x, e.y - e.r * 0.2, e.pinA + Math.PI / 2, Math.max(18, e.r * 1.2), Math.min(1, e.pin * 3));
   }
   for (const b of G.ebul) if (b.agrafe) drawStaple(b.x, b.y, b.a, 18, 1);
 }

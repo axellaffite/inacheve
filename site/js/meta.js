@@ -5,7 +5,7 @@
 /* =====================================================================
    MÉTA : à mettre à jour à CHAQUE itération (lu par tools/record.mjs)
    ===================================================================== */
-const GAME_META = { iteration: 36, date: '2026-11-27', title: 'Le cahier de sciences', chapter: 'XIX', chapterName: 'Le cahier de sciences' };
+const GAME_META = { iteration: 37, date: '2026-11-27', title: 'Le scoubidou', chapter: 'XIX', chapterName: 'Le cahier de sciences' };
 const JOURNAL = [
   { iteration: 1, date: '2026-10-09', title: 'Le premier brouillon',
     notes: [
@@ -290,6 +290,13 @@ const JOURNAL = [
       "Trois arrosages : une racine, deux feuilles… et le haricot magique pousse jusqu’au ciel. Ses lianes fouettent les ratures autour de lui, avec un cœur et un bon point pour toi.",
       "De nouvelles ratures : le têtard, qui frétille et, si on le laisse grandir, devient une grenouille qui saute là où tu vas ; et le pissenlit, qui souffle ses aigrettes en éventail, même quand on le biffe.",
       "À 3:00, la Grande Loupe se penche sur la page. Sous son verre, tout est vraiment grossi ! Elle concentre le soleil en un point qui brûle, grossit les ratures qu’elle regarde et lance des reflets. Une petite chanson de printemps, avec ses oiseaux, accompagne la page."
+    ] },
+  { iteration: 37, date: '2026-11-27', title: 'Le scoubidou', notes: [
+      "Sur toutes les pages, vers 1:05, un paquet de fils de scoubidou tombe à côté de toi : deux couleurs de plastique, comme ceux qu’on tresse à la récré.",
+      "Ramasse-les : un long fil tressé se déroule derrière toi, partout où tu passes. Une rature qui te touche l’emmêle : il perd du temps, et son vieux bout casse !",
+      "Cours en rond : quand ton fil se recroise, la boucle se ferme et serre tout ce qu’elle entoure. Les ratures prises dans le nœud restent ficelées un moment, et plus elles sont nombreuses, plus elles prennent cher.",
+      "Trois nœuds pleins, et le scoubidou est fini : il claque tout autour de toi et balaie la page. Un cœur et un bon point en prime.",
+      "Le devoir du jour a un nouveau coup de pouce, « Fils de scoubidou », qui les fait tomber dès 0:15. Ton voisin de table en voudrait bien un pour son cartable."
     ] }
 ];
 window.GAME_META = GAME_META;

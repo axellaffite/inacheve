@@ -102,15 +102,18 @@ async function load(seed) {
 // à la main, le pilote le remplit sous le petit nuage de pluie et arrose le haricot dans son bocal ; une racine, deux feuilles, et
 // le haricot magique pousse jusqu'au ciel et fouette les ratures. Les têtards, les grenouilles et les pissenlits vers 1:10, puis
 // la Grande Loupe à 3:00 : sous son verre, la page est vraiment grossie.
+// Montage (itération 37, « Le scoubidou ») : sur la portée (chapitre II), des fils de scoubidou tombent à côté de la goutte.
+// Le pilote les ramasse : un fil tressé le suit. Il court en rond, le fil se recroise et la boucle serre les ratures, qui restent
+// ficelées. Trois nœuds, et le scoubidou fini claque tout autour de lui. Puis au carnet de correspondance (chapitre XIII), un
+// deuxième scoubidou, et le Grand Tampon à 3:00.
 const STEPS = [
-  { act: () => { const c = window.__cap; c.voisin(0); c.debloque(19); c.bureau(19); }, cap: ['Un treizième cahier arrive sur le bureau : le cahier de sciences'], play: 3.4 },
-  { act: () => { const c = window.__cap; c.start(19); c.skip(4); c.haricot(0, 0); }, cap: ['L’expérience du jour : un haricot dans le coton'], play: 5 },
-  { cap: ['Remplis l’arrosoir sous le petit nuage, puis arrose le bocal'], play: 6, need: r => r.haStage >= 1 },
-  { act: () => { window.__cap.haricot(2, 1); }, cap: ['Une racine, deux feuilles… un dernier arrosage !'], play: 4.5, need: r => r.haVivant === 1 },
-  { cap: ['Le haricot magique pousse jusqu’au ciel, et ses lianes fouettent les ratures'], play: 6.5 },
-  { skip: 34, cap: ['Le têtard grandit… et devient une grenouille qui saute', 'Le pissenlit souffle ses aigrettes en éventail'], play: 7 }
+  { act: () => { const c = window.__cap; c.voisin(0); c.start(2); c.skip(38); c.scoubidou(0); }, cap: ['Sur toutes les pages, des fils de scoubidou tombent à côté de toi'], play: 4 },
+  { cap: ['Ramasse-les : un long fil se tresse derrière toi'], play: 4.5, need: r => r.scoub === 1 },
+  { cap: ['Cours en rond : quand le fil se recroise, la boucle serre les ratures !'], play: 7, need: r => r.scoubKnots >= 1 || r.scoubs >= 1 },
+  { cap: ['Les ratures prises dans le nœud restent ficelées', 'Trois nœuds, et le scoubidou fini claque tout autour de toi'], play: 9, need: r => r.scoubs >= 1 },
+  { act: () => { const c = window.__cap; c.start(13); c.skip(38); c.scoubidou(1); }, cap: ['Au carnet de correspondance, d’autres fils… et d’autres nœuds'], play: 9, need: r => r.scoubs >= 1 || r.scoubKnots >= 2 }
 ];
-const BOSS_AT = 180, BOSS_FILM = 22;   // la Grande Loupe arrive à 3:00 ; secondes de combat filmées au plus (la suite est sautée)
+const BOSS_AT = 180, BOSS_FILM = 22;   // le Grand Tampon arrive à 3:00 ; secondes de combat filmées au plus (la suite est sautée)
 const argOf = (st, s) => st.arg ? st.arg(s) : undefined;
 // Joue tout le montage en accéléré (sans filmer) pour savoir comment se termine la partie avec la graine s
 async function simulate(s) {
@@ -123,14 +126,14 @@ async function simulate(s) {
   const r = await page.evaluate(() => { for (let i = 0; i < 320; i++) { window.__cap.skip(1); const r = window.__cap.state(); if (r.state === 'victory' || r.state === 'gameover') return r; } return window.__cap.state(); });
   return { ...r, ok };
 }
-// une bonne graine : le haricot magique pousse à l'écran, puis la Grande Loupe tombe avant la fin du tournage
-const good = r => r.ok && r.state === 'victory' && r.chapter === 19 && r.t <= BOSS_AT + 75;
+// une bonne graine : le scoubidou se finit à l'écran, puis le Grand Tampon tombe avant la fin du tournage
+const good = r => r.ok && r.state === 'victory' && r.chapter === 13 && r.t <= BOSS_AT + 75;
 let SEED = SEED_ARG ? parseInt(SEED_ARG, 10) : null;
 if (SEED === null && !SMOKE) {
   let best = null;
   for (const s of [42, 7, 5, 99, 3, 11, 23, 64, 1, 8, 13, 21]) {
     const r = await simulate(s);
-    console.log(`graine ${s} : ${r.state} à ${r.t.toFixed(0)} s (chapitre ${r.chapter}, niveau ${r.level}, ${r.hp} cœur(s), ${r.haricots} haricot(s) magique(s), ${r.haKills} ratures fouettées, ${r.grenouilles} grenouille(s))`);
+    console.log(`graine ${s} : ${r.state} à ${r.t.toFixed(0)} s (chapitre ${r.chapter}, niveau ${r.level}, ${r.hp} cœur(s), ${r.scoubs} scoubidou(s), ${r.scoubTied} ratures ficelées, ok ${r.ok})`);
     const score = x => (good(x) ? 1e6 : 0) + (x.ok ? 1e5 : 0) + (x.state === 'victory' ? 5e4 - x.t : x.t);
     if (!best || score(r) > score(best.r)) best = { s, r };
     if (good(r)) break;
@@ -155,6 +158,8 @@ if (SMOKE) {
     window.__cap.start(19); window.__cap.skip(9); window.__cap.frames(3); window.__cap.haricot(0, 0); window.__cap.skip(8); window.__cap.frames(3); window.__cap.haricot(2, 1); window.__cap.skip(10); window.__cap.frames(3); window.__cap.skip(60); window.__cap.frames(2); window.__cap.patron(); for (let i = 0; i < 24; i++) { window.__cap.skip(1); window.__cap.frames(1); } window.__cap.skip(60); window.__cap.frames(2); window.__cap.bestiaire(19); window.__cap.frames(3); window.__cap.feuilleter(1); window.__cap.frames(2); window.__cap.refermer();
     for (const [chapter, n] of [[6, 0], [11, 1], [13, 2]]) { window.__cap.start(chapter); window.__cap.skip(3); window.__cap.coloriage(n); for (let i = 0; i < 30; i++) { window.__cap.skip(1); if (i % 5 === 0) window.__cap.frames(1); } }
     for (const [chapter, sky] of [[1, 0], [2, 0.5], [3, 0.8], [4, 0.2], [5, 0.9], [6, 0.6], [9, 0.85], [13, 0.4], [16, 0.7], [18, 0.9], [19, 0.5]]) { window.__cap.start(chapter); window.__cap.skip(3); if (chapter === 16) window.__cap.veillee(); window.__cap.cerfvolant(sky); for (let i = 0; i < 24; i++) { window.__cap.skip(1); if (i % 4 === 0) window.__cap.frames(1); } }
+    for (const [chapter, knots] of [[1, 0], [2, 1], [3, 2], [4, 0], [5, 1], [6, 2], [7, 0], [8, 1], [10, 2], [12, 0], [15, 1], [17, 2], [19, 0]]) { window.__cap.start(chapter); window.__cap.skip(30); window.__cap.scoubidou(knots); for (let i = 0; i < 24; i++) { window.__cap.skip(1); if (i % 4 === 0) window.__cap.frames(1); } }
+    window.__cap.devoir({ chapter: 9, consigne: 'double', pouce: 'fils', seed: 9 }); for (let i = 0; i < 40; i++) { window.__cap.skip(1); if (i % 8 === 0) window.__cap.frames(1); }
     window.__cap.devoir({ chapter: 7, consigne: 'courant', pouce: 'pluie', seed: 7 }); window.__cap.skip(3); window.__cap.cerfvolant(0.5); for (let i = 0; i < 16; i++) { window.__cap.skip(1); if (i % 4 === 0) window.__cap.frames(1); }
     for (const [chapter, pos] of [[1, 0], [8, 10], [16, 12], [7, 3]]) { window.__cap.start(chapter); window.__cap.skip(3); if (chapter === 16) window.__cap.veillee(); window.__cap.oie(pos); for (let i = 0; i < 30; i++) { window.__cap.skip(1); if (i % 5 === 0) window.__cap.frames(1); } }
     window.__cap.debloque(18); window.__cap.pages({ 1: { w: 2, t: 200 } }); window.__cap.bureau(); window.__cap.frames(3); for (let i = 0; i < 12; i++) { window.__cap.choisir(1); window.__cap.frames(2); } window.__cap.bureau(5); window.__cap.commencer(); window.__cap.skip(5); window.__cap.frames(2); window.__cap.debloque(1); window.__cap.bureau(4); window.__cap.commencer(); window.__cap.frames(2); window.__cap.bureau(); window.__cap.choisir(-1); window.__cap.commencer(); window.__cap.skip(5); window.__cap.frames(2);
@@ -208,16 +213,16 @@ while (st.state !== 'gameover' && st.state !== 'victory' && st.t < BOSS_AT - 4) 
   st = await state();
 }
 if (st.state !== 'gameover' && st.state !== 'victory') {
-  await cap('… 3:00 : la Grande Loupe se penche sur la page !', 2.6);
-  await cap('Sous son verre, tout est grossi… et le soleil brûle là où elle regarde', 5);
+  await cap('… 3:00 : boum… boum… le Grand Tampon du directeur arrive !', 2.6);
+  await cap('Il s’élève, plane au-dessus de toi… et retombe : « VU » !', 5);
   for (let i = 0; i < BOSS_FILM && st.state !== 'victory' && st.state !== 'gameover'; i++) { await grab(1); st = await state(); }
   if (st.state !== 'victory' && st.state !== 'gameover') {   // la fin du combat est sautée, pour que la vidéo reste courte
     await page.evaluate(() => { for (let i = 0; i < 300; i++) { const s = window.__cap.state(); if (s.state === 'victory' || s.state === 'gameover') break; window.__cap.skip(0.5); } });
     st = await state();
-    if (st.state === 'victory') await cap('Quelques expériences plus tard…', 3);
+    if (st.state === 'victory') await cap('Quelques coups de tampon plus tard…', 3);
   }
 }
-// l'écran de fin compte les haricots magiques
+// l'écran de fin compte les scoubidous
 if (st.state === 'victory' || st.state === 'gameover') await grab(6.5);
 else await grab(1);
 // retour à l'écran titre

@@ -622,6 +622,13 @@ const AU = {
       case 'cerfFlap': if (this.throttle('cerfFlap', 300)) { for (let i = 0; i < 3; i++) this.noise(0.04, { f: 1400 + i * 200, q: 1.5, vol: 0.035, when: i * 0.06 }); } break;
       case 'cerfDown': this.tone(659.25, 0.5, { type: 'triangle', vol: 0.06, slide: 0.45 }); this.noise(0.4, { f: 800, q: 0.8, vol: 0.05, sweep: 0.4 }); break;
       case 'cerfWin': [587.33, 739.99, 880, 1174.66, 1479.98, 1760].forEach((f, i) => this.tone(f, 0.35, { type: 'triangle', vol: 0.05, when: i * 0.07 })); this.noise(1.4, { f: 700, q: 0.6, vol: 0.07, sweep: 3, type: 'lowpass', when: 0.1 }); break;
+      // le scoubidou (itération 37)
+      case 'scoubNew': for (let i = 0; i < 4; i++) this.noise(0.05, { f: 2400 + i * 300, q: 2, vol: 0.04, when: i * 0.05 }); [659.25, 830.61, 987.77].forEach((f, i) => this.tone(f, 0.16, { type: 'triangle', vol: 0.05, when: 0.22 + i * 0.08 })); break;
+      case 'scoubTake': this.noise(0.12, { f: 3000, q: 1.5, vol: 0.05, sweep: 1.6 }); [523.25, 659.25].forEach((f, i) => this.tone(f, 0.14, { type: 'triangle', vol: 0.05, when: i * 0.07 })); break;
+      case 'scoubNoeud': this.noise(0.18, { f: 1800, q: 1.2, vol: 0.08, sweep: 0.4 }); [392, 493.88, 587.33, 783.99].slice(0, (k || 1) + 1).forEach((f, i) => this.tone(f * 2, 0.2, { type: 'square', vol: 0.025, when: 0.06 + i * 0.07 })); this.tone(130.81, 0.25, { vol: 0.12, slide: 0.7 }); break;
+      case 'scoubVide': this.tone(392, 0.25, { type: 'triangle', vol: 0.05, slide: 0.7 }); break;
+      case 'scoubCut': this.noise(0.08, { f: 4200, q: 3, vol: 0.08 }); this.tone(880, 0.2, { type: 'triangle', vol: 0.04, slide: 0.5 }); break;
+      case 'scoubWin': [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5, 1318.51].forEach((f, i) => this.tone(f, 0.22, { type: 'square', vol: 0.03, when: i * 0.07 })); this.noise(0.5, { f: 1200, q: 0.7, vol: 0.1, sweep: 3, when: 0.05 }); this.tone(65.41, 0.6, { vol: 0.16 }); break;
       case 'bhBall': this.noise(0.1, { f: 1200, q: 1, vol: 0.08 }); this.tone(523.25, 0.12, { type: 'triangle', vol: 0.05 }); break;
       case 'bhPret': [1046.5, 1318.51].forEach((f, i) => this.tone(f, 0.15, { type: 'sine', vol: 0.05, when: i * 0.08 })); break;
       case 'bhPose': this.noise(0.15, { f: 500, q: 0.8, vol: 0.12 }); [523.25, 659.25, 783.99].slice(0, k || 1).forEach((f, i) => this.tone(f * 2, 0.25, { type: 'triangle', vol: 0.06, when: 0.1 + i * 0.1 })); break;
