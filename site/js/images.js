@@ -31,6 +31,7 @@ const BON_SOURCES = [
   [() => G.rondes || 0, 1, 'ronde des copains'],
   [() => G.bonshommes || 0, 1, 'bonhomme de neige'],
   [() => G.haricots || 0, 1, 'haricot magique'],
+  [() => G.contes || 0, 1, 'histoire du soir'],
   [() => G.cerfs || 0, 1, 'cerf-volant dans les nuages'],
   [() => G.scoubs || 0, 1, 'scoubidou fini'],
   [() => Math.floor((G.kills || 0) / 300), 1, 'trois cents ratures biffées'],

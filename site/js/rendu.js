@@ -31,7 +31,7 @@ function drawPage(v) {
   ctx.restore();
   ctx.fillStyle = paperPattern; ctx.fillRect(Math.max(0, v.x0), Math.max(0, v.y0), Math.min(WORLD.w, v.x1) - Math.max(0, v.x0), Math.min(WORLD.h, v.y1) - Math.max(0, v.y0));
   const paper = CH().paper;
-  if (paper === 'portee') drawPortee(v); else if (paper === 'milli') drawMilli(v); else if (paper === 'carte') drawCarte(v); else if (paper === 'calli') drawCalli(v); else if (paper === 'garde') drawGarde(v); else if (paper === 'brouillon') drawBrouillon(v); else if (paper === 'vacances') drawVacances(v); else if (paper === 'tables') drawTables(v); else if (paper === 'recre') drawRecre(v); else if (paper === 'poesie') drawPoesie(v); else if (paper === 'textes') drawTextes(v); else if (paper === 'carnet') drawCarnet(v); else if (paper === 'bulletin') drawBulletin(v); else if (paper === 'kermesse') drawKermesse(v); else if (paper === 'camp') drawCamp(v); else if (paper === 'dernier') drawDernier(v); else if (paper === 'neige') drawNeige(v); else if (paper === 'sciences') drawSciences(v); else drawSeyes(v);
+  if (paper === 'portee') drawPortee(v); else if (paper === 'milli') drawMilli(v); else if (paper === 'carte') drawCarte(v); else if (paper === 'calli') drawCalli(v); else if (paper === 'garde') drawGarde(v); else if (paper === 'brouillon') drawBrouillon(v); else if (paper === 'vacances') drawVacances(v); else if (paper === 'tables') drawTables(v); else if (paper === 'recre') drawRecre(v); else if (paper === 'poesie') drawPoesie(v); else if (paper === 'textes') drawTextes(v); else if (paper === 'carnet') drawCarnet(v); else if (paper === 'bulletin') drawBulletin(v); else if (paper === 'kermesse') drawKermesse(v); else if (paper === 'camp') drawCamp(v); else if (paper === 'dernier') drawDernier(v); else if (paper === 'neige') drawNeige(v); else if (paper === 'sciences') drawSciences(v); else if (paper === 'biblio') drawBiblio(v); else drawSeyes(v);
   // bord crayonné
   ctx.save(); ctx.strokeStyle = C.pencil; ctx.globalAlpha = 0.55; ctx.lineWidth = 1.6; ctx.setLineDash([14, 9]);
   ctx.strokeRect(-6, -6, WORLD.w + 12, WORLD.h + 12); ctx.restore();
@@ -133,6 +133,10 @@ function drawEnemy(e) {
     drawBulletinEnemy(e, fr, fl);
   } else if (e.type === 'grandbulletin') {
     drawGrandBulletin(e, fr, fl);
+  } else if (BIB_TYPES.has(e.type)) {
+    drawBibEnemy(e, fr, fl);
+  } else if (e.type === 'dico') {
+    drawDico(e, fr, fl);
   } else if (SCI_TYPES.has(e.type)) {
     drawSciEnemy(e, fr, fl);
   } else if (e.type === 'loupe') {
@@ -303,7 +307,7 @@ function drawWorld() {
   if (G.quotes) drawCitations();
   // traits rouges du boss
   ctx.strokeStyle = C.red; ctx.lineWidth = 4;
-  for (const b of G.ebul) { if (b.note || b.deg || b.cork || b.blot || b.ink || b.fleur || b.crayon || b.copeau || b.sheet || b.sun || b.bead || b.eq || b.agrafe || b.vers || b.heure || b.lettre || b.tampon || b.lettreT || b.epine || b.etoile || b.zz || b.craie || b.gum || b.glace || b.neige || b.aig || b.reflet) continue; const n = Math.hypot(b.vx, b.vy) || 1; ctx.beginPath(); ctx.moveTo(b.x - b.vx / n * 9, b.y - b.vy / n * 9); ctx.lineTo(b.x + b.vx / n * 9, b.y + b.vy / n * 9); ctx.stroke(); }
+  for (const b of G.ebul) { if (b.note || b.deg || b.cork || b.blot || b.ink || b.fleur || b.crayon || b.copeau || b.sheet || b.sun || b.bead || b.eq || b.agrafe || b.vers || b.heure || b.lettre || b.tampon || b.lettreT || b.epine || b.etoile || b.zz || b.craie || b.gum || b.glace || b.neige || b.aig || b.reflet || b.defn || b.pageV) continue; const n = Math.hypot(b.vx, b.vy) || 1; ctx.beginPath(); ctx.moveTo(b.x - b.vx / n * 9, b.y - b.vy / n * 9); ctx.lineTo(b.x + b.vx / n * 9, b.y + b.vy / n * 9); ctx.stroke(); }
   drawNoteBullets();
   drawDegBullets();
   if (G.waves) drawWaves();
@@ -328,6 +332,7 @@ function drawWorld() {
   if (G.dates) drawDateurFx();   // le cadre du tampon dateur, et les ratures datées
   if (G.vivants) drawVivants();   // les dessins coloriés qui ont pris vie
   if (G.oieVols) drawOieTop();   // le dé, et l'oie qui s'envole
+  if (G.chuts) drawBibFx();   // mots du dictionnaire, pages qui volent et cercles de silence
   if (G.foyers) drawSciFx();   // aigrettes, reflets, le saut des grenouilles et les rayons de la Loupe
   if (G.avalanches) drawNeigeFx();   // éclats de glace, boules de neige, la claque et l'avalanche
   if (G.crisses) drawDernierFx();   // craies, chewing-gum, courant d'air, brosse et cercles de craie
@@ -338,6 +343,7 @@ function drawWorld() {
   drawDouble();
   drawFarandole();   // les copains du dernier jour
   drawBonhomme();   // la boule qui roule et le bonhomme de neige
+  drawRangement();   // l'étagère, les livres à ranger et le livre animé
   drawHaricot();   // le bocal, l'arrosoir, le nuage de pluie et le haricot magique
   drawVoisin();
   drawPlayer();
@@ -436,6 +442,7 @@ function drawHUD() {
   drawBocalHUD();   // le bocal de lucioles de la veillée
   drawFaraHUD();   // les six places de la farandole
   drawBhHUD();   // les trois boules du bonhomme de neige
+  drawRgHUD();   // les trois livres à ranger
   drawHaHUD();   // les trois arrosages du haricot
   if (G.input.touch && !G.demo && !devoirHas('sansPate')) {
     const bxp = W - SAFE.r - 70 * s, byp = H - SAFE.b - 110 * s;
@@ -540,7 +547,7 @@ function drawTitle() {
   txt(G.input.touch ? 'Touche l’écran pour commencer' : 'Appuie sur Entrée pour commencer', W / 2, ty + 196 * s, Math.min(38 * s, W / 18), { color: C.ink, alpha: a * (0.6 + 0.4 * Math.sin(G.time * 3)), hl: C.hl });
   if (!G.input.touch) txt('ZQSD, WASD ou flèches : bouger    Espace : pâté d’encre    Échap : pause    Tab : le bureau    N : voisin    J : devoir du jour    B : bestiaire    I : images    M : son', W / 2, ty + 252 * s, Math.min(22 * s, W / 40), { color: C.pencil, weight: 400, alpha: a });
   else txt('Glisse pour bouger, bouton « pâté » pour foncer', W / 2, ty + 252 * s, 22 * s, { color: C.pencil, weight: 400, alpha: a });
-  const news = 'Nouveau : le chapitre XIX, le cahier de sciences ! Des têtards qui deviennent grenouilles, et un haricot à faire pousser.';
+  const news = 'Nouveau : le chapitre XX, la bibliothèque ! Range les livres à la bonne lettre, et l’heure du conte endort les ratures.';
   txt(news, W / 2, ty + (G.best ? 322 : 290) * s, Math.min(22 * s, W / 30), { color: C.ink, weight: 400, alpha: a * 0.85 });
   const bn = bestCount(), un = unionCount(), keyI = G.input.touch ? ' (au bout du bestiaire)' : ' (touche I)';
   const bnews = !G.bonsPoints ? 'Nouveau : les bons points ! Chaque exploit en rapporte, et dix bons points font une image' + keyI + '.'
@@ -582,6 +589,7 @@ function endTally() {
   if (G.rondes) parts.push(['rondes des copains', G.rondes]);
   if (G.bonshommes) parts.push(['bonshommes de neige', G.bonshommes]);
   if (G.haricots) parts.push(['haricots magiques', G.haricots]);
+  if (G.contes) parts.push(['histoires du soir', G.contes]);
   if (G.cerfs) parts.push(['cerfs-volants', G.cerfs]);
   if (G.scoubs) parts.push(['scoubidous', G.scoubs]);
   if (parts.length > 4) parts.splice(1, parts.length - 4);   // la copie ne déborde plus : les dictées et les trois derniers exploits
@@ -657,6 +665,7 @@ function render() {
     drawCerfArrow();
     drawScoubArrow();
     drawHaArrow();
+    drawRgArrow();
     drawFaraArrow();
     drawBhArrow();
     drawVeilleeArrow();

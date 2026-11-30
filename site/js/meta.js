@@ -5,7 +5,7 @@
 /* =====================================================================
    MÉTA : à mettre à jour à CHAQUE itération (lu par tools/record.mjs)
    ===================================================================== */
-const GAME_META = { iteration: 37, date: '2026-11-27', title: 'Le scoubidou', chapter: 'XIX', chapterName: 'Le cahier de sciences' };
+const GAME_META = { iteration: 38, date: '2026-11-30', title: 'La bibliothèque', chapter: 'XX', chapterName: 'La bibliothèque' };
 const JOURNAL = [
   { iteration: 1, date: '2026-10-09', title: 'Le premier brouillon',
     notes: [
@@ -297,6 +297,13 @@ const JOURNAL = [
       "Cours en rond : quand ton fil se recroise, la boucle se ferme et serre tout ce qu’elle entoure. Les ratures prises dans le nœud restent ficelées un moment, et plus elles sont nombreuses, plus elles prennent cher.",
       "Trois nœuds pleins, et le scoubidou est fini : il claque tout autour de toi et balaie la page. Un cœur et un bon point en prime.",
       "Le devoir du jour a un nouveau coup de pouce, « Fils de scoubidou », qui les fait tomber dès 0:15. Ton voisin de table en voudrait bien un pour son cartable."
+    ] },
+  { iteration: 38, date: '2026-11-30', title: 'La bibliothèque', notes: [
+      "Un quatorzième cahier arrive sur le bureau, couleur prune avec son livre ouvert : la bibliothèque. Chapitre XX : une page de vieux papier avec ses étagères dessinées au crayon, le coin lecture et son tapis rond, et le panneau « Chut ! ».",
+      "Des livres traînent par terre, chacun avec une grande lettre sur le dos. Ramasse-les un par un et range-les dans la bonne case de l’étagère : A–H, I–P ou Q–Z. Attention : si une rature te touche, ton livre tombe.",
+      "Les trois livres rangés, un livre animé s’ouvre devant l’étagère : un château de papier se déplie, la lune se lève, et « il était une fois… ». Les ratures qui écoutent l’histoire s’endorment : lentes, et plus fragiles. Un cœur et un bon point en prime.",
+      "De nouvelles ratures : le marque-page, qui glisse sous la page et jaillit là où tu étais ; le livre volant, qui s’ouvre en grand et claque ses pages vers toi ; et le mouton de poussière, qui gonfle… atchoum !",
+      "À 3:00, le Grand Dictionnaire s’ouvre en grand. Il lance ses mots, fait tourbillonner ses pages et dit « CHUT ! » : dans le cercle, ta plume se tait, il faut en sortir pour tirer. Une petite boîte à musique accompagne toute la page."
     ] }
 ];
 window.GAME_META = GAME_META;

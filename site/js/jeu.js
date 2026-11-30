@@ -82,6 +82,7 @@ function newGame(demo, start = 1, devoir = null) {
     vent: null, brosse: null, crisses: [], gumSeen: false, ventSeen: false, brosseSeen: false, crisseSeen: false,
     glaces: null, claque: null, avalanches: [], glaceSeen: false, claqueSeen: false, avalSeen: false,
     bh: null, nextBh: BH.first, bonshommes: 0, bhKills: 0, bhSeen: false, bhRollSeen: false, bhSmallSeen: false,
+    chuts: [], rg: null, nextRg: RG.first, contes: 0, rgSeen: false, rgBookSeen: false, chutSeen: false, sleepSeen: false,
     foyers: [], zaps: [], ha: null, nextHa: HA.first, haricots: 0, haKills: 0, haSeen: false, haCanSeen: false, morphSeen: false, foyerSeen: false, grossiSeen: false,
     cerf: null, nextCerf: CERF.first, cerfs: 0, cerfKills: 0,   // les explications du cerf-volant (cerfSeen, cerfRunSeen) ne sont données qu'une fois par visite
     scoub: null, nextScoub: null, scoubLoops: [], scoubBits: [], scoubWave: null, scoubs: 0, scoubTied: 0, scoubKills: 0,   // le scoubidou (scoubSeen, scoubLoopSeen : une fois par visite)
@@ -91,7 +92,7 @@ function newGame(demo, start = 1, devoir = null) {
   G.p = { x: WORLD.w / 2, y: WORLD.h / 2, vx: 0, vy: 0, r: 13, hp, maxHp: hp, inv: 1.2, dashCd: 0, dashT: 0, dx: 1, dy: 0, face: 0, fireCd: 0.5, look: 0, puddleT: 0, squash: 0, hidden: 0, gx: 0, gy: 0, pin: 0, moving: false };
   G.cam.x = G.p.x; G.cam.y = G.p.y;
   computeStats(); clearStains();
-  if (start > 1) draft([0, 0, 19, 28, 37, 46, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52][start]);
+  if (start > 1) draft([0, 0, 19, 28, 37, 46, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52][start]);
   if (devoir) setupDevoir();
   else {
     caption(CH().intro, 4);
@@ -140,7 +141,7 @@ function turnPage() {
     copain: null, nextCopain: FARA.first, fara: [], fpath: [], partis: [], dedis: [], ronde: null, vent: null, brosse: null, crisses: [],
     glaces: null, claque: null, avalanches: [], bh: null, nextBh: BH.first, cerf: null, nextCerf: CERF.first,
     scoub: null, nextScoub: null, scoubLoops: [], scoubBits: [], scoubWave: null,
-    foyers: [], zaps: [], ha: null, nextHa: HA.first
+    foyers: [], zaps: [], ha: null, nextHa: HA.first, chuts: [], rg: null, nextRg: RG.first
   });
   G.dicteeWord = CH().dictees[0];
   const p = G.p; Object.assign(p, { x: WORLD.w / 2, y: WORLD.h / 2, vx: 0, vy: 0, hp: p.maxHp, inv: 2.5, dashT: 0, hidden: 0, pin: 0 });
@@ -236,6 +237,7 @@ function hurtEnemy(e, dmg, src, kx = 0, ky = 0) {
   if (e.datee > 0) dmg *= DATEUR.mul;   // datée par le tampon : elle prend plus cher
   if (e.stun > 0) dmg *= MANEGE.stunMul;   // le Grand Manège étourdi par le pompon
   if (e.type === 'herisson') dmg *= campArmor(e);   // le hérisson en boule
+  if (e.zzz) dmg *= RG.sleepMul;   // endormie par l'heure du conte
   e.hp -= dmg; e.flash = 0.09;
   if (src === 'shot' && G.S.burn) { e.burn = 2.6; e.burnDps = 0.9 + 0.75 * G.S.burn; }
   if (G.S.knock && src === 'shot' && !e.isBoss) { const k = 70 + 60 * G.S.knock; e.vx += kx * k; e.vy += ky * k; }
@@ -258,8 +260,9 @@ function killEnemy(e) {
     return;
   }
   const paper = CH().paper;
-  if (paper === 'portee') AU.play('noteKill', staffPitch(e.y)); else if (paper === 'milli') AU.play('mmKill'); else if (paper === 'carte') AU.play('carteKill'); else if (paper === 'calli') AU.play('calliKill'); else if (paper === 'garde') AU.play('gardeKill'); else if (paper === 'brouillon') AU.play('brouKill'); else if (paper === 'vacances') AU.play('vacKill'); else if (paper === 'tables') AU.play('tablesKill', e.type === 'chiffre' ? 1 + e.id % 9 : 5); else if (paper === 'recre') AU.play('recreKill', e.id); else if (paper === 'poesie') AU.play('poesieKill', e.id); else if (paper === 'textes') textesKill(e); else if (paper === 'carnet') AU.play('carnetKill', e.id); else if (paper === 'bulletin') AU.play('bulletinKill', e.id); else if (paper === 'kermesse') AU.play('kermesseKill', e.id); else if (paper === 'camp') AU.play('campKill', e.id); else if (paper === 'dernier') AU.play('dernierKill', e.id); else if (paper === 'neige') AU.play('neigeKill', e.id); else if (paper === 'sciences') AU.play('sciKill', e.id); else AU.play('kill');
+  if (paper === 'portee') AU.play('noteKill', staffPitch(e.y)); else if (paper === 'milli') AU.play('mmKill'); else if (paper === 'carte') AU.play('carteKill'); else if (paper === 'calli') AU.play('calliKill'); else if (paper === 'garde') AU.play('gardeKill'); else if (paper === 'brouillon') AU.play('brouKill'); else if (paper === 'vacances') AU.play('vacKill'); else if (paper === 'tables') AU.play('tablesKill', e.type === 'chiffre' ? 1 + e.id % 9 : 5); else if (paper === 'recre') AU.play('recreKill', e.id); else if (paper === 'poesie') AU.play('poesieKill', e.id); else if (paper === 'textes') textesKill(e); else if (paper === 'carnet') AU.play('carnetKill', e.id); else if (paper === 'bulletin') AU.play('bulletinKill', e.id); else if (paper === 'kermesse') AU.play('kermesseKill', e.id); else if (paper === 'camp') AU.play('campKill', e.id); else if (paper === 'dernier') AU.play('dernierKill', e.id); else if (paper === 'neige') AU.play('neigeKill', e.id); else if (paper === 'sciences') AU.play('sciKill', e.id); else if (paper === 'biblio') AU.play('bibKill', e.id); else AU.play('kill');
   if (SCI_TYPES.has(e.type)) sciDeath(e);   // le pissenlit lâche ses aigrettes
+  if (BIB_TYPES.has(e.type)) bibDeath(e);   // des pages, de la poussière ou un bout de ruban
   if (NEIGE_TYPES.has(e.type)) neigeDeath(e);   // la boule éclate (et la grosse se casse en deux)
   if (DERNIER_TYPES.has(e.type)) dernierDeath(e);   // le chewing-gum laisse une tache rose
   if (G.ctrl) ctrlKill(e);   // le contrôle surprise : une question de biffée
@@ -309,9 +312,9 @@ function botInput() {
   const need = G.dicteeWord[G.dicteeProg];
   for (const it of G.items) { const d = Math.hypot(it.x - p.x, it.y - p.y) - (it.ch === need ? 160 : 0) - (it.rare ? 80 : 0); if (d < gd && d < 520) { gd = d; goal = it; } }
   if (soleilFreezeBot()) return { x: 0, y: 0, dash: false };   // « soleil ! » : on ne bouge plus
-  const rn = scoubRun() || veilleeTarget() || farandoleTarget() || bonhommeTarget() || haricotTarget() || coloTarget() || oieTarget() || scoubTarget() || cerfTarget() || dateurTarget() || photoTarget() || agrafTarget() || perfoTarget() || tailleTarget() || (G.refrain && G.refrain.notes[G.refrain.prog]) || figureTarget() || tresorTarget() || enluTarget() || sceauTarget() || lignesTarget() || morpionTarget() || labyTarget() || calcTarget() || marelleTarget() || rimesTarget() || agendaTarget() || motTarget() || ctrlTarget() || chambouleTarget();   // coloriage, machines égarées, refrain, figure, trésor, lettrine, sceau, lignes, morpion, labyrinthe, calcul, marelle, rimes, case à cocher, mot à signer, questions du contrôle, chamboule-tout et pompon passent avant les lettres
+  const rn = scoubRun() || veilleeTarget() || farandoleTarget() || bonhommeTarget() || haricotTarget() || rangeTarget() || coloTarget() || oieTarget() || scoubTarget() || cerfTarget() || dateurTarget() || photoTarget() || agrafTarget() || perfoTarget() || tailleTarget() || (G.refrain && G.refrain.notes[G.refrain.prog]) || figureTarget() || tresorTarget() || enluTarget() || sceauTarget() || lignesTarget() || morpionTarget() || labyTarget() || calcTarget() || marelleTarget() || rimesTarget() || agendaTarget() || motTarget() || ctrlTarget() || chambouleTarget();   // coloriage, machines égarées, refrain, figure, trésor, lettrine, sceau, lignes, morpion, labyrinthe, calcul, marelle, rimes, case à cocher, mot à signer, questions du contrôle, chamboule-tout et pompon passent avant les lettres
   const toSong = rn && Math.hypot(rn.x - p.x, rn.y - p.y) < 1600;
-  const pull = toSong ? ((G.laby && !G.laby.end && rn === G.labyGoal) || rn === calcTarget() || (G.marelle && !G.marelle.end) || (G.rimes && !G.rimes.end) || rn === agendaTarget() || rn === motTarget() || rn === G.pompon || (G.colo && rn === G.colo.tgt) || (G.oie && rn === G.oie.de) || rn === G.cerf || scoubPulls(rn) || rn === G.luciT || rn === G.copain || (G.bh && (rn === G.bh.ball || rn === G.bh.spot)) || (G.ha && (rn === G.ha.can || rn === G.ha.spot || rn === G.ha.rain)) ? 5 : 3) : 1.5;   // le labyrinthe, la bonne réponse, la marelle, les rimes, la case à cocher et le mot attirent plus fort : il faut traverser la foule
+  const pull = toSong ? ((G.laby && !G.laby.end && rn === G.labyGoal) || rn === calcTarget() || (G.marelle && !G.marelle.end) || (G.rimes && !G.rimes.end) || rn === agendaTarget() || rn === motTarget() || rn === G.pompon || (G.colo && rn === G.colo.tgt) || (G.oie && rn === G.oie.de) || rn === G.cerf || scoubPulls(rn) || rn === G.luciT || rn === G.copain || (G.bh && (rn === G.bh.ball || rn === G.bh.spot)) || (rn && rn.rg) || (G.ha && (rn === G.ha.can || rn === G.ha.spot || rn === G.ha.rain)) ? 5 : 3) : 1.5;   // le labyrinthe, la bonne réponse, la marelle, les rimes, la case à cocher et le mot attirent plus fort : il faut traverser la foule
   if (toSong) goal = rn;
   if (!goal) goal = { x: WORLD.w / 2 + Math.cos(G.t * 0.21) * 700, y: WORLD.h / 2 + Math.sin(G.t * 0.17) * 420 };
   const gdx = goal.x - p.x, gdy = goal.y - p.y, gl = Math.hypot(gdx, gdy) || 1;
@@ -330,6 +333,7 @@ function botInput() {
   const bltn = CH().paper === 'bulletin';   // le couloir des zéros qui roulent
   const ker = CH().paper === 'kermesse';   // là où les sacs retombent
   const dern = CH().paper === 'dernier';   // bulles de chewing-gum, courant d'air, brosse et cercles de craie
+  const bib = CH().paper === 'biblio';   // la sortie des marque-pages, les éternuements et les cercles de silence
   const sci = CH().paper === 'sciences';   // le saut des grenouilles, les pissenlits qui soufflent, les rayons de la Loupe
   const nei = CH().paper === 'neige';   // les flocons qui éclatent, la claque de la Moufle, l'avalanche
   const camp = CH().paper === 'camp';   // les hérissons en boule et le piqué des moustiques
@@ -370,6 +374,7 @@ function botInput() {
       if (dern) sc -= w * dernierDanger(x, y);
       if (nei) sc -= w * neigeDanger(x, y);
       if (sci) sc -= w * sciDanger(x, y);
+      if (bib) sc -= w * bibDanger(x, y);
       if (agr) sc -= w * agrafDanger(x, y);
       if (perf) sc -= w * perfoDanger(x, y);
       if (tll) sc -= w * tailleDanger(x, y);
@@ -419,7 +424,7 @@ function stepPlayer(dt) {
   if (rand() < sp / 600 * dt * 30) G.parts.push({ x: p.x - Math.cos(p.face) * 14, y: p.y - Math.sin(p.face) * 14, vx: rnd(-20, 20), vy: rnd(-20, 20), life: 0.5, max: 0.5, size: rnd(1, 2.6), color: C.ink, drag: 3 });
   // tir automatique sur la rature la plus proche
   p.fireCd -= dt;
-  if (p.fireCd <= 0) {
+  if (p.fireCd <= 0 && !bibMuet()) {   // « CHUT ! » : dans le cercle de silence, la plume se tait
     let tgt = null, bd = 600 * 600;
     for (const e of G.enemies) { let d = (e.x - p.x) ** 2 + (e.y - p.y) ** 2; if (e.ghost) continue; if ((e.isBoss || ERRANTES.has(e.type)) && d < 480 * 480) d *= 0.15; else if (G.agenda && e.type === G.agenda.type && !G.agenda.box && d < 520 * 520) d *= 0.15; else if (e.q && d < 520 * 520) d *= 0.15; if (d < bd) { bd = d; tgt = e; } }
     const boite = chambouleAim(bd); if (boite) { tgt = boite; bd = boite.w; }   // le chamboule-tout : les boîtes à portée d'abord
@@ -509,6 +514,7 @@ function stepPlay(dt) {
     }
     let slow = 1;
     for (const pd of G.puddles) if ((e.x - pd.x) ** 2 + (e.y - pd.y) ** 2 < (pd.r + e.r * 0.5) ** 2) { slow = 0.55; break; }
+    if (G.rg) slow *= bibSlow(e);   // l'heure du conte : endormie, elle traîne
     // invisible (encre sympathique) : les ratures foncent vers l'endroit où tu as disparu, puis tournent en rond
     // au carnet, une rature sur quatre fonce sur le mot à signer plutôt que sur toi
     const hid = p.hidden > 0, lure = G.mot ? motLure(e) : null;
@@ -550,6 +556,10 @@ function stepPlay(dt) {
       stepGrandBulletin(e, dt, dx, dy, d, slow); tx = MV.x; ty = MV.y; agil = MV.agil;
     } else if (e.type === 'moufle') {
       stepMoufle(e, dt, dx, dy, d, slow); tx = MV.x; ty = MV.y; agil = MV.agil;
+    } else if (e.type === 'dico') {
+      stepDico(e, dt, dx, dy, d, slow); tx = MV.x; ty = MV.y; agil = MV.agil;
+    } else if (BIB_TYPES.has(e.type)) {
+      stepBibEnemy(e, dt, dx, dy, d, slow, hid); tx = MV.x; ty = MV.y; agil = MV.agil;
     } else if (e.type === 'loupe') {
       stepLoupe(e, dt, dx, dy, d, slow); tx = MV.x; ty = MV.y; agil = MV.agil;
     } else if (e.type === 'tableau') {
@@ -771,6 +781,8 @@ function stepPlay(dt) {
   stepBonhomme(dt);   // la boule qui roule, le bonhomme de neige qui prend vie
   stepSciFx(dt);   // les aigrettes qui ondulent, les rayons de la Loupe
   stepHaricot(dt);   // l'arrosoir, le nuage de pluie et le haricot magique
+  stepBibFx(dt);   // les cercles de silence, les pages qui tournoient
+  stepRangement(dt);   // les livres à ranger et l'heure du conte
   stepFarandole(dt);   // les copains, leurs dédicaces, la farandole et la ronde
   for (const c of G.coins) c.t += dt;
   G.coins = G.coins.filter(c => c.t < c.dur);
@@ -885,6 +897,7 @@ function phrase(win) {
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
   if (!ws.length) return 'Une page presque blanche.';
   if (ws.length === 1) return win ? cap(ws[0]) + ' tint bon, jusqu’au point final.' : 'Il ne restait que ' + ws[0] + '.';
+  if (win && G.chapter === 20) return pick(['Grâce à ' + ws[0] + ', le Grand Dictionnaire apprit un mot nouveau, et le rangea à la bonne lettre.', cap(ws[0]) + ' et ' + ws[1] + ' rangèrent tous les livres, et le Dictionnaire s’endormit avant la fin de l’histoire.']);
   if (win && G.chapter === 19) return pick(['Grâce à ' + ws[0] + ', la Grande Loupe vit enfin la page en entier, et la trouva très belle.', cap(ws[0]) + ' et ' + ws[1] + ' firent pousser un haricot jusqu’au plafond de la classe.']);
   if (win && G.chapter === 18) return pick(['Grâce à ' + ws[0] + ', la Grande Moufle retrouva sa jumelle et rentra au chalet.', cap(ws[0]) + ' et ' + ws[1] + ' firent un bonhomme de neige aussi grand que le chalet.']);
   if (win && G.chapter === 17) return pick(['Grâce à ' + ws[0] + ', le Grand Tableau écrivit enfin : « Bonnes vacances ! »', cap(ws[0]) + ' et ' + ws[1] + ' firent la ronde dans la cour vide, jusqu’à la dernière cloche.']);

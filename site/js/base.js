@@ -608,6 +608,22 @@ const AU = {
       case 'haVie': [392, 493.88, 587.33, 783.99, 987.77, 1174.66, 1567.98].forEach((f, i) => this.tone(f, 0.25, { type: 'triangle', vol: 0.07, when: i * 0.08 })); this.tone(98, 1.2, { vol: 0.14 }); break;
       case 'haFouet': if (this.throttle('haFouet', 120)) { this.noise(0.08, { f: 2200, q: 1, vol: 0.08, sweep: 2 }); this.tone(1567.98, 0.06, { type: 'sine', vol: 0.03 }); } break;
       case 'haFin': [1174.66, 987.77, 783.99, 587.33].forEach((f, i) => this.tone(f, 0.3, { type: 'sine', vol: 0.05, when: i * 0.14 })); break;
+      // chapitre XX : la bibliothèque
+      case 'bibKill': if (this.throttle('kill', 45)) { this.noise(0.07, { f: 2600, q: 1.2, vol: 0.06, sweep: 0.6 }); this.tone([698.46, 783.99, 880, 1046.5, 1174.66][k % 5], 0.14, { type: 'triangle', vol: 0.035 }); } break;
+      case 'marqueSous': if (this.throttle('marqueSous', 150)) this.noise(0.35, { f: 700, q: 1.5, vol: 0.05, sweep: 1.6 }); break;
+      case 'marqueSort': if (this.throttle('marqueSort', 120)) this.tone(523.25 + (k % 3) * 60, 0.12, { type: 'triangle', vol: 0.04, slide: 1.8 }); break;
+      case 'clap': if (this.throttle('clap', 90)) { this.noise(0.06, { f: 1400, q: 0.8, vol: 0.12 }); this.tone(196, 0.08, { type: 'square', vol: 0.03 }); } break;
+      case 'atchoum': if (this.throttle('atchoum', 150)) { this.tone(880, 0.2, { type: 'sine', vol: 0.03, slide: 1.4 }); this.noise(0.3, { f: 3200, q: 0.6, vol: 0.09, sweep: 0.4, when: 0.2 }); } break;
+      case 'defs': if (this.throttle('defs', 120)) for (let i = 0; i < 4; i++) this.noise(0.03, { f: 5000 + i * 400, q: 6, vol: 0.035, when: i * 0.05 }); break;
+      case 'feuillette': if (this.throttle('feuillette', 100)) this.noise(0.08, { f: 3500, q: 1, vol: 0.04, sweep: 0.7 }); break;
+      case 'chut': this.noise(0.9, { f: 4200, q: 0.5, vol: 0.1, sweep: 0.8 }); this.tone(220, 0.6, { type: 'sine', vol: 0.05, slide: 0.7 }); break;
+      case 'boss20': [349.23, 440, 523.25, 698.46, 880].forEach((f, i) => this.tone(f, 0.5, { type: 'triangle', vol: 0.07, when: i * 0.1 })); this.tone(87.31, 1.6, { vol: 0.16, when: 0.5 }); this.noise(0.3, { f: 300, q: 1, vol: 0.2, when: 0.5 }); break;
+      case 'rgPrend': this.tone(587.33, 0.1, { type: 'triangle', vol: 0.05 }); this.noise(0.05, { f: 2500, q: 2, vol: 0.03 }); break;
+      case 'rgRange': this.noise(0.08, { f: 400, q: 1, vol: 0.12 }); [698.46, 880, 1046.5].slice(0, k || 1).forEach((f, i) => this.tone(f * 1.5, 0.25, { type: 'sine', vol: 0.06, when: 0.08 + i * 0.1 })); break;
+      case 'rgFaux': this.tone(196, 0.18, { type: 'square', vol: 0.03 }); this.tone(185, 0.18, { type: 'square', vol: 0.03, when: 0.12 }); break;
+      case 'rgTombe': this.noise(0.15, { f: 500, q: 1, vol: 0.1 }); this.tone(330, 0.2, { type: 'triangle', vol: 0.04, slide: 0.6 }); break;
+      case 'conteVie': [349.23, 440, 523.25, 698.46, 880, 1046.5, 1396.91].forEach((f, i) => { this.tone(f, 0.5, { type: 'sine', vol: 0.06, when: i * 0.09 }); this.tone(f * 2.76, 0.2, { type: 'sine', vol: 0.012, when: i * 0.09 }); }); this.tone(87.31, 1.4, { vol: 0.12 }); break;
+      case 'conteFin': [1046.5, 880, 698.46, 523.25].forEach((f, i) => this.tone(f, 0.35, { type: 'sine', vol: 0.05, when: i * 0.16 })); this.noise(0.12, { f: 600, q: 1, vol: 0.06, when: 0.6 }); break;
       // chapitre XVIII : la classe de neige
       case 'neigeKill': if (this.throttle('kill', 45)) { this.noise(0.07, { f: 2600, q: 1.2, vol: 0.08, sweep: 0.6 }); this.tone([1396.91, 1567.98, 1760, 2093, 2349.32][k % 5], 0.18, { type: 'sine', vol: 0.035 }); } break;
       case 'flocon': if (this.throttle('flocon', 100)) { [2637, 3135.96, 3520].forEach((f, i) => this.tone(f, 0.25, { type: 'sine', vol: 0.025, when: i * 0.04 })); this.noise(0.08, { f: 6000, q: 4, vol: 0.04 }); } break;
@@ -674,6 +690,9 @@ const AU = {
             440, 0, 493.88, 523.25, 0, 587.33, 493.88, 0, 440, 392, 0, 0],
   // la chanson du dernier jour (un air original en ré majeur, à quatre temps), une croche par case ; 0 = la note précédente continue
   // la chanson du cahier de sciences (un air original en sol majeur, à quatre temps), une croche par case ; 0 = la note précédente continue
+  // la chanson de la bibliothèque (un air original en fa majeur, comme une boîte à musique), une croche par case
+  BIBLIO: [523.25, 0, 0, 440, 466.16, 0, 523.25, 0, 587.33, 0, 523.25, 466.16, 440, 0, 0, 0,
+           392, 0, 440, 466.16, 523.25, 0, 440, 0, 466.16, 0, 392, 0, 349.23, 0, 0, 0],
   SCIENCES: [587.33, 0, 493.88, 587.33, 783.99, 0, 739.99, 659.25, 587.33, 0, 523.25, 493.88, 440, 0, 0, 0,
              493.88, 0, 587.33, 659.25, 739.99, 0, 659.25, 587.33, 523.25, 493.88, 440, 493.88, 392, 0, 0, 0],
   // la chanson de la classe de neige (un air original en fa majeur, à quatre temps), une croche par case ; 0 = la note précédente continue
@@ -809,6 +828,20 @@ const AU = {
       const n = this.CARILLON[s % 32];
       if (n && (s >= 8 || intensity > 0.15)) { this.tone(n, beat * 1.8, { type: 'sine', vol: 0.1, when, dest: this.mus, attack: 0.002 }); this.tone(n * 2.76, beat * 0.8, { type: 'sine', vol: 0.02, when, dest: this.mus, attack: 0.002 }); }
       if (bossOn && s % 2 === 0) this.noise(0.05, { f: 5000, q: 1, vol: 0.03, when });
+      return;
+    }
+    if (chap === 20) {   // la chanson de la bibliothèque : basse feutrée, boîte à musique, et une page qui tourne
+      const root = [87.31, 87.31, 116.54, 87.31, 130.81, 116.54, 130.81, 87.31][Math.floor(s / 4) % 8];
+      if (s % 4 === 0) this.tone(root, beat * 3.4, { type: 'sine', vol: 0.17, when, dest: this.mus, attack: 0.03 });
+      else if (s % 4 === 2) this.tone(root * 2.5, beat * 0.8, { type: 'sine', vol: 0.02, when, dest: this.mus, attack: 0.01 });
+      const i = s % 32, n = this.BIBLIO[i];
+      if (n && (s >= 16 || intensity > 0.15)) {
+        this.tone(n * 2, beat * 1.2, { type: 'sine', vol: 0.05, when, dest: this.mus, attack: 0.002 });
+        this.tone(n * 5.4, 0.08, { type: 'sine', vol: 0.008, when, dest: this.mus, attack: 0.001 });   // la lamelle
+        if (intensity > 0.5) this.tone(n, beat * 0.6, { type: 'triangle', vol: 0.02, when, dest: this.mus, attack: 0.01 });
+      }
+      if (s % 32 === 30 && intensity < 0.6) this.noise(0.18, { f: 3000, q: 0.7, vol: 0.015, when, sweep: 0.6 });   // une page qui tourne
+      if (bossOn && s % 2 === 0) this.noise(0.04, { f: 4500, q: 2, vol: 0.03, when });
       return;
     }
     if (chap === 19) {   // la chanson du cahier de sciences : basse pizzicato, marimba, et des oiseaux au printemps

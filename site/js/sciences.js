@@ -7,7 +7,7 @@ const NOTES_SCI = [
   { x: WORLD.w / 2, y: -150, t: '— carnet n° 13 · chapitre XIX : le cahier de sciences —', r: -0.02 },
   { x: WORLD.w * 0.72, y: -96, t: 'ajouté : le haricot dans le coton', r: 0.025 },
   { x: WORLD.w + 175, y: WORLD.h * 0.3, t: 'ici, plus tard :', r: 0.06 },
-  { x: WORLD.w + 190, y: WORLD.h * 0.3 + 46, t: 'l’aimant ? la boussole ? les volcans ?', r: 0.04 },
+  { x: WORLD.w + 190, y: WORLD.h * 0.3 + 46, t: 'l’aimant ? la boussole ? → et une bibliothèque !', r: 0.04 },
   { x: -185, y: WORLD.h * 0.45, t: 'observer,', r: -0.07 },
   { x: -175, y: WORLD.h * 0.45 + 44, t: 'noter,', r: -0.05 },
   { x: -160, y: WORLD.h * 0.45 + 88, t: '(et dessiner)', r: -0.04 },
