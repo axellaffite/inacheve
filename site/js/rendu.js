@@ -171,6 +171,8 @@ function drawEnemy(e) {
     drawTaillelec(e, fr, fl);
   } else if (e.type === 'dateur') {
     drawDateur(e, fr, fl);
+  } else if (e.type === 'calculette') {
+    drawCalculette(e, fr, fl);
   } else if (e.type === 'boss') {
     if (e.phase === 'aim') { ctx.save(); ctx.strokeStyle = C.red; ctx.globalAlpha = 0.4; ctx.setLineDash([16, 10]); ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(e.cx * 420, e.cy * 420); ctx.stroke(); ctx.restore(); }
     const pulse = 1 + Math.sin(G.time * 5) * 0.03;
@@ -285,6 +287,7 @@ function drawWorld() {
   if (G.stamps) drawSceau(v);
   if (G.trail) drawTrail();
   if (G.dates) drawDateurUnder();   // les empreintes fraîches du tampon dateur
+  if (G.digits) drawCaletUnder();   // l'écran de la calculatrice, imprimé sur la page
   // ennemis
   for (const e of G.enemies) if (inView(e.x, e.y, e.r + 300)) drawEnemy(e);
   // lunes
@@ -330,6 +333,7 @@ function drawWorld() {
   if (G.confettis) drawPerfoFx();   // là où la perforatrice va retomber, et ses confettis
   if (G.enemies) drawTailleFx();   // le cercle et la spirale du taille-crayon électrique
   if (G.dates) drawDateurFx();   // le cadre du tampon dateur, et les ratures datées
+  if (G.digits) drawCaletFx();   // les chiffres annoncés en pointillés, et le « hELLO »
   if (G.vivants) drawVivants();   // les dessins coloriés qui ont pris vie
   if (G.oieVols) drawOieTop();   // le dé, et l'oie qui s'envole
   if (G.chuts) drawBibFx();   // mots du dictionnaire, pages qui volent et cercles de silence
@@ -547,7 +551,7 @@ function drawTitle() {
   txt(G.input.touch ? 'Touche l’écran pour commencer' : 'Appuie sur Entrée pour commencer', W / 2, ty + 196 * s, Math.min(38 * s, W / 18), { color: C.ink, alpha: a * (0.6 + 0.4 * Math.sin(G.time * 3)), hl: C.hl });
   if (!G.input.touch) txt('ZQSD, WASD ou flèches : bouger    Espace : pâté d’encre    Échap : pause    Tab : le bureau    N : voisin    J : devoir du jour    B : bestiaire    I : images    M : son', W / 2, ty + 252 * s, Math.min(22 * s, W / 40), { color: C.pencil, weight: 400, alpha: a });
   else txt('Glisse pour bouger, bouton « pâté » pour foncer', W / 2, ty + 252 * s, 22 * s, { color: C.pencil, weight: 400, alpha: a });
-  const news = 'Nouveau : le chapitre XX, la bibliothèque ! Range les livres à la bonne lettre, et l’heure du conte endort les ratures.';
+  const news = 'Nouveau : la calculatrice s’est échappée du bureau ! Ses chiffres géants divisent les ratures par deux. Biffée, elle dit hELLO.';
   txt(news, W / 2, ty + (G.best ? 322 : 290) * s, Math.min(22 * s, W / 30), { color: C.ink, weight: 400, alpha: a * 0.85 });
   const bn = bestCount(), un = unionCount(), keyI = G.input.touch ? ' (au bout du bestiaire)' : ' (touche I)';
   const bnews = !G.bonsPoints ? 'Nouveau : les bons points ! Chaque exploit en rapporte, et dix bons points font une image' + keyI + '.'
@@ -583,6 +587,7 @@ function endTally() {
   if (G.tombees) parts.push(['ratures tombées', G.tombees]);
   if (G.taillees) parts.push(['ratures taillées', G.taillees]);
   if (G.datees) parts.push(['ratures datées', G.datees]);
+  if (G.divisees) parts.push(['ratures divisées par deux', G.divisees]);
   if (G.coloriages) parts.push(['coloriages', G.coloriages]);
   if (G.bocaux) parts.push(['bocaux de lucioles', G.bocaux]);
   if (G.oies) parts.push(['parties de l’oie', G.oies]);

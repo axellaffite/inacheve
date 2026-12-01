@@ -14,7 +14,8 @@ const CONSIGNES = {
   miroir:     { label: 'Écrire en miroir', desc: 'la gauche et la droite sont inversées', bonus: 2 },
   perfore:    { label: 'Feuille perforée', desc: 'la perforatrice arrive dès 0:20, et revient toujours', bonus: 1 },
   taille:     { label: 'Crayons à tailler', desc: 'le taille-crayon électrique arrive dès 0:20, et revient toujours', bonus: 1 },
-  dateur:     { label: 'Tout est daté', desc: 'le tampon dateur arrive dès 0:20, et revient toujours', bonus: 1 }
+  dateur:     { label: 'Tout est daté', desc: 'le tampon dateur arrive dès 0:20, et revient toujours', bonus: 1 },
+  calculette: { label: 'Calculatrice autorisée', desc: 'la calculatrice arrive dès 0:20, et revient toujours', bonus: 1 }
 };
 const COUPS_DE_POUCE = {
   pluie:   { label: 'Pluie de lettrines', desc: 'les lettres dorées tombent dix fois plus souvent' },

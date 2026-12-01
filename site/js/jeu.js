@@ -63,6 +63,7 @@ function newGame(demo, start = 1, devoir = null) {
     perfoDone: false, perfoAt: 0, trous: [], confettis: [], perfos: 0, tombees: 0, perfoKills: 0, perfoSeen: false, perfoFallSeen: false, perfoEdgeSeen: false,
     tailleDone: false, tailleAt: 0, taillees: 0, tailleKills: 0, tailleSeen: false, tailleEatSeen: false, tailleDumpSeen: false,
     dateurDone: false, dateurAt: 0, dates: [], dateurs: 0, datees: 0, dateesP: 0, dateurKills: 0, dateurSeen: false, dateeSeen: false, dateLSeen: false,
+    caletDone: false, caletAt: 0, digits: [], hellos: [], calets: 0, divisees: 0, caletKills: 0, caletSeen: false, caletHitSeen: false, divSeen: false, hurtPage: 0, sansFaute: 0,
     lobs: [], rays: [], tides: [], dusk: null, raySeen: false, tideSeen: false, duskSeen: false,
     laby: null, labys: 0, nextLaby: LABY.first, labyFx: [], labySeen: false,
     tables: [], billes: [], beadSeen: false, tableSeen: false, plusSeen: false,
@@ -126,7 +127,7 @@ function turnPage() {
     tents: [], drops: [], tresor: null, nextTresor: TRESOR.first, chests: [], coins: [],
     strokes: [], strokeN: 0, sigs: [], enlu: null, nextEnlu: ENLU.first, glows: [], trail: [], quotes: [],
     ribbons: [], sceau: null, nextSceau: SCEAU.first, stamps: [], ligne: null, nextLigne: LIGNES.first, sweeps: [],
-    cafes: [], tapes: [], tapeN: 0, fautes: [], bars: [], zeros: [], morpion: null, nextMorpion: MORPION.first, morpionFx: [], photoDone: false, double: null, agrafDone: false, agrafes: [], perfoDone: false, perfoAt: 0, trous: [], confettis: [], tailleDone: false, tailleAt: 0, dateurDone: false, dateurAt: 0, dates: [],
+    cafes: [], tapes: [], tapeN: 0, fautes: [], bars: [], zeros: [], morpion: null, nextMorpion: MORPION.first, morpionFx: [], photoDone: false, double: null, agrafDone: false, agrafes: [], perfoDone: false, perfoAt: 0, trous: [], confettis: [], tailleDone: false, tailleAt: 0, dateurDone: false, dateurAt: 0, dates: [], caletDone: false, caletAt: 0, digits: [], hellos: [], hurtPage: 0,
     lobs: [], rays: [], tides: [], dusk: null, laby: null, nextLaby: LABY.first, labyFx: [],
     tables: [], billes: [], calc: null, nextCalc: CALC.first, calcFx: [],
     sifflets: [], balles: [], soleil: null, freeze: 0, marelle: null, nextMarelle: MARELLE.first, marelleFx: [],
@@ -256,6 +257,7 @@ function killEnemy(e) {
   if (e.isBoss) {
     G.boss = null; G.cam.shake = 26; AU.play('win');
     for (let i = 0; i < 40; i++) dropLetter(e.x + rnd(-80, 80), e.y + rnd(-80, 80), i % 4 === 0 ? 5 : 2);
+    if (!G.bossDefeated && !G.hurtPage) { G.sansFaute = (G.sansFaute || 0) + 1; caption('Sans faute ! Pas un seul coup sur toute la page.', 3.2, 'green'); }   // le bon point « sans faute »
     if (!G.bossDefeated) { G.bossDefeated = true; G.victoryAt = G.t + 1.6; unlockChapter(Math.min(CHAPTERS.length - 1, G.chapter + 1)); notePage(G.chapter, G.t); }
     return;
   }
@@ -271,6 +273,7 @@ function killEnemy(e) {
   if (e.type === 'photocopieuse') photoDeath(e);   // bourrage papier : ses copies s'effacent
   if (e.type === 'agrafeuse') agrafDeath(e);   // sa dernière rafale cloue les ratures voisines
   if (e.type === 'perforatrice') perfoDeath(e);   // sa dernière perforation fait tomber les ratures voisines
+  if (e.type === 'calculette') caletDeath(e);   // elle affiche 0,7734, se retourne et dit bonjour
   if (e.type === 'dateur') dateurDeath(e);   // son dernier coup de tampon date les ratures voisines
   if (e.type === 'taillelec') tailleDeath(e);   // son tiroir rend toutes les lettres qu'il a mangées
   if (e.type === 'note20') bulletinDeath(e);   // la note sur vingt se coupe en deux
@@ -312,7 +315,7 @@ function botInput() {
   const need = G.dicteeWord[G.dicteeProg];
   for (const it of G.items) { const d = Math.hypot(it.x - p.x, it.y - p.y) - (it.ch === need ? 160 : 0) - (it.rare ? 80 : 0); if (d < gd && d < 520) { gd = d; goal = it; } }
   if (soleilFreezeBot()) return { x: 0, y: 0, dash: false };   // « soleil ! » : on ne bouge plus
-  const rn = scoubRun() || veilleeTarget() || farandoleTarget() || bonhommeTarget() || haricotTarget() || rangeTarget() || coloTarget() || oieTarget() || scoubTarget() || cerfTarget() || dateurTarget() || photoTarget() || agrafTarget() || perfoTarget() || tailleTarget() || (G.refrain && G.refrain.notes[G.refrain.prog]) || figureTarget() || tresorTarget() || enluTarget() || sceauTarget() || lignesTarget() || morpionTarget() || labyTarget() || calcTarget() || marelleTarget() || rimesTarget() || agendaTarget() || motTarget() || ctrlTarget() || chambouleTarget();   // coloriage, machines égarées, refrain, figure, trésor, lettrine, sceau, lignes, morpion, labyrinthe, calcul, marelle, rimes, case à cocher, mot à signer, questions du contrôle, chamboule-tout et pompon passent avant les lettres
+  const rn = scoubRun() || veilleeTarget() || farandoleTarget() || bonhommeTarget() || haricotTarget() || rangeTarget() || coloTarget() || oieTarget() || scoubTarget() || cerfTarget() || caletTarget() || dateurTarget() || photoTarget() || agrafTarget() || perfoTarget() || tailleTarget() || (G.refrain && G.refrain.notes[G.refrain.prog]) || figureTarget() || tresorTarget() || enluTarget() || sceauTarget() || lignesTarget() || morpionTarget() || labyTarget() || calcTarget() || marelleTarget() || rimesTarget() || agendaTarget() || motTarget() || ctrlTarget() || chambouleTarget();   // coloriage, machines égarées, refrain, figure, trésor, lettrine, sceau, lignes, morpion, labyrinthe, calcul, marelle, rimes, case à cocher, mot à signer, questions du contrôle, chamboule-tout et pompon passent avant les lettres
   const toSong = rn && Math.hypot(rn.x - p.x, rn.y - p.y) < 1600;
   const pull = toSong ? ((G.laby && !G.laby.end && rn === G.labyGoal) || rn === calcTarget() || (G.marelle && !G.marelle.end) || (G.rimes && !G.rimes.end) || rn === agendaTarget() || rn === motTarget() || rn === G.pompon || (G.colo && rn === G.colo.tgt) || (G.oie && rn === G.oie.de) || rn === G.cerf || scoubPulls(rn) || rn === G.luciT || rn === G.copain || (G.bh && (rn === G.bh.ball || rn === G.bh.spot)) || (rn && rn.rg) || (G.ha && (rn === G.ha.can || rn === G.ha.spot || rn === G.ha.rain)) ? 5 : 3) : 1.5;   // le labyrinthe, la bonne réponse, la marelle, les rimes, la case à cocher et le mot attirent plus fort : il faut traverser la foule
   if (toSong) goal = rn;
@@ -341,6 +344,7 @@ function botInput() {
   const perf = G.trous.length > 0 || G.enemies.some(e => e.type === 'perforatrice');   // les trous, et là où la perforatrice va retomber
   const tll = G.enemies.some(e => e.type === 'taillelec');   // la bouche du taille-crayon électrique
   const dat = G.enemies.some(e => e.type === 'dateur');   // le cadre du tampon dateur
+  const clt = G.digits.length > 0;   // les chiffres de la calculatrice
   for (let i = 0; i < 16; i++) {
     const a = i / 16 * TAU, dx = Math.cos(a), dy = Math.sin(a);
     let sc = 0;
@@ -379,6 +383,7 @@ function botInput() {
       if (perf) sc -= w * perfoDanger(x, y);
       if (tll) sc -= w * tailleDanger(x, y);
       if (dat) sc -= w * dateurDanger(x, y);
+      if (clt) sc -= w * caletDanger(x, y);
       const wm = Math.min(x, y, WORLD.w - x, WORLD.h - y);
       if (wm < 220) sc -= (220 - wm) * 0.03 * w;
     }
@@ -465,7 +470,7 @@ function endDash(p) {
 }
 function hurtPlayer(n, fromX, fromY) {
   const p = G.p; if (p.inv > 0 || G.state !== 'play') return;
-  p.hp -= n; p.inv = 1.1; G.cam.shake = 12; AU.play('hurt');
+  p.hp -= n; p.inv = 1.1; G.cam.shake = 12; AU.play('hurt'); G.hurtPage = (G.hurtPage || 0) + 1;
   if (G.ctrl) ctrlHurt();
   splat(p.x, p.y, 20, C.ink, 0.2, 10);
   const dx = p.x - fromX, dy = p.y - fromY, d = Math.hypot(dx, dy) || 1; p.vx += dx / d * 380; p.vy += dy / d * 380;
@@ -622,6 +627,8 @@ function stepPlay(dt) {
       stepTaillelec(e, dt, dx, dy, d, slow, hid); tx = MV.x; ty = MV.y; agil = MV.agil;
     } else if (e.type === 'dateur') {
       stepDateurEnemy(e, dt, dx, dy, d, slow, hid); tx = MV.x; ty = MV.y; agil = MV.agil;
+    } else if (e.type === 'calculette') {
+      stepCaletEnemy(e, dt, dx, dy, d, slow, hid); tx = MV.x; ty = MV.y; agil = MV.agil;
     } else e.rot += e.spin * dt;
     if (G.glaces) agil *= neigeEnemyGrip(e);   // les ratures glissent aussi sur le verglas
     const k = 1 - Math.exp(-dt * agil);
@@ -691,6 +698,7 @@ function stepPlay(dt) {
   stepPerfoFx(dt);   // les trous de la perforatrice, et les ratures qui tombent dedans
   stepTailleFx(dt);   // l'aspiration du taille-crayon électrique
   stepDateurFx(dt);   // les empreintes du tampon dateur, et les ratures datées
+  stepCaletFx(dt);   // les chiffres de la calculatrice, et son « hELLO »
   stepUnions(dt);   // CALLIGRAPHIE, CITATION, LUNE ROUSSE
   // ---- lunes en orbite
   if (S.moons) {
@@ -771,6 +779,7 @@ function stepPlay(dt) {
   stepPerfo(dt);   // la perforatrice égarée
   stepTaille(dt);   // le taille-crayon électrique égaré
   stepDateur(dt);   // le tampon dateur égaré
+  stepCalet(dt);   // la calculatrice égarée
   stepColo(dt);   // le coloriage magique, et les dessins qui ont pris vie
   stepVeillee(dt);   // la nuit de la colo, les lucioles et le bocal
   stepOie(dt);   // le jeu de l'oie, son dé et l'oie qui s'envole

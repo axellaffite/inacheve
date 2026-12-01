@@ -291,6 +291,12 @@ const AU = {
       case 'dateurWarn': [0, 1, 2, 3, 4, 5].forEach(i => this.noise(0.03, { f: 2600 + i * 200, q: 4, vol: 0.12, when: i * 0.12 })); this.tone(220, 0.8, { type: 'triangle', vol: 0.04, slide: 1.6 }); break;
       case 'dateurClac': if (this.throttle('dateurClac', 80)) { this.tone(90, 0.3, { type: 'sine', vol: 0.22, slide: 0.5 }); this.noise(0.14, { f: 700, q: 0.8, vol: 0.26 }); this.noise(0.05, { f: 4000, q: 3, vol: 0.1, when: 0.05 }); } break;
       case 'dateurJam': [0, 1, 2].forEach(i => this.noise(0.05, { f: 3000 - i * 500, q: 3, vol: 0.14, when: i * 0.12 })); this.tone(110, 0.5, { type: 'sine', vol: 0.12, slide: 0.5, when: 0.36 }); break;
+      // la calculatrice
+      case 'caletArrive': [0, 1].forEach(i => this.tone(1760 + i * 330, 0.08, { type: 'square', vol: 0.035, when: i * 0.12 })); break;
+      case 'caletBip': if (this.throttle('caletBip', 60)) { this.noise(0.02, { f: 3600, q: 3, vol: 0.12 }); this.tone(988 + 66 * (k % 10), 0.09, { type: 'square', vol: 0.03, when: 0.01 }); } break;
+      case 'caletLit': if (this.throttle('caletLit', 80)) { this.tone(110, 0.28, { type: 'sawtooth', vol: 0.05, slide: 0.9 }); this.tone(2093, 0.12, { type: 'square', vol: 0.025 }); this.noise(0.1, { f: 1500, q: 1, vol: 0.12 }); } break;
+      case 'caletHello': [0, 1, 2, 3, 4].forEach(i => this.tone([1047, 1319, 1568, 1568, 2093][i], 0.1, { type: 'square', vol: 0.03, when: i * 0.09 })); break;
+      case 'caletOff': [0, 1, 2].forEach(i => this.tone(1760 - i * 440, 0.1, { type: 'square', vol: 0.03, when: i * 0.12 })); break;
       // le taille-crayon électrique
       case 'tailleArrive': this.tone(110, 0.5, { type: 'sawtooth', vol: 0.035, slide: 2.2 }); this.tone(880, 0.12, { type: 'triangle', vol: 0.05, when: 0.45 }); break;
       case 'tailleWarn': this.tone(90, 0.85, { type: 'sawtooth', vol: 0.04, slide: 3 }); this.noise(0.8, { f: 900, q: 2, vol: 0.05, sweep: 2.5 }); break;

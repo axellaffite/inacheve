@@ -5,7 +5,7 @@
 /* =====================================================================
    MÉTA : à mettre à jour à CHAQUE itération (lu par tools/record.mjs)
    ===================================================================== */
-const GAME_META = { iteration: 38, date: '2026-11-30', title: 'La bibliothèque', chapter: 'XX', chapterName: 'La bibliothèque' };
+const GAME_META = { iteration: 39, date: '2026-12-01', title: 'La calculatrice', chapter: 'XX', chapterName: 'La bibliothèque' };
 const JOURNAL = [
   { iteration: 1, date: '2026-10-09', title: 'Le premier brouillon',
     notes: [
@@ -304,6 +304,14 @@ const JOURNAL = [
       "Les trois livres rangés, un livre animé s’ouvre devant l’étagère : un château de papier se déplie, la lune se lève, et « il était une fois… ». Les ratures qui écoutent l’histoire s’endorment : lentes, et plus fragiles. Un cœur et un bon point en prime.",
       "De nouvelles ratures : le marque-page, qui glisse sous la page et jaillit là où tu étais ; le livre volant, qui s’ouvre en grand et claque ses pages vers toi ; et le mouton de poussière, qui gonfle… atchoum !",
       "À 3:00, le Grand Dictionnaire s’ouvre en grand. Il lance ses mots, fait tourbillonner ses pages et dit « CHUT ! » : dans le cercle, ta plume se tait, il faut en sortir pour tirer. Une petite boîte à musique accompagne toute la page."
+    ] },
+  { iteration: 39, date: '2026-12-01', title: 'La calculatrice',
+    notes: [
+      "Bip bip ! Une sixième machine s’est échappée du bureau : la calculatrice. Vers 2:00, elle débarque sur chaque page, avec son panneau solaire et deux yeux sur son petit écran.",
+      "Elle tape un nombre sur ses touches… et l’affiche en grand sur la page, en chiffres à bâtons comme sur son écran. Les bâtons qui vont s’allumer clignotent en pointillés : sors-en vite !",
+      "Un bâton allumé fait mal à la goutte, mais il divise aussi par deux les ratures qui se trouvent dessous. Les plus petites n’y survivent pas : attire-les dans les chiffres !",
+      "D’abord un chiffre, puis deux, puis trois côte à côte. Biffée, elle affiche 0,7734… puis se retourne : hELLO ! Elle dit bonjour, et toutes les ratures autour sont divisées par deux.",
+      "Nouveau bon point « sans faute » : bats le patron d’une page sans prendre un seul coup. Et au devoir du jour, une nouvelle consigne : « Calculatrice autorisée »."
     ] }
 ];
 window.GAME_META = GAME_META;
