@@ -5,7 +5,7 @@
 /* =====================================================================
    MÉTA : à mettre à jour à CHAQUE itération (lu par tools/record.mjs)
    ===================================================================== */
-const GAME_META = { iteration: 39, date: '2026-12-01', title: 'La calculatrice', chapter: 'XX', chapterName: 'La bibliothèque' };
+const GAME_META = { iteration: 40, date: '2026-12-01', title: 'Le secrétariat', chapter: 'XXI', chapterName: 'Le secrétariat' };
 const JOURNAL = [
   { iteration: 1, date: '2026-10-09', title: 'Le premier brouillon',
     notes: [
@@ -312,6 +312,14 @@ const JOURNAL = [
       "Un bâton allumé fait mal à la goutte, mais il divise aussi par deux les ratures qui se trouvent dessous. Les plus petites n’y survivent pas : attire-les dans les chiffres !",
       "D’abord un chiffre, puis deux, puis trois côte à côte. Biffée, elle affiche 0,7734… puis se retourne : hELLO ! Elle dit bonjour, et toutes les ratures autour sont divisées par deux.",
       "Nouveau bon point « sans faute » : bats le patron d’une page sans prendre un seul coup. Et au devoir du jour, une nouvelle consigne : « Calculatrice autorisée »."
+    ] },
+  { iteration: 40, date: '2026-12-01', title: 'Le secrétariat',
+    notes: [
+      "Un quinzième cahier gris ardoise arrive sur le bureau : le secrétariat de l’école. Chapitre XXI : un papier à en-tête à petits carreaux, les casiers du courrier, une pendule bloquée sur 3 heures et un vieux téléphone à cadran. C’est d’ici que s’échappaient toutes les machines.",
+      "Une machine à écrire se pose sur la page, avec un clavier géant. Marche sur les touches, dans l’ordre, pour taper le mot : clac, clac… ding ! Le retour du chariot balaie toute la ligne d’un grand trait qui biffe les ratures. Un cœur et un bon point en prime.",
+      "De nouvelles ratures : l’élastique, qui se tend et se tire tout seul ; le rouleau de scotch, qui déroule un ruban collant (il colle aussi les ratures : attire-les dessus) ; et le bloc de post-it, dont les petits mots se collent… sur ton écran. Un pâté les décolle tous.",
+      "À 3:00, le Grand Classeur ouvre ses anneaux. Il lance ses intercalaires de toutes les couleurs, referme ses anneaux autour de toi (sors du cercle avant le « clac ! »), et crie « Secrétariat ! » pour appeler les six machines à la rescousse, une à une.",
+      "Quarantième passage : une petite musique de bureau, au rythme d’une machine à écrire, accompagne toute la page."
     ] }
 ];
 window.GAME_META = GAME_META;

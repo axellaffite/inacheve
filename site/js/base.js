@@ -614,6 +614,23 @@ const AU = {
       case 'haVie': [392, 493.88, 587.33, 783.99, 987.77, 1174.66, 1567.98].forEach((f, i) => this.tone(f, 0.25, { type: 'triangle', vol: 0.07, when: i * 0.08 })); this.tone(98, 1.2, { vol: 0.14 }); break;
       case 'haFouet': if (this.throttle('haFouet', 120)) { this.noise(0.08, { f: 2200, q: 1, vol: 0.08, sweep: 2 }); this.tone(1567.98, 0.06, { type: 'sine', vol: 0.03 }); } break;
       case 'haFin': [1174.66, 987.77, 783.99, 587.33].forEach((f, i) => this.tone(f, 0.3, { type: 'sine', vol: 0.05, when: i * 0.14 })); break;
+      // chapitre XXI : le secrétariat
+      case 'secKill': if (this.throttle('kill', 45)) { this.noise(0.05, { f: 2200, q: 1.5, vol: 0.08 }); this.tone([587.33, 659.25, 739.99, 783.99, 880][k % 5], 0.12, { type: 'square', vol: 0.02 }); } break;
+      case 'scotchRip': if (this.throttle('scotchRip', 120)) this.noise(0.55, { f: 2600, q: 0.8, vol: 0.06, sweep: 0.55 }); break;
+      case 'elastTend': if (this.throttle('elastTend', 140)) this.tone(160 + (k % 3) * 20, 0.75, { type: 'triangle', vol: 0.025, slide: 2.2 }); break;
+      case 'elastTir': if (this.throttle('elastTir', 90)) { this.tone(330, 0.3, { type: 'triangle', vol: 0.06, slide: 0.45 }); this.noise(0.05, { f: 1800, q: 2, vol: 0.05 }); } break;
+      case 'postitLance': if (this.throttle('postitLance', 120)) this.noise(0.12, { f: 3200, q: 1, vol: 0.04, sweep: 1.6 }); break;
+      case 'postitColle': this.noise(0.07, { f: 900, q: 1.2, vol: 0.1 }); this.tone(659.25, 0.12, { type: 'sine', vol: 0.04, slide: 0.8 }); break;
+      case 'interc': if (this.throttle('interc', 110)) for (let i = 0; i < 3; i++) this.noise(0.03, { f: 3000 + i * 700, q: 4, vol: 0.04, when: i * 0.04 }); break;
+      case 'anneauOuvre': this.tone(1046.5, 0.08, { type: 'square', vol: 0.03 }); this.tone(784, 0.1, { type: 'square', vol: 0.03, when: 0.08 }); this.noise(0.05, { f: 4000, q: 3, vol: 0.06 }); break;
+      case 'anneauClac': this.noise(0.09, { f: 2600, q: 1.2, vol: 0.22 }); this.tone(1567.98, 0.2, { type: 'sine', vol: 0.05 }); this.tone(98, 0.25, { vol: 0.14 }); break;
+      case 'appel': for (let i = 0; i < 14; i++) this.tone(i % 2 ? 1318.51 : 1567.98, 0.045, { type: 'square', vol: 0.025, when: i * 0.045 + (i >= 7 ? 0.2 : 0) }); break;
+      case 'boss21': [392, 493.88, 587.33, 783.99, 987.77].forEach((f, i) => this.tone(f, 0.45, { type: 'square', vol: 0.03, when: i * 0.09 })); this.noise(0.12, { f: 2600, q: 1.2, vol: 0.22, when: 0.5 }); this.tone(98, 1.6, { vol: 0.16, when: 0.5 }); break;
+      case 'dactyPose': this.noise(0.12, { f: 300, q: 1, vol: 0.18 }); this.tone(130.81, 0.3, { vol: 0.1 }); this.tone(2093, 0.4, { type: 'sine', vol: 0.03, when: 0.15 }); break;
+      case 'tape': this.noise(0.03, { f: 2200, q: 1, vol: 0.16 }); this.noise(0.02, { f: 5200, q: 2, vol: 0.06, when: 0.012 }); this.tone(110 + (k % 4) * 10, 0.05, { type: 'square', vol: 0.03 }); break;
+      case 'tapeVide': if (this.throttle('tapeVide', 80)) this.noise(0.025, { f: 1500, q: 1, vol: 0.06 }); break;
+      case 'ding': this.tone(2093, 1.3, { type: 'sine', vol: 0.09 }); this.tone(2093 * 2.76, 0.5, { type: 'sine', vol: 0.02 }); break;
+      case 'retour': for (let i = 0; i < 10; i++) this.noise(0.02, { f: 3000, q: 3, vol: 0.06, when: i * 0.035 }); this.noise(0.15, { f: 400, q: 1, vol: 0.2, when: 0.38 }); this.tone(196, 0.5, { type: 'triangle', vol: 0.08, when: 0.38, slide: 0.5 }); [783.99, 987.77, 1174.66, 1567.98].forEach((f, i) => this.tone(f, 0.3, { type: 'sine', vol: 0.05, when: 0.45 + i * 0.07 })); break;
       // chapitre XX : la bibliothèque
       case 'bibKill': if (this.throttle('kill', 45)) { this.noise(0.07, { f: 2600, q: 1.2, vol: 0.06, sweep: 0.6 }); this.tone([698.46, 783.99, 880, 1046.5, 1174.66][k % 5], 0.14, { type: 'triangle', vol: 0.035 }); } break;
       case 'marqueSous': if (this.throttle('marqueSous', 150)) this.noise(0.35, { f: 700, q: 1.5, vol: 0.05, sweep: 1.6 }); break;
@@ -697,6 +714,9 @@ const AU = {
   // la chanson du dernier jour (un air original en ré majeur, à quatre temps), une croche par case ; 0 = la note précédente continue
   // la chanson du cahier de sciences (un air original en sol majeur, à quatre temps), une croche par case ; 0 = la note précédente continue
   // la chanson de la bibliothèque (un air original en fa majeur, comme une boîte à musique), une croche par case
+  // la chanson du secrétariat (un air original en sol majeur, sur le rythme d'une machine à écrire), une croche par case
+  SECRET: [587.33, 0, 493.88, 0, 587.33, 659.25, 587.33, 0, 523.25, 0, 440, 0, 493.88, 0, 0, 0,
+           392, 0, 440, 493.88, 523.25, 0, 587.33, 0, 659.25, 587.33, 523.25, 440, 392, 0, 0, 0],
   BIBLIO: [523.25, 0, 0, 440, 466.16, 0, 523.25, 0, 587.33, 0, 523.25, 466.16, 440, 0, 0, 0,
            392, 0, 440, 466.16, 523.25, 0, 440, 0, 466.16, 0, 392, 0, 349.23, 0, 0, 0],
   SCIENCES: [587.33, 0, 493.88, 587.33, 783.99, 0, 739.99, 659.25, 587.33, 0, 523.25, 493.88, 440, 0, 0, 0,
@@ -834,6 +854,19 @@ const AU = {
       const n = this.CARILLON[s % 32];
       if (n && (s >= 8 || intensity > 0.15)) { this.tone(n, beat * 1.8, { type: 'sine', vol: 0.1, when, dest: this.mus, attack: 0.002 }); this.tone(n * 2.76, beat * 0.8, { type: 'sine', vol: 0.02, when, dest: this.mus, attack: 0.002 }); }
       if (bossOn && s % 2 === 0) this.noise(0.05, { f: 5000, q: 1, vol: 0.03, when });
+      return;
+    }
+    if (chap === 21) {   // la chanson du secrétariat : basse qui marche, petit piano de bureau, et la machine à écrire qui tient le rythme
+      const root = [98, 98, 130.81, 98, 146.83, 130.81, 146.83, 98][Math.floor(s / 4) % 8];
+      if (s % 2 === 0) this.tone(s % 4 === 0 ? root : root * 1.5, beat * 0.9, { type: 'triangle', vol: 0.15, when, dest: this.mus, attack: 0.005 });
+      const i = s % 32, n = this.SECRET[i];
+      if (n && (s >= 16 || intensity > 0.15)) {
+        this.tone(n, beat * 0.9, { type: 'square', vol: 0.014, when, dest: this.mus, attack: 0.004 });
+        this.tone(n * 2, beat * 0.5, { type: 'sine', vol: 0.02, when, dest: this.mus, attack: 0.002 });
+      }
+      if (s % 2 === 1 && intensity > 0.3) this.noise(0.025, { f: 3800, q: 2, vol: 0.028, when });   // les touches
+      if (i === 28) this.tone(2093, 0.9, { type: 'sine', vol: 0.025, when, dest: this.mus });   // ding !
+      if (bossOn && s % 2 === 0) this.noise(0.04, { f: 1800, q: 3, vol: 0.035, when });
       return;
     }
     if (chap === 20) {   // la chanson de la bibliothèque : basse feutrée, boîte à musique, et une page qui tourne
