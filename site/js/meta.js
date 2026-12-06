@@ -5,7 +5,7 @@
 /* =====================================================================
    MÉTA : à mettre à jour à CHAQUE itération (lu par tools/record.mjs)
    ===================================================================== */
-const GAME_META = { iteration: 40, date: '2026-12-01', title: 'Le secrétariat', chapter: 'XXI', chapterName: 'Le secrétariat' };
+const GAME_META = { iteration: 41, date: '2026-12-06', title: 'La bonne aventure', chapter: 'XXI', chapterName: 'Le secrétariat' };
 const JOURNAL = [
   { iteration: 1, date: '2026-10-09', title: 'Le premier brouillon',
     notes: [
@@ -320,6 +320,14 @@ const JOURNAL = [
       "De nouvelles ratures : l’élastique, qui se tend et se tire tout seul ; le rouleau de scotch, qui déroule un ruban collant (il colle aussi les ratures : attire-les dessus) ; et le bloc de post-it, dont les petits mots se collent… sur ton écran. Un pâté les décolle tous.",
       "À 3:00, le Grand Classeur ouvre ses anneaux. Il lance ses intercalaires de toutes les couleurs, referme ses anneaux autour de toi (sors du cercle avant le « clac ! »), et crie « Secrétariat ! » pour appeler les six machines à la rescousse, une à une.",
       "Quarantième passage : une petite musique de bureau, au rythme d’une machine à écrire, accompagne toute la page."
+    ] },
+  { iteration: 41, date: '2026-12-06', title: 'La bonne aventure',
+    notes: [
+      "Sur toutes les pages, vers 1:15, une cocotte en papier tombe à côté de toi. Pas celle du cahier de textes qui pince : celle-ci est gentille, elle dit la bonne aventure.",
+      "Ramasse-la et choisis une couleur en marchant dessus. La cocotte l’épelle en s’ouvrant et se fermant, « R, O, U, G, E », puis c’est à toi de choisir un chiffre.",
+      "Huit rabats, huit prédictions, mélangées à chaque cocotte : une pluie de lettrines d’or, un cœur, le temps qui s’arrête, la course du vent, la plume qui écrit deux fois plus vite, une fête de confettis qui balaie la page…",
+      "… un gage (« tourne trois fois sur toi-même », et ta plume tire tout autour), et le jeu de mots de la fin : « Une cocotte viendra te voir ! » Un petit oiseau en papier plié vient alors tourner autour de toi et donner des coups de bec aux ratures.",
+      "Le devoir du jour a un nouveau coup de pouce, « Cocotte bavarde ». Chaque bonne aventure rapporte un bon point, et ton voisin de table a toujours son avis sur la couleur à choisir."
     ] }
 ];
 window.GAME_META = GAME_META;

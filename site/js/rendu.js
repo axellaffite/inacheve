@@ -362,6 +362,8 @@ function drawWorld() {
   drawColoHeld();   // le crayon de couleur en main
   drawCerf();   // le cerf-volant, par terre ou en l'air au bout de son fil
   drawScoub();   // le scoubidou : les fils par terre, le fil tressé, les nœuds et les ratures ficelées
+  drawCoc();   // la cocotte en papier, ses pastilles, l'oiseau plié et les prédictions en cours
+  drawCocFortune();   // la prédiction, sur son billet
   for (const pt of G.points) {
     if (pt.done) { const k = (pt.t - pt.fall) / 0.6; ctx.strokeStyle = 'rgba(18,39,95,' + (1 - k) + ')'; ctx.lineWidth = 6 * (1 - k) + 1; ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r * ease(k), 0, TAU); ctx.stroke(); continue; }
     if (pt.t < 0) continue;
@@ -606,6 +608,7 @@ function endTally() {
   if (G.dactys) parts.push(['mots tapés à la machine', G.dactys]);
   if (G.cerfs) parts.push(['cerfs-volants', G.cerfs]);
   if (G.scoubs) parts.push(['scoubidous', G.scoubs]);
+  if (G.cocottes) parts.push(['cocottes', G.cocottes]);
   if (parts.length > 4) parts.splice(1, parts.length - 4);   // la copie ne déborde plus : les dictées et les trois derniers exploits
   return parts.length > 1 ? [parts.map(q => q[0]).join(' · '), parts.map(q => q[1]).join(' · ')] : ['dictées réussies', G.dictees];
 }
@@ -679,6 +682,7 @@ function render() {
     drawOieArrow();
     drawCerfArrow();
     drawScoubArrow();
+    drawCocArrow();
     drawHaArrow();
     drawRgArrow();
     drawDactyArrow();

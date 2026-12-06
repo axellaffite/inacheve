@@ -118,15 +118,20 @@ async function load(seed) {
 // écrire se pose au-dessus de la goutte : le pilote marche sur les touches géantes dans l'ordre et tape le mot ; « ding ! », et le
 // retour du chariot balaie toute la ligne. Un post-it se colle sur l'écran, les anneaux du classeur se referment, le scotch et
 // l'élastique vers 1:00, puis le Grand Classeur à 3:00, qui appelle les machines du secrétariat à la rescousse.
+// Montage (itération 41, « La cocotte en papier ») : au chapitre I, une cocotte en papier tombe à côté de la goutte. Le pilote
+// la ramasse, marche sur une couleur ; la cocotte l'épelle en s'ouvrant et se fermant, puis il choisit un chiffre et elle dit la
+// bonne aventure : « Une cocotte viendra te voir ! », et un oiseau en papier plié tourne autour de lui en donnant des coups de bec.
+// Puis trois autres pages, trois autres prédictions : la fête (une couronne de confettis), le temps qui s'arrête, le gage de la
+// toupie. Et le Grand Classeur à 3:00, au secrétariat.
 const STEPS = [
-  { act: () => { const c = window.__cap; c.voisin(0); c.debloque(21); c.bureau(21); }, cap: ['Un quinzième cahier arrive sur le bureau : le secrétariat'], play: 3.4 },
-  { act: () => { const c = window.__cap; c.start(21); c.skip(4); c.machine(0); }, cap: ['Une vieille machine à écrire se pose sur la page'], play: 4.5 },
-  { cap: ['Marche sur les touches géantes, dans l’ordre, pour taper le mot'], play: 8, need: r => r.dacty >= 2 || r.dactys >= 1 },
-  { act: () => { const c = window.__cap, r = c.state(); if (!r.dactys && r.dacty !== 9) c.machine(r.dactyWord.length - 1); }, cap: ['Ding ! Le retour du chariot balaie toute la ligne'], play: 5.5, need: r => r.dactys >= 1 },
-  { skip: 26, act: () => { window.__cap.postit(0); }, cap: ['Le bloc de post-it colle ses petits mots… sur ton écran !', 'Un pâté les décolle tous d’un coup'], play: 4.5 },
-  { skip: 20, act: () => { window.__cap.anneau(); }, cap: ['Le scotch colle aux pattes, l’élastique se tire tout seul', 'Et les anneaux du classeur se referment : sors du cercle !'], play: 6.5 }
+  { act: () => { const c = window.__cap; c.voisin(0); c.start(1); c.level(12); c.skip(3); c.cocotte('ami'); }, cap: ['Une cocotte en papier… qui ne pince pas : elle dit la bonne aventure', 'Choisis une couleur : la cocotte l’épelle en s’ouvrant'], play: 3 },
+  { cap: ['Puis un chiffre… et elle te dit la bonne aventure'], play: 3.5, need: r => r.cocottes >= 1 },
+  { cap: ['« Une cocotte viendra te voir ! » : un oiseau en papier plié'], play: 5.5, need: r => r.cocBird },
+  { act: () => { const c = window.__cap; c.start(4); c.skip(3); c.cocotte('fete'); }, cap: ['Sur la carte au trésor : « Ta fête sera la plus belle ! »'], play: 9.5, need: r => r.cocottes >= 1 },
+  { act: () => { const c = window.__cap; c.start(19); c.skip(3); c.cocotte('temps'); }, cap: ['Au cahier de sciences : « Le temps s’arrêtera ! »'], play: 9.5, need: r => r.cocottes >= 1 },
+  { act: () => { const c = window.__cap; c.start(21); c.skip(3); c.cocotte('toupie'); }, cap: ['Au secrétariat, un gage : « Tourne trois fois sur toi-même ! »'], play: 9.5, need: r => r.cocottes >= 1 }
 ];
-const BOSS_AT = 180, BOSS_FILM = 22;   // le Grand Classeur arrive à 3:00 ; secondes de combat filmées au plus (la suite est sautée)
+const BOSS_AT = 180, BOSS_FILM = 16;   // le Grand Classeur arrive à 3:00 ; secondes de combat filmées au plus (la suite est sautée)
 const argOf = (st, s) => st.arg ? st.arg(s) : undefined;
 // Joue tout le montage en accéléré (sans filmer) pour savoir comment se termine la partie avec la graine s
 async function simulate(s) {
@@ -139,14 +144,14 @@ async function simulate(s) {
   const r = await page.evaluate(() => { for (let i = 0; i < 320; i++) { window.__cap.skip(1); const r = window.__cap.state(); if (r.state === 'victory' || r.state === 'gameover') return r; } return window.__cap.state(); });
   return { ...r, ok };
 }
-// une bonne graine : la calculatrice dit bonjour à l'écran, puis le Boulier tombe avant la fin du tournage
+// une bonne graine : les quatre prédictions se réalisent à l'écran, puis le Grand Classeur tombe avant la fin du tournage
 const good = r => r.ok && r.state === 'victory' && r.chapter === 21 && r.t <= BOSS_AT + 75;
 let SEED = SEED_ARG ? parseInt(SEED_ARG, 10) : null;
 if (SEED === null && !SMOKE) {
   let best = null;
   for (const s of [42, 7, 5, 99, 3, 11, 23, 64, 1, 8, 13, 21]) {
     const r = await simulate(s);
-    console.log(`graine ${s} : ${r.state} à ${r.t.toFixed(0)} s (chapitre ${r.chapter}, niveau ${r.level}, ${r.hp} cœur(s), ${r.dactys} mot(s) tapé(s), ${r.appels} machine(s) appelée(s), ok ${r.ok})`);
+    console.log(`graine ${s} : ${r.state} à ${r.t.toFixed(0)} s (chapitre ${r.chapter}, niveau ${r.level}, ${r.hp} cœur(s), ${r.cocottes} cocotte(s), ok ${r.ok})`);
     const score = x => (good(x) ? 1e6 : 0) + (x.ok ? 1e5 : 0) + (x.state === 'victory' ? 5e4 - x.t : x.t);
     if (!best || score(r) > score(best.r)) best = { s, r };
     if (good(r)) break;
@@ -174,6 +179,9 @@ if (SMOKE) {
     for (const [chapter, n] of [[6, 0], [11, 1], [13, 2]]) { window.__cap.start(chapter); window.__cap.skip(3); window.__cap.coloriage(n); for (let i = 0; i < 30; i++) { window.__cap.skip(1); if (i % 5 === 0) window.__cap.frames(1); } }
     for (const [chapter, sky] of [[1, 0], [2, 0.5], [3, 0.8], [4, 0.2], [5, 0.9], [6, 0.6], [9, 0.85], [13, 0.4], [16, 0.7], [18, 0.9], [19, 0.5], [20, 0.6], [21, 0.4]]) { window.__cap.start(chapter); window.__cap.skip(3); if (chapter === 16) window.__cap.veillee(); window.__cap.cerfvolant(sky); for (let i = 0; i < 24; i++) { window.__cap.skip(1); if (i % 4 === 0) window.__cap.frames(1); } }
     for (const [chapter, knots] of [[1, 0], [2, 1], [3, 2], [4, 0], [5, 1], [6, 2], [7, 0], [8, 1], [10, 2], [12, 0], [15, 1], [17, 2], [19, 0], [20, 1], [21, 2]]) { window.__cap.start(chapter); window.__cap.skip(30); window.__cap.scoubidou(knots); for (let i = 0; i < 24; i++) { window.__cap.skip(1); if (i % 4 === 0) window.__cap.frames(1); } }
+    for (const [chapter, force] of [[1, 'or'], [2, 'coeur'], [3, 'temps'], [4, 'vent'], [5, 'deux'], [6, 'fete'], [7, 'toupie'], [8, 'ami'], [10, 'temps'], [12, 'fete'], [15, 'ami'], [17, 'toupie'], [18, 'vent'], [19, 'deux'], [20, 'or'], [21, 'coeur']]) { window.__cap.start(chapter); window.__cap.skip(4); window.__cap.cocotte(force); for (let i = 0; i < 16; i++) { window.__cap.skip(1); if (i % 4 === 0) window.__cap.frames(1); } }
+    window.__cap.start(9); window.__cap.skip(4); window.__cap.cocotte(); for (let i = 0; i < 12; i++) { window.__cap.skip(1); if (i % 4 === 0) window.__cap.frames(1); }
+    window.__cap.devoir({ chapter: 11, consigne: 'miroir', pouce: 'cocotte', seed: 11 }); for (let i = 0; i < 40; i++) { window.__cap.skip(1); if (i % 8 === 0) window.__cap.frames(1); }
     window.__cap.devoir({ chapter: 9, consigne: 'double', pouce: 'fils', seed: 9 }); for (let i = 0; i < 40; i++) { window.__cap.skip(1); if (i % 8 === 0) window.__cap.frames(1); }
     window.__cap.devoir({ chapter: 7, consigne: 'courant', pouce: 'pluie', seed: 7 }); window.__cap.skip(3); window.__cap.cerfvolant(0.5); for (let i = 0; i < 16; i++) { window.__cap.skip(1); if (i % 4 === 0) window.__cap.frames(1); }
     for (const [chapter, pos] of [[1, 0], [8, 10], [16, 12], [7, 3]]) { window.__cap.start(chapter); window.__cap.skip(3); if (chapter === 16) window.__cap.veillee(); window.__cap.oie(pos); for (let i = 0; i < 30; i++) { window.__cap.skip(1); if (i % 5 === 0) window.__cap.frames(1); } }
@@ -237,7 +245,7 @@ if (st.state !== 'gameover' && st.state !== 'victory') {
     if (st.state === 'victory') await cap('Quelques pages plus tard…', 3);
   }
 }
-// l'écran de fin compte les mots tapés à la machine
+// l'écran de fin compte les cocottes
 if (st.state === 'victory' || st.state === 'gameover') await grab(6.5);
 else await grab(1);
 // retour à l'écran titre

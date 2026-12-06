@@ -88,6 +88,7 @@ function newGame(demo, start = 1, devoir = null) {
     foyers: [], zaps: [], ha: null, nextHa: HA.first, haricots: 0, haKills: 0, haSeen: false, haCanSeen: false, morphSeen: false, foyerSeen: false, grossiSeen: false,
     cerf: null, nextCerf: CERF.first, cerfs: 0, cerfKills: 0,   // les explications du cerf-volant (cerfSeen, cerfRunSeen) ne sont données qu'une fois par visite
     scoub: null, nextScoub: null, scoubLoops: [], scoubBits: [], scoubWave: null, scoubs: 0, scoubTied: 0, scoubKills: 0,   // le scoubidou (scoubSeen, scoubLoopSeen : une fois par visite)
+    coc: null, nextCoc: null, cocBuff: {}, cocBird: null, cocSpin: null, cocWave: null, cocClock: null, cocFort: null, cocottes: 0, cocKills: 0,   // la cocotte en papier (cocSeen, cocColSeen, cocNumSeen : une fois par visite)
     v: null, voisinKills: 0, voisinLends: 0, voisinStops: 0
   });
   const hp = demo ? 7 : 6;
@@ -143,6 +144,7 @@ function turnPage() {
     copain: null, nextCopain: FARA.first, fara: [], fpath: [], partis: [], dedis: [], ronde: null, vent: null, brosse: null, crisses: [],
     glaces: null, claque: null, avalanches: [], bh: null, nextBh: BH.first, cerf: null, nextCerf: CERF.first,
     scoub: null, nextScoub: null, scoubLoops: [], scoubBits: [], scoubWave: null,
+    coc: null, nextCoc: null, cocBuff: {}, cocBird: null, cocSpin: null, cocWave: null, cocClock: null, cocFort: null,
     foyers: [], zaps: [], ha: null, nextHa: HA.first, chuts: [], rg: null, nextRg: RG.first,
     scotchs: [], anneaux: [], postits: [], dacty: null, nextDacty: DACTY.first
   });
@@ -318,9 +320,9 @@ function botInput() {
   const need = G.dicteeWord[G.dicteeProg];
   for (const it of G.items) { const d = Math.hypot(it.x - p.x, it.y - p.y) - (it.ch === need ? 160 : 0) - (it.rare ? 80 : 0); if (d < gd && d < 520) { gd = d; goal = it; } }
   if (soleilFreezeBot()) return { x: 0, y: 0, dash: false };   // « soleil ! » : on ne bouge plus
-  const rn = scoubRun() || veilleeTarget() || farandoleTarget() || bonhommeTarget() || haricotTarget() || rangeTarget() || dactyTarget() || coloTarget() || oieTarget() || scoubTarget() || cerfTarget() || caletTarget() || dateurTarget() || photoTarget() || agrafTarget() || perfoTarget() || tailleTarget() || (G.refrain && G.refrain.notes[G.refrain.prog]) || figureTarget() || tresorTarget() || enluTarget() || sceauTarget() || lignesTarget() || morpionTarget() || labyTarget() || calcTarget() || marelleTarget() || rimesTarget() || agendaTarget() || motTarget() || ctrlTarget() || chambouleTarget();   // coloriage, machines égarées, refrain, figure, trésor, lettrine, sceau, lignes, morpion, labyrinthe, calcul, marelle, rimes, case à cocher, mot à signer, questions du contrôle, chamboule-tout et pompon passent avant les lettres
+  const rn = scoubRun() || cocRun() || veilleeTarget() || farandoleTarget() || bonhommeTarget() || haricotTarget() || rangeTarget() || dactyTarget() || coloTarget() || oieTarget() || scoubTarget() || cocTarget() || cerfTarget() || caletTarget() || dateurTarget() || photoTarget() || agrafTarget() || perfoTarget() || tailleTarget() || (G.refrain && G.refrain.notes[G.refrain.prog]) || figureTarget() || tresorTarget() || enluTarget() || sceauTarget() || lignesTarget() || morpionTarget() || labyTarget() || calcTarget() || marelleTarget() || rimesTarget() || agendaTarget() || motTarget() || ctrlTarget() || chambouleTarget();   // coloriage, machines égarées, refrain, figure, trésor, lettrine, sceau, lignes, morpion, labyrinthe, calcul, marelle, rimes, case à cocher, mot à signer, questions du contrôle, chamboule-tout et pompon passent avant les lettres
   const toSong = rn && Math.hypot(rn.x - p.x, rn.y - p.y) < 1600;
-  const pull = toSong ? ((G.laby && !G.laby.end && rn === G.labyGoal) || rn === calcTarget() || (G.marelle && !G.marelle.end) || (G.rimes && !G.rimes.end) || rn === agendaTarget() || rn === motTarget() || rn === G.pompon || (G.colo && rn === G.colo.tgt) || (G.oie && rn === G.oie.de) || rn === G.cerf || scoubPulls(rn) || rn === G.luciT || rn === G.copain || (G.bh && (rn === G.bh.ball || rn === G.bh.spot)) || (rn && (rn.rg || rn.dacty)) || (G.ha && (rn === G.ha.can || rn === G.ha.spot || rn === G.ha.rain)) ? 5 : 3) : 1.5;   // le labyrinthe, la bonne réponse, la marelle, les rimes, la case à cocher et le mot attirent plus fort : il faut traverser la foule
+  const pull = toSong ? ((G.laby && !G.laby.end && rn === G.labyGoal) || rn === calcTarget() || (G.marelle && !G.marelle.end) || (G.rimes && !G.rimes.end) || rn === agendaTarget() || rn === motTarget() || rn === G.pompon || (G.colo && rn === G.colo.tgt) || (G.oie && rn === G.oie.de) || rn === G.cerf || scoubPulls(rn) || cocPulls(rn) || rn === G.luciT || rn === G.copain || (G.bh && (rn === G.bh.ball || rn === G.bh.spot)) || (rn && (rn.rg || rn.dacty)) || (G.ha && (rn === G.ha.can || rn === G.ha.spot || rn === G.ha.rain)) ? 5 : 3) : 1.5;   // le labyrinthe, la bonne réponse, la marelle, les rimes, la case à cocher et le mot attirent plus fort : il faut traverser la foule
   if (toSong) goal = rn;
   if (!goal) goal = { x: WORLD.w / 2 + Math.cos(G.t * 0.21) * 700, y: WORLD.h / 2 + Math.sin(G.t * 0.17) * 420 };
   const gdx = goal.x - p.x, gdy = goal.y - p.y, gl = Math.hypot(gdx, gdy) || 1;
@@ -420,7 +422,7 @@ function stepPlayer(dt) {
     if (p.dashT <= 0) endDash(p);
   } else if (!pinned) {
     const sl = (G.cafes.length ? cafeSlow(p.x, p.y) : 1) * (G.colles.length ? colleSlow(p.x, p.y) : 1) * dernierSlow() * scotchSlow(p);   // une flaque de café (ou de colle, ou un ruban de scotch) colle aux pattes
-    const tx = inp.x * S.speed * sl, ty = inp.y * S.speed * sl, k = 1 - Math.exp(-dt * (G.glaces ? neigeGrip(p) : 14));   // sur le verglas, ça glisse
+    const tx = inp.x * S.speed * sl * cocSpeed(), ty = inp.y * S.speed * sl * cocSpeed(), k = 1 - Math.exp(-dt * (G.glaces ? neigeGrip(p) : 14));   // sur le verglas, ça glisse
     p.vx = lerp(p.vx, tx, k); p.vy = lerp(p.vy, ty, k);
   }
   const oy = p.y;
@@ -439,7 +441,7 @@ function stepPlayer(dt) {
     for (const e of G.enemies) { let d = (e.x - p.x) ** 2 + (e.y - p.y) ** 2; if (e.ghost) continue; if ((e.isBoss || ERRANTES.has(e.type)) && d < 480 * 480) d *= 0.15; else if (G.agenda && e.type === G.agenda.type && !G.agenda.box && d < 520 * 520) d *= 0.15; else if (e.q && d < 520 * 520) d *= 0.15; if (d < bd) { bd = d; tgt = e; } }
     const boite = chambouleAim(bd); if (boite) { tgt = boite; bd = boite.w; }   // le chamboule-tout : les boîtes à portée d'abord
     if (tgt) {
-      p.fireCd = 1 / S.rate;
+      p.fireCd = 1 / (S.rate * cocRate());   // « tu écriras deux fois plus vite »
       const lead = Math.sqrt(bd) / S.pspeed;
       const a = Math.atan2(tgt.y + tgt.vy * lead * 0.5 - p.y, tgt.x + tgt.vx * lead * 0.5 - p.x);
       p.look = a;
@@ -795,6 +797,7 @@ function stepPlay(dt) {
   stepOie(dt);   // le jeu de l'oie, son dé et l'oie qui s'envole
   stepCerf(dt);   // le cerf-volant, sa queue et son looping
   stepScoub(dt);   // le scoubidou, son fil tressé et ses nœuds
+  stepCoc(dt);   // la cocotte en papier et ses prédictions
   stepDernierFx(dt);   // le chewing-gum aux pattes, le courant d'air, la brosse et les cercles de craie
   stepNeigeFx(dt);   // le verglas, la claque de la Moufle et les avalanches
   stepBonhomme(dt);   // la boule qui roule, le bonhomme de neige qui prend vie
