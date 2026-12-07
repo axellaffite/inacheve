@@ -5,7 +5,7 @@
 /* =====================================================================
    MÉTA : à mettre à jour à CHAQUE itération (lu par tools/record.mjs)
    ===================================================================== */
-const GAME_META = { iteration: 41, date: '2026-12-06', title: 'La bonne aventure', chapter: 'XXI', chapterName: 'Le secrétariat' };
+const GAME_META = { iteration: 42, date: '2026-12-07', title: 'La cantine', chapter: 'XXII', chapterName: 'La cantine' };
 const JOURNAL = [
   { iteration: 1, date: '2026-10-09', title: 'Le premier brouillon',
     notes: [
@@ -328,6 +328,14 @@ const JOURNAL = [
       "Huit rabats, huit prédictions, mélangées à chaque cocotte : une pluie de lettrines d’or, un cœur, le temps qui s’arrête, la course du vent, la plume qui écrit deux fois plus vite, une fête de confettis qui balaie la page…",
       "… un gage (« tourne trois fois sur toi-même », et ta plume tire tout autour), et le jeu de mots de la fin : « Une cocotte viendra te voir ! » Un petit oiseau en papier plié vient alors tourner autour de toi et donner des coups de bec aux ratures.",
       "Le devoir du jour a un nouveau coup de pouce, « Cocotte bavarde ». Chaque bonne aventure rapporte un bon point, et ton voisin de table a toujours son avis sur la couleur à choisir."
+    ] },
+  { iteration: 42, date: '2026-12-07', title: 'La cantine',
+    notes: [
+      "Midi sonne : un seizième cahier rouge brique arrive sur le bureau, la cantine. Chapitre XXII : une toile cirée à carreaux, les longues tables et leurs bancs, l’horloge bloquée sur midi et l’ardoise du menu du jour, écrite à la craie. La marge du secrétariat l’avait promise !",
+      "Le tapis du self se pose sur la page et les assiettes défilent. L’ardoise dit le menu : une entrée, un plat, un dessert. Marche sur les bonnes assiettes quand elles passent pour remplir ton plateau.",
+      "Plateau complet : « Bon appétit ! », un cœur… et coup de sifflet : « En rang deux par deux ! » Les ratures alentour se mettent en rang, se donnent la main et restent sages un moment. Sages, mais plus fragiles.",
+      "De nouvelles ratures : la cosse, qui crache des petits pois qui rebondissent sur les bords de la page ; la purée, qui lance sa sauce en cloche (sors du rond, et gare aux flaques qui collent) ; et le pot de yaourt, dont l’opercule revient comme un boomerang.",
+      "À 3:00, la Grande Marmite sort de la cuisine. Elle lance la soupe en couronne autour de toi, fait bouillir ses bulles en spirale, et son couvercle revient toujours. En colère, elle crie « À table ! ». Une petite polka de midi accompagne toute la page."
     ] }
 ];
 window.GAME_META = GAME_META;

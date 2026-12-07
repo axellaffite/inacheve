@@ -614,6 +614,20 @@ const AU = {
       case 'haVie': [392, 493.88, 587.33, 783.99, 987.77, 1174.66, 1567.98].forEach((f, i) => this.tone(f, 0.25, { type: 'triangle', vol: 0.07, when: i * 0.08 })); this.tone(98, 1.2, { vol: 0.14 }); break;
       case 'haFouet': if (this.throttle('haFouet', 120)) { this.noise(0.08, { f: 2200, q: 1, vol: 0.08, sweep: 2 }); this.tone(1567.98, 0.06, { type: 'sine', vol: 0.03 }); } break;
       case 'haFin': [1174.66, 987.77, 783.99, 587.33].forEach((f, i) => this.tone(f, 0.3, { type: 'sine', vol: 0.05, when: i * 0.14 })); break;
+      // chapitre XXII : la cantine
+      case 'cantKill': if (this.throttle('kill', 45)) { this.tone([1046.5, 1174.66, 1318.51, 1567.98, 1760][k % 5], 0.18, { type: 'sine', vol: 0.035 }); this.noise(0.04, { f: 5200, q: 6, vol: 0.05 }); } break;
+      case 'cossePop': if (this.throttle('cossePop', 90)) { this.noise(0.05, { f: 900, q: 2, vol: 0.12 }); for (let i = 0; i < 4; i++) this.tone(700 + i * 90, 0.04, { type: 'sine', vol: 0.03, when: 0.03 + i * 0.03 }); } break;
+      case 'poisRebond': if (this.throttle('poisRebond', 70)) this.tone(1400 + (Math.random() * 300 | 0), 0.035, { type: 'sine', vol: 0.025 }); break;
+      case 'pureeLob': if (this.throttle('pureeLob', 110)) { this.noise(0.12, { f: 500, q: 1.5, vol: 0.08, sweep: 1.8 }); this.tone(220, 0.15, { type: 'sine', vol: 0.05, slide: 1.8 }); } break;
+      case 'plouf2': if (this.throttle('plouf2', 60)) { this.noise(0.2, { f: 400, q: 1, vol: 0.16, sweep: 0.5 }); this.tone(140, 0.2, { type: 'sine', vol: 0.08, slide: 0.6 }); } break;
+      case 'operc': if (this.throttle('operc', 100)) { this.noise(0.4, { f: 2400, q: 3, vol: 0.05, sweep: 0.6 }); this.tone(880, 0.3, { type: 'triangle', vol: 0.02, slide: 1.4 }); } break;
+      case 'bulle': if (this.throttle('bulle', 90)) this.tone(300 + (Math.random() * 200 | 0), 0.08, { type: 'sine', vol: 0.05, slide: 2.4 }); break;
+      case 'louche': this.noise(0.3, { f: 600, q: 1, vol: 0.12, sweep: 1.6 }); this.tone(196, 0.4, { type: 'triangle', vol: 0.08, slide: 1.5 }); break;
+      case 'boss22': [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => this.tone(f, 0.4, { type: 'triangle', vol: 0.06, when: i * 0.1 })); this.tone(130.81, 1.6, { vol: 0.16, when: 0.45 }); this.noise(0.6, { f: 500, q: 0.8, vol: 0.1, when: 0.45, sweep: 0.5 }); break;
+      case 'selfPose': for (let i = 0; i < 8; i++) this.noise(0.03, { f: 1800, q: 4, vol: 0.05, when: i * 0.05 }); this.tone(196, 0.35, { type: 'triangle', vol: 0.08 }); break;
+      case 'selfPrend': [659.25, 783.99, 1046.5].slice(0, 1 + (k % 3)).forEach((f, i) => this.tone(f, 0.18, { type: 'triangle', vol: 0.08, when: i * 0.06 })); this.noise(0.04, { f: 5200, q: 6, vol: 0.06 }); break;
+      case 'pasAuMenu': if (this.throttle('pasAuMenu', 200)) { this.tone(330, 0.12, { type: 'square', vol: 0.03 }); this.tone(262, 0.16, { type: 'square', vol: 0.03, when: 0.1 }); } break;
+      case 'bonAppetit': [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5].forEach((f, i) => this.tone(f, 0.22, { type: 'triangle', vol: 0.08, when: i * 0.09 })); this.tone(2093, 1.2, { type: 'sine', vol: 0.04, when: 0.55 }); break;
       // chapitre XXI : le secrétariat
       case 'secKill': if (this.throttle('kill', 45)) { this.noise(0.05, { f: 2200, q: 1.5, vol: 0.08 }); this.tone([587.33, 659.25, 739.99, 783.99, 880][k % 5], 0.12, { type: 'square', vol: 0.02 }); } break;
       case 'scotchRip': if (this.throttle('scotchRip', 120)) this.noise(0.55, { f: 2600, q: 0.8, vol: 0.06, sweep: 0.55 }); break;
@@ -723,6 +737,9 @@ const AU = {
   // la chanson du cahier de sciences (un air original en sol majeur, à quatre temps), une croche par case ; 0 = la note précédente continue
   // la chanson de la bibliothèque (un air original en fa majeur, comme une boîte à musique), une croche par case
   // la chanson du secrétariat (un air original en sol majeur, sur le rythme d'une machine à écrire), une croche par case
+  // la chanson de la cantine (un air original en do majeur, une polka de midi), une croche par case
+  CANTINE: [523.25, 0, 659.25, 0, 783.99, 0, 659.25, 783.99, 880, 0, 783.99, 0, 659.25, 0, 0, 0,
+            698.46, 0, 587.33, 0, 659.25, 0, 523.25, 587.33, 493.88, 0, 587.33, 0, 523.25, 0, 0, 0],
   SECRET: [587.33, 0, 493.88, 0, 587.33, 659.25, 587.33, 0, 523.25, 0, 440, 0, 493.88, 0, 0, 0,
            392, 0, 440, 493.88, 523.25, 0, 587.33, 0, 659.25, 587.33, 523.25, 440, 392, 0, 0, 0],
   BIBLIO: [523.25, 0, 0, 440, 466.16, 0, 523.25, 0, 587.33, 0, 523.25, 466.16, 440, 0, 0, 0,
@@ -862,6 +879,20 @@ const AU = {
       const n = this.CARILLON[s % 32];
       if (n && (s >= 8 || intensity > 0.15)) { this.tone(n, beat * 1.8, { type: 'sine', vol: 0.1, when, dest: this.mus, attack: 0.002 }); this.tone(n * 2.76, beat * 0.8, { type: 'sine', vol: 0.02, when, dest: this.mus, attack: 0.002 }); }
       if (bossOn && s % 2 === 0) this.noise(0.05, { f: 5000, q: 1, vol: 0.03, when });
+      return;
+    }
+    if (chap === 22) {   // la chanson de la cantine : basse « oum-pa », un petit accordéon, et les couverts qui tintent
+      const root = [130.81, 130.81, 174.61, 130.81, 196, 196, 130.81, 130.81][Math.floor(s / 4) % 8];
+      if (s % 4 === 0) this.tone(root, beat * 0.9, { type: 'triangle', vol: 0.16, when, dest: this.mus, attack: 0.005 });
+      if (s % 4 === 2) { this.tone(root * 2.5, beat * 0.6, { type: 'square', vol: 0.012, when, dest: this.mus, attack: 0.004 }); this.tone(root * 3, beat * 0.6, { type: 'square', vol: 0.012, when, dest: this.mus, attack: 0.004 }); }
+      const i = s % 32, n = this.CANTINE[i];
+      if (n && (s >= 16 || intensity > 0.15)) {
+        this.tone(n, beat * 0.95, { type: 'sawtooth', vol: 0.012, when, dest: this.mus, attack: 0.01 });
+        this.tone(n, beat * 0.95, { type: 'triangle', vol: 0.05, when, dest: this.mus, attack: 0.01 });
+      }
+      if (s % 2 === 1 && intensity > 0.3) this.noise(0.02, { f: 6000, q: 8, vol: 0.03, when });   // les couverts
+      if (i === 30) this.tone(2637, 0.8, { type: 'sine', vol: 0.02, when, dest: this.mus });   // un verre qui tinte
+      if (bossOn && s % 2 === 0) this.noise(0.05, { f: 700, q: 2, vol: 0.04, when });
       return;
     }
     if (chap === 21) {   // la chanson du secrétariat : basse qui marche, petit piano de bureau, et la machine à écrire qui tient le rythme

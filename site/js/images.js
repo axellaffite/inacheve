@@ -35,6 +35,7 @@ const BON_SOURCES = [
   [() => G.haricots || 0, 1, 'haricot magique'],
   [() => G.contes || 0, 1, 'histoire du soir'],
   [() => G.dactys || 0, 1, 'lettre tapée à la machine'],
+  [() => G.plateaux || 0, 1, 'plateau du self complet'],
   [() => G.cerfs || 0, 1, 'cerf-volant dans les nuages'],
   [() => G.scoubs || 0, 1, 'scoubidou fini'],
   [() => G.cocottes || 0, 1, 'bonne aventure'],
