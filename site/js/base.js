@@ -690,6 +690,15 @@ const AU = {
       case 'cocOpen': this.noise(0.45, { f: 1500, q: 0.8, vol: 0.06, sweep: 2 }); break;
       case 'cocFortune': [783.99, 987.77, 1174.66, 1567.98, 1975.53].forEach((f, i) => this.tone(f, 0.4, { type: 'sine', vol: 0.06, when: i * 0.08 })); this.tone(392, 0.8, { type: 'triangle', vol: 0.05 }); break;
       case 'cocBird': [1760, 2093, 1760].forEach((f, i) => this.tone(f, 0.08, { type: 'sine', vol: 0.05, when: i * 0.09, slide: 1.2 })); this.noise(0.2, { f: 2200, q: 1, vol: 0.04, when: 0.05 }); break;
+      // le cache-cache des gommettes (itération 43)
+      case 'cacheNew': [1318.51, 1567.98, 1318.51, 1567.98].forEach((f, i) => this.tone(f, 0.08, { type: 'sine', vol: 0.05, when: i * 0.1, slide: 1.15 })); this.noise(0.08, { f: 2600, q: 1.5, vol: 0.04 }); break;
+      case 'cacheCompte': this.tone([523.25, 587.33, 659.25, 698.46, 783.99, 880, 987.77, 1046.5, 1174.66, 1318.51][clamp((k || 1) - 1, 0, 9)], 0.14, { type: 'triangle', vol: 0.06 }); if (k >= 10) [659.25, 783.99, 1046.5].forEach((f, i) => this.tone(f, 0.3, { type: 'sine', vol: 0.05, when: 0.08 + i * 0.05 })); break;
+      case 'cacheBip': this.tone(330 * Math.pow(2, (k || 0) / 10 * 1.6), 0.06, { type: 'sine', vol: 0.035 + (k || 0) * 0.003 }); break;
+      case 'cacheRire': if (this.throttle('cacheRire', 300)) [1567.98, 1760, 1567.98, 1760].forEach((f, i) => this.tone(f, 0.06, { type: 'sine', vol: 0.035, when: i * 0.08, slide: 1.1 })); break;
+      case 'cacheCoucou': this.noise(0.12, { f: 1400, q: 1, vol: 0.12, sweep: 2 }); this.tone(783.99, 0.22, { type: 'sine', vol: 0.09, when: 0.06 }); this.tone(622.25, 0.32, { type: 'sine', vol: 0.09, when: 0.3 }); this.tone(98, 0.3, { vol: 0.12, slide: 0.6 }); break;
+      case 'cacheRate': this.tone(622.25, 0.2, { type: 'sine', vol: 0.06 }); this.tone(523.25, 0.4, { type: 'sine', vol: 0.06, when: 0.22 }); break;
+      case 'cacheColle': if (this.throttle('cacheColle', 45)) { this.noise(0.05, { f: 2600, q: 2, vol: 0.08 }); this.tone(1046.5 + Math.random() * 400, 0.05, { type: 'square', vol: 0.015 }); } break;
+      case 'cacheWin': [783.99, 622.25, 783.99, 622.25].forEach((f, i) => this.tone(f, 0.2, { type: 'sine', vol: 0.08, when: i * 0.24 })); [1046.5, 1318.51, 1567.98, 2093].forEach((f, i) => this.tone(f, 0.3, { type: 'triangle', vol: 0.05, when: 1 + i * 0.07 })); this.noise(0.5, { f: 2000, q: 0.8, vol: 0.06, sweep: 2, when: 0.95 }); break;
       case 'bhBall': this.noise(0.1, { f: 1200, q: 1, vol: 0.08 }); this.tone(523.25, 0.12, { type: 'triangle', vol: 0.05 }); break;
       case 'bhPret': [1046.5, 1318.51].forEach((f, i) => this.tone(f, 0.15, { type: 'sine', vol: 0.05, when: i * 0.08 })); break;
       case 'bhPose': this.noise(0.15, { f: 500, q: 0.8, vol: 0.12 }); [523.25, 659.25, 783.99].slice(0, k || 1).forEach((f, i) => this.tone(f * 2, 0.25, { type: 'triangle', vol: 0.06, when: 0.1 + i * 0.1 })); break;

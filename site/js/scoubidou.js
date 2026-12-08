@@ -40,7 +40,7 @@ function stepScoub(dt) {
   const S = G.scoub;
   if (!S) {
     if (G.t >= G.nextScoub && G.state === 'play') {
-      const busy = G.boss || (G.colo && !G.colo.end) || (G.cerf && G.cerf.phase !== 'pose') || (G.coc && G.coc.phase !== 'pose');
+      const busy = G.boss || (G.colo && !G.colo.end) || (G.cerf && G.cerf.phase !== 'pose') || (G.coc && G.coc.phase !== 'pose') || (G.cache && G.cache.phase !== 'fin');
       if (busy) G.nextScoub = G.t + 6; else startScoub();
     }
     return;

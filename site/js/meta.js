@@ -5,7 +5,7 @@
 /* =====================================================================
    MÉTA : à mettre à jour à CHAQUE itération (lu par tools/record.mjs)
    ===================================================================== */
-const GAME_META = { iteration: 42, date: '2026-12-07', title: 'La cantine', chapter: 'XXII', chapterName: 'La cantine' };
+const GAME_META = { iteration: 43, date: '2026-12-08', title: 'Le cache-cache', chapter: 'XXII', chapterName: 'La cantine' };
 const JOURNAL = [
   { iteration: 1, date: '2026-10-09', title: 'Le premier brouillon',
     notes: [
@@ -336,6 +336,15 @@ const JOURNAL = [
       "Plateau complet : « Bon appétit ! », un cœur… et coup de sifflet : « En rang deux par deux ! » Les ratures alentour se mettent en rang, se donnent la main et restent sages un moment. Sages, mais plus fragiles.",
       "De nouvelles ratures : la cosse, qui crache des petits pois qui rebondissent sur les bords de la page ; la purée, qui lance sa sauce en cloche (sors du rond, et gare aux flaques qui collent) ; et le pot de yaourt, dont l’opercule revient comme un boomerang.",
       "À 3:00, la Grande Marmite sort de la cuisine. Elle lance la soupe en couronne autour de toi, fait bouillir ses bulles en spirale, et son couvercle revient toujours. En colère, elle crie « À table ! ». Une petite polka de midi accompagne toute la page."
+    ] },
+  { iteration: 43, date: '2026-12-08', title: 'Le cache-cache',
+    notes: [
+      "Sur toutes les pages, vers 1:25, une gommette brillante vient te voir : « On joue à cache-cache ? » Une étoile jaune d’abord, puis un cœur rose, puis un rond bleu.",
+      "Ta goutte ferme les yeux et compte jusqu’à dix, la page s’assombrit un peu… et la gommette se glisse sous la page. « Prête ou pas, j’arrive ! »",
+      "Pas de flèche, pas de pointillés : seulement « tu gèles… tu refroidis… tu chauffes… tu brûles ! », un petit thermomètre et un bip qui s’accélère. Tout près, on voit la page se soulever et on l’entend pouffer.",
+      "Trouvée : « Coucou ! », et tout ce qui traîne autour prend le choc. La gommette se colle sur ta goutte, puis c’est la suivante qui se cache, un peu plus loin.",
+      "Les trois trouvées, un cœur, et toute la planche de gommettes s’envole : chacune se colle sur une rature, qui reste figée un moment comme une image dans un cahier.",
+      "Ton voisin de table triche un peu et montre la cachette du doigt. Le devoir du jour a un nouveau coup de pouce, « Gommettes coquines », et chaque partie gagnée rapporte un bon point."
     ] }
 ];
 window.GAME_META = GAME_META;

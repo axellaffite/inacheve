@@ -127,12 +127,16 @@ async function load(seed) {
 // pose sous la goutte : le pilote marche sur les bonnes assiettes quand elles passent et remplit son plateau. « Bon appétit ! »,
 // coup de sifflet : les ratures se mettent en rang deux par deux, main dans la main. La sauce de la purée tombe en couronne vers
 // 0:40, avec les petits pois et les opercules, puis la Grande Marmite à 3:00.
+// Montage (itération 43, « Le cache-cache ») : au chapitre I, une étoile en gommette propose une partie de cache-cache. La goutte
+// ferme les yeux et compte jusqu'à dix (la page s'assombrit), puis cherche sans flèche : « tu gèles… tu chauffes… tu brûles ! ».
+// « Coucou ! » Le cœur se cache ensuite sur la page de garde, le rond à la cantine ; les trois trouvées, la planche de gommettes
+// se colle sur les ratures alentour. Puis la Grande Marmite à 3:00.
 const STEPS = [
-  { act: () => { const c = window.__cap; c.voisin(0); c.debloque(22); c.bureau(22); }, cap: ['Midi ! Un seizième cahier arrive sur le bureau : la cantine'], play: 3.4 },
-  { act: () => { const c = window.__cap; c.start(22); c.skip(4); c.self(0); }, cap: ['Le tapis du self se pose sur la page', 'L’ardoise dit le menu : une entrée, un plat, un dessert'], play: 5 },
-  { cap: ['Marche sur les bonnes assiettes quand elles passent'], play: 7, need: r => r.self >= 1 || r.plateaux >= 1 },
-  { act: () => { const c = window.__cap, r = c.state(); if (!r.plateaux && r.self !== 9) c.self(2); }, cap: ['Plateau complet : bon appétit !', '« En rang deux par deux ! » Les ratures se donnent la main'], play: 8, need: r => r.plateaux >= 1 },
-  { skip: 30, act: () => { window.__cap.soupe(); }, cap: ['La purée lance sa sauce en cloche : sors du rond !', 'Les petits pois rebondissent, l’opercule revient en boomerang'], play: 7 }
+  { act: () => { const c = window.__cap; c.voisin(0); c.start(1); c.level(12); c.skip(3); c.cachecache(0); }, cap: ['Une gommette veut jouer à cache-cache !', 'La goutte ferme les yeux et compte jusqu’à dix…'], play: 4.6 },
+  { cap: ['Pas de flèche : « tu gèles… tu chauffes… tu brûles ! »'], play: 8, need: r => r.cacheFound >= 1 },
+  { act: () => { const c = window.__cap; c.start(6); c.skip(3); c.cachecache(1); }, cap: ['Sur la page de garde, c’est le cœur qui se cache', 'Écoute le bip : plus il va vite, plus tu chauffes'], play: 10, need: r => r.cacheFound >= 2 },
+  { act: () => { const c = window.__cap; c.start(22); c.skip(3); c.cachecache(2); }, cap: ['À la cantine, le rond bleu se cache sous la toile cirée'], play: 9, need: r => r.cacheFound >= 3 || r.caches >= 1 },
+  { cap: ['Chaque gommette fige une rature, comme une image collée dans un cahier'], play: 4.5, need: r => r.caches >= 1 }
 ];
 const BOSS_AT = 180, BOSS_FILM = 20;   // la Grande Marmite arrive à 3:00 ; secondes de combat filmées au plus (la suite est sautée)
 const argOf = (st, s) => st.arg ? st.arg(s) : undefined;
@@ -147,14 +151,14 @@ async function simulate(s) {
   const r = await page.evaluate(() => { for (let i = 0; i < 320; i++) { window.__cap.skip(1); const r = window.__cap.state(); if (r.state === 'victory' || r.state === 'gameover') return r; } return window.__cap.state(); });
   return { ...r, ok };
 }
-// une bonne graine : le plateau se remplit à l'écran, puis la Grande Marmite tombe avant la fin du tournage
+// une bonne graine : les trois gommettes sont trouvées à l'écran, puis la Grande Marmite tombe avant la fin du tournage
 const good = r => r.ok && r.state === 'victory' && r.chapter === 22 && r.t <= BOSS_AT + 75;
 let SEED = SEED_ARG ? parseInt(SEED_ARG, 10) : null;
 if (SEED === null && !SMOKE) {
   let best = null;
   for (const s of [42, 7, 5, 99, 3, 11, 23, 64, 1, 8, 13, 21]) {
     const r = await simulate(s);
-    console.log(`graine ${s} : ${r.state} à ${r.t.toFixed(0)} s (chapitre ${r.chapter}, niveau ${r.level}, ${r.hp} cœur(s), ${r.plateaux} plateau(x), ok ${r.ok})`);
+    console.log(`graine ${s} : ${r.state} à ${r.t.toFixed(0)} s (chapitre ${r.chapter}, niveau ${r.level}, ${r.hp} cœur(s), ${r.caches} cache-cache, ok ${r.ok})`);
     const score = x => (good(x) ? 1e6 : 0) + (x.ok ? 1e5 : 0) + (x.state === 'victory' ? 5e4 - x.t : x.t);
     if (!best || score(r) > score(best.r)) best = { s, r };
     if (good(r)) break;
@@ -184,6 +188,8 @@ if (SMOKE) {
     for (const [chapter, sky] of [[1, 0], [2, 0.5], [3, 0.8], [4, 0.2], [5, 0.9], [6, 0.6], [9, 0.85], [13, 0.4], [16, 0.7], [18, 0.9], [19, 0.5], [20, 0.6], [21, 0.4], [22, 0.7]]) { window.__cap.start(chapter); window.__cap.skip(3); if (chapter === 16) window.__cap.veillee(); window.__cap.cerfvolant(sky); for (let i = 0; i < 24; i++) { window.__cap.skip(1); if (i % 4 === 0) window.__cap.frames(1); } }
     for (const [chapter, knots] of [[1, 0], [2, 1], [3, 2], [4, 0], [5, 1], [6, 2], [7, 0], [8, 1], [10, 2], [12, 0], [15, 1], [17, 2], [19, 0], [20, 1], [21, 2], [22, 0]]) { window.__cap.start(chapter); window.__cap.skip(30); window.__cap.scoubidou(knots); for (let i = 0; i < 24; i++) { window.__cap.skip(1); if (i % 4 === 0) window.__cap.frames(1); } }
     for (const [chapter, force] of [[1, 'or'], [2, 'coeur'], [3, 'temps'], [4, 'vent'], [5, 'deux'], [6, 'fete'], [7, 'toupie'], [8, 'ami'], [10, 'temps'], [12, 'fete'], [15, 'ami'], [17, 'toupie'], [18, 'vent'], [19, 'deux'], [20, 'or'], [21, 'coeur'], [22, 'fete']]) { window.__cap.start(chapter); window.__cap.skip(4); window.__cap.cocotte(force); for (let i = 0; i < 16; i++) { window.__cap.skip(1); if (i % 4 === 0) window.__cap.frames(1); } }
+    for (let chapter = 1; chapter <= 22; chapter++) { window.__cap.voisin(chapter % 5 === 0 ? 1 : 0); window.__cap.start(chapter); window.__cap.skip(4); if (chapter === 16) window.__cap.veillee(); window.__cap.cachecache(chapter % 3); for (let i = 0; i < 26; i++) { window.__cap.skip(1); if (i % 5 === 0) window.__cap.frames(1); } }
+    window.__cap.voisin(0); window.__cap.devoir({ chapter: 8, consigne: 'brouillard', pouce: 'gommettes', seed: 8 }); for (let i = 0; i < 50; i++) { window.__cap.skip(1); if (i % 8 === 0) window.__cap.frames(1); }
     window.__cap.start(9); window.__cap.skip(4); window.__cap.cocotte(); for (let i = 0; i < 12; i++) { window.__cap.skip(1); if (i % 4 === 0) window.__cap.frames(1); }
     window.__cap.devoir({ chapter: 11, consigne: 'miroir', pouce: 'cocotte', seed: 11 }); for (let i = 0; i < 40; i++) { window.__cap.skip(1); if (i % 8 === 0) window.__cap.frames(1); }
     window.__cap.devoir({ chapter: 9, consigne: 'double', pouce: 'fils', seed: 9 }); for (let i = 0; i < 40; i++) { window.__cap.skip(1); if (i % 8 === 0) window.__cap.frames(1); }
@@ -249,7 +255,7 @@ if (st.state !== 'gameover' && st.state !== 'victory') {
     if (st.state === 'victory') await cap('Quelques pages plus tard…', 3);
   }
 }
-// l'écran de fin compte les plateaux du self
+// l'écran de fin compte les parties de cache-cache
 if (st.state === 'victory' || st.state === 'gameover') await grab(6.5);
 else await grab(1);
 // retour à l'écran titre

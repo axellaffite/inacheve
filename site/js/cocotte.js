@@ -74,7 +74,7 @@ function stepCoc(dt) {
   const S = G.coc;
   if (!S) {
     if (G.t >= G.nextCoc && G.state === 'play') {
-      const busy = G.boss || (G.colo && !G.colo.end) || (G.cerf && G.cerf.phase !== 'pose') || (G.scoub && G.scoub.phase === 'tresse');
+      const busy = G.boss || (G.colo && !G.colo.end) || (G.cerf && G.cerf.phase !== 'pose') || (G.scoub && G.scoub.phase === 'tresse') || (G.cache && G.cache.phase !== 'fin');
       if (busy) G.nextCoc = G.t + 6; else startCoc();
     }
     return;

@@ -39,6 +39,7 @@ const BON_SOURCES = [
   [() => G.cerfs || 0, 1, 'cerf-volant dans les nuages'],
   [() => G.scoubs || 0, 1, 'scoubidou fini'],
   [() => G.cocottes || 0, 1, 'bonne aventure'],
+  [() => G.caches || 0, 1, 'cache-cache gagné'],
   [() => Math.floor((G.kills || 0) / 300), 1, 'trois cents ratures biffées'],
   [() => bestCount(), 1, 'nouveau croquis'],
   [() => unionCount(), 2, 'nouvelle union'],

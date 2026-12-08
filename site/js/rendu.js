@@ -224,7 +224,7 @@ function drawPlayer(p = G.p, copy = false) {
   // reflet + yeux
   ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.beginPath(); ctx.ellipse(-r * 0.25, -r * 0.45, r * 0.32, r * 0.18, -0.5, 0, TAU); ctx.fill();
   const la = G.enemies && G.enemies.length ? p.look : p.face, lx = Math.cos(la) * 2.2, ly = Math.sin(la) * 2.2;
-  const blink = Math.floor(G.time * 10) % 37 === 0 ? 0.2 : 1;
+  const blink = !copy && cacheEyesShut() ? 0.12 : Math.floor(G.time * 10) % 37 === 0 ? 0.2 : 1;   // les yeux fermés pendant qu'on compte
   for (const s of [-1, 1]) {
     const ex = Math.cos(la) * 4 + Math.cos(la + Math.PI / 2) * s * 4.6, ey = Math.sin(la) * 4 + Math.sin(la + Math.PI / 2) * s * 4.6;
     ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(ex, ey, 3.4, 3.8 * blink, 0, 0, TAU); ctx.fill();
@@ -371,6 +371,7 @@ function drawWorld() {
   drawScoub();   // le scoubidou : les fils par terre, le fil tressé, les nœuds et les ratures ficelées
   drawCoc();   // la cocotte en papier, ses pastilles, l'oiseau plié et les prédictions en cours
   drawCocFortune();   // la prédiction, sur son billet
+  drawCache();   // le cache-cache : la bosse sous la page, le chaud et le froid, le « coucou » et les gommettes collées
   for (const pt of G.points) {
     if (pt.done) { const k = (pt.t - pt.fall) / 0.6; ctx.strokeStyle = 'rgba(18,39,95,' + (1 - k) + ')'; ctx.lineWidth = 6 * (1 - k) + 1; ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r * ease(k), 0, TAU); ctx.stroke(); continue; }
     if (pt.t < 0) continue;
@@ -618,6 +619,7 @@ function endTally() {
   if (G.cerfs) parts.push(['cerfs-volants', G.cerfs]);
   if (G.scoubs) parts.push(['scoubidous', G.scoubs]);
   if (G.cocottes) parts.push(['cocottes', G.cocottes]);
+  if (G.caches) parts.push(['parties de cache-cache', G.caches]);
   if (parts.length > 4) parts.splice(1, parts.length - 4);   // la copie ne déborde plus : les dictées et les trois derniers exploits
   return parts.length > 1 ? [parts.map(q => q[0]).join(' · '), parts.map(q => q[1]).join(' · ')] : ['dictées réussies', G.dictees];
 }
@@ -665,6 +667,7 @@ function render() {
     drawCerfWind();   // le vent du cerf-volant
     drawVacancesScreen();   // le coucher du Grand Soleil
     drawNuitScreen();   // la nuit de la colo
+    drawCacheScreen();   // la goutte compte jusqu'à dix, les yeux fermés
   }
   if (G.state === 'bestiaire') { if (G.bestFrom !== 'title' && !desk) drawHUD(); drawBestiaire(); }
   else if (G.state === 'title') drawTitle();

@@ -23,7 +23,8 @@ const COUPS_DE_POUCE = {
   souffle: { label: 'Deux cœurs de rechange', desc: 'tu commences avec deux cœurs de plus' },
   aimant:  { label: 'Grand aimant', desc: 'les lettres viennent à toi de deux fois plus loin' },
   fils:    { label: 'Fils de scoubidou', desc: 'le scoubidou arrive dès 0:15, et revient deux fois plus vite' },
-  cocotte: { label: 'Cocotte bavarde', desc: 'la cocotte en papier arrive dès 0:20, et revient deux fois plus vite' }
+  cocotte: { label: 'Cocotte bavarde', desc: 'la cocotte en papier arrive dès 0:20, et revient deux fois plus vite' },
+  gommettes: { label: 'Gommettes coquines', desc: 'le cache-cache arrive dès 0:20, et revient deux fois plus vite' }
 };
 const DEVOIR = { bossT: 120, wind: 95, windTurn: 16, fogIn: 200, fogOut: 420, key: 'inacheve.devoir' };
 
@@ -100,7 +101,7 @@ function stepDevoir(dt) {
 
 /* ---------- la note ---------- */
 // les petits exploits de la page : lignes, refrains, figures, trésors, lettrines, ex-libris, morpions gagnés, labyrinthes, calculs, marelles, poèmes, devoirs cochés, mots signés, contrôles réussis, chamboule-tout gagnés, coloriages, parties de l’oie, cerfs-volants, scoubidous
-function devoirExploits() { return (G.plateaux || 0) + (G.cocottes || 0) + (G.dactys || 0) + (G.contes || 0) + (G.haricots || 0) + (G.lignes || 0) + (G.refrains || 0) + (G.figures || 0) + (G.tresors || 0) + (G.enlus || 0) + (G.sceaux || 0) + (G.morpions || 0) + (G.labys || 0) + (G.calculs || 0) + (G.marelles || 0) + (G.poemes || 0) + (G.agendas || 0) + (G.signatures || 0) + (G.controles || 0) + (G.chamboules || 0) + (G.coloriages || 0) + (G.bocaux || 0) + (G.oies || 0) + (G.rondes || 0) + (G.bonshommes || 0) + (G.cerfs || 0) + (G.scoubs || 0); }
+function devoirExploits() { return (G.plateaux || 0) + (G.cocottes || 0) + (G.caches || 0) + (G.dactys || 0) + (G.contes || 0) + (G.haricots || 0) + (G.lignes || 0) + (G.refrains || 0) + (G.figures || 0) + (G.tresors || 0) + (G.enlus || 0) + (G.sceaux || 0) + (G.morpions || 0) + (G.labys || 0) + (G.calculs || 0) + (G.marelles || 0) + (G.poemes || 0) + (G.agendas || 0) + (G.signatures || 0) + (G.controles || 0) + (G.chamboules || 0) + (G.coloriages || 0) + (G.bocaux || 0) + (G.oies || 0) + (G.rondes || 0) + (G.bonshommes || 0) + (G.cerfs || 0) + (G.scoubs || 0); }
 function gradeDevoir(win) {
   const d = G.devoir, ex = devoirExploits();
   // gagné : au moins la moyenne (11), puis dictées, exploits, cœurs restants et difficulté de la consigne ; perdu : jamais la moyenne
