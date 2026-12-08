@@ -131,14 +131,18 @@ async function load(seed) {
 // ferme les yeux et compte jusqu'à dix (la page s'assombrit), puis cherche sans flèche : « tu gèles… tu chauffes… tu brûles ! ».
 // « Coucou ! » Le cœur se cache ensuite sur la page de garde, le rond à la cantine ; les trois trouvées, la planche de gommettes
 // se colle sur les ratures alentour. Puis la Grande Marmite à 3:00.
+// Montage (itération 44, « La classe verte ») : un dix-septième cahier arrive sur le bureau, on ouvre le chapitre XXIII. Des moutons
+// se sont échappés dans le pré : ils ont peur de la goutte, le pilote passe derrière eux et les pousse jusqu'à l'enclos, par la
+// barrière. Tous rentrés : « Bêêê ! », une onde de laine emmitoufle les ratures. Les poules qui pondent, les poussins et le jars
+// qui charge vers 0:40, puis la Grande Girouette à 3:00 : « Cocorico ! », le coup de vent et le grain semé aux quatre vents.
 const STEPS = [
-  { act: () => { const c = window.__cap; c.voisin(0); c.start(1); c.level(12); c.skip(3); c.cachecache(0); }, cap: ['Une gommette veut jouer à cache-cache !', 'La goutte ferme les yeux et compte jusqu’à dix…'], play: 4.6 },
-  { cap: ['Pas de flèche : « tu gèles… tu chauffes… tu brûles ! »'], play: 8, need: r => r.cacheFound >= 1 },
-  { act: () => { const c = window.__cap; c.start(6); c.skip(3); c.cachecache(1); }, cap: ['Sur la page de garde, c’est le cœur qui se cache', 'Écoute le bip : plus il va vite, plus tu chauffes'], play: 10, need: r => r.cacheFound >= 2 },
-  { act: () => { const c = window.__cap; c.start(22); c.skip(3); c.cachecache(2); }, cap: ['À la cantine, le rond bleu se cache sous la toile cirée'], play: 9, need: r => r.cacheFound >= 3 || r.caches >= 1 },
-  { cap: ['Chaque gommette fige une rature, comme une image collée dans un cahier'], play: 4.5, need: r => r.caches >= 1 }
+  { act: () => { const c = window.__cap; c.voisin(0); c.debloque(23); c.bureau(23); }, cap: ['Un dix-septième cahier arrive sur le bureau : la classe verte'], play: 3.4 },
+  { act: () => { const c = window.__cap; c.start(23); c.skip(4); c.troupeau(1, true); }, cap: ['Tout le monde descend du car : bienvenue à la ferme !', 'Des moutons se sont échappés… et ils ont peur de la goutte'], play: 6 },
+  { cap: ['Passe derrière eux pour les pousser vers l’enclos', 'On n’entre que par la barrière !'], play: 9, need: r => r.troup >= 3 || r.troupeaux >= 1 },
+  { act: () => { const c = window.__cap, r = c.state(); if (!r.troupeaux && r.troup !== 9) c.troupeau(3, true); }, cap: ['Tous à l’enclos : « Bêêê ! »', 'L’onde de laine emmitoufle les ratures : elles traînent la patte'], play: 7, need: r => r.troupeaux >= 1 },
+  { skip: 22, cap: ['La poule pond : ramasse l’œuf avant qu’il n’éclose !', 'Le jars tend le cou… et te court après en cacardant'], play: 8 }
 ];
-const BOSS_AT = 180, BOSS_FILM = 20;   // la Grande Marmite arrive à 3:00 ; secondes de combat filmées au plus (la suite est sautée)
+const BOSS_AT = 180, BOSS_FILM = 20;   // la Grande Girouette arrive à 3:00 ; secondes de combat filmées au plus (la suite est sautée)
 const argOf = (st, s) => st.arg ? st.arg(s) : undefined;
 // Joue tout le montage en accéléré (sans filmer) pour savoir comment se termine la partie avec la graine s
 async function simulate(s) {
@@ -151,14 +155,14 @@ async function simulate(s) {
   const r = await page.evaluate(() => { for (let i = 0; i < 320; i++) { window.__cap.skip(1); const r = window.__cap.state(); if (r.state === 'victory' || r.state === 'gameover') return r; } return window.__cap.state(); });
   return { ...r, ok };
 }
-// une bonne graine : les trois gommettes sont trouvées à l'écran, puis la Grande Marmite tombe avant la fin du tournage
-const good = r => r.ok && r.state === 'victory' && r.chapter === 22 && r.t <= BOSS_AT + 75;
+// une bonne graine : les moutons sont rentrés à l'écran, puis la Grande Girouette tombe avant la fin du tournage
+const good = r => r.ok && r.state === 'victory' && r.chapter === 23 && r.t <= BOSS_AT + 85;
 let SEED = SEED_ARG ? parseInt(SEED_ARG, 10) : null;
 if (SEED === null && !SMOKE) {
   let best = null;
   for (const s of [42, 7, 5, 99, 3, 11, 23, 64, 1, 8, 13, 21]) {
     const r = await simulate(s);
-    console.log(`graine ${s} : ${r.state} à ${r.t.toFixed(0)} s (chapitre ${r.chapter}, niveau ${r.level}, ${r.hp} cœur(s), ${r.caches} cache-cache, ok ${r.ok})`);
+    console.log(`graine ${s} : ${r.state} à ${r.t.toFixed(0)} s (chapitre ${r.chapter}, niveau ${r.level}, ${r.hp} cœur(s), ${r.troupeaux} troupeau(x), ${r.oeufsPris} œuf(s), ok ${r.ok})`);
     const score = x => (good(x) ? 1e6 : 0) + (x.ok ? 1e5 : 0) + (x.state === 'victory' ? 5e4 - x.t : x.t);
     if (!best || score(r) > score(best.r)) best = { s, r };
     if (good(r)) break;
@@ -184,11 +188,12 @@ if (SMOKE) {
     window.__cap.start(20); window.__cap.skip(9); window.__cap.frames(3); window.__cap.rangement(0); window.__cap.skip(8); window.__cap.frames(3); window.__cap.rangement(2, true); window.__cap.skip(10); window.__cap.frames(3); window.__cap.chut(); window.__cap.skip(2); window.__cap.frames(2); window.__cap.skip(60); window.__cap.frames(2); window.__cap.patron(); for (let i = 0; i < 24; i++) { window.__cap.skip(1); window.__cap.frames(1); } window.__cap.skip(60); window.__cap.frames(2); window.__cap.bestiaire(20); window.__cap.frames(3); window.__cap.feuilleter(1); window.__cap.frames(2); window.__cap.refermer();
     window.__cap.start(21); window.__cap.skip(9); window.__cap.frames(3); window.__cap.machine(0); window.__cap.skip(8); window.__cap.frames(3); window.__cap.machine(4); window.__cap.skip(10); window.__cap.frames(3); window.__cap.postit(1); window.__cap.postit(2); window.__cap.frames(2); window.__cap.anneau(); window.__cap.skip(2); window.__cap.frames(2); window.__cap.skip(60); window.__cap.frames(2); window.__cap.patron(); for (let i = 0; i < 30; i++) { window.__cap.skip(1); window.__cap.frames(1); } window.__cap.skip(60); window.__cap.frames(2); window.__cap.bestiaire(21); window.__cap.frames(3); window.__cap.feuilleter(1); window.__cap.frames(2); window.__cap.refermer();
     window.__cap.start(22); window.__cap.skip(9); window.__cap.frames(3); window.__cap.self(0); window.__cap.skip(8); window.__cap.frames(3); window.__cap.self(2); window.__cap.skip(10); window.__cap.frames(3); window.__cap.soupe(); window.__cap.skip(2); window.__cap.frames(2); window.__cap.skip(60); window.__cap.frames(2); window.__cap.patron(); for (let i = 0; i < 30; i++) { window.__cap.skip(1); window.__cap.frames(1); } window.__cap.skip(60); window.__cap.frames(2); window.__cap.bestiaire(22); window.__cap.frames(3); window.__cap.feuilleter(1); window.__cap.frames(2); window.__cap.refermer();
+    window.__cap.start(23); window.__cap.skip(9); window.__cap.frames(3); window.__cap.troupeau(0); window.__cap.skip(8); window.__cap.frames(3); window.__cap.troupeau(3, true); window.__cap.skip(12); window.__cap.frames(3); window.__cap.skip(60); window.__cap.frames(2); window.__cap.patron(); for (let i = 0; i < 30; i++) { window.__cap.skip(1); window.__cap.frames(1); } window.__cap.skip(60); window.__cap.frames(2); window.__cap.bestiaire(23); window.__cap.frames(3); window.__cap.feuilleter(1); window.__cap.frames(2); window.__cap.refermer();
     for (const [chapter, n] of [[6, 0], [11, 1], [13, 2]]) { window.__cap.start(chapter); window.__cap.skip(3); window.__cap.coloriage(n); for (let i = 0; i < 30; i++) { window.__cap.skip(1); if (i % 5 === 0) window.__cap.frames(1); } }
-    for (const [chapter, sky] of [[1, 0], [2, 0.5], [3, 0.8], [4, 0.2], [5, 0.9], [6, 0.6], [9, 0.85], [13, 0.4], [16, 0.7], [18, 0.9], [19, 0.5], [20, 0.6], [21, 0.4], [22, 0.7]]) { window.__cap.start(chapter); window.__cap.skip(3); if (chapter === 16) window.__cap.veillee(); window.__cap.cerfvolant(sky); for (let i = 0; i < 24; i++) { window.__cap.skip(1); if (i % 4 === 0) window.__cap.frames(1); } }
-    for (const [chapter, knots] of [[1, 0], [2, 1], [3, 2], [4, 0], [5, 1], [6, 2], [7, 0], [8, 1], [10, 2], [12, 0], [15, 1], [17, 2], [19, 0], [20, 1], [21, 2], [22, 0]]) { window.__cap.start(chapter); window.__cap.skip(30); window.__cap.scoubidou(knots); for (let i = 0; i < 24; i++) { window.__cap.skip(1); if (i % 4 === 0) window.__cap.frames(1); } }
-    for (const [chapter, force] of [[1, 'or'], [2, 'coeur'], [3, 'temps'], [4, 'vent'], [5, 'deux'], [6, 'fete'], [7, 'toupie'], [8, 'ami'], [10, 'temps'], [12, 'fete'], [15, 'ami'], [17, 'toupie'], [18, 'vent'], [19, 'deux'], [20, 'or'], [21, 'coeur'], [22, 'fete']]) { window.__cap.start(chapter); window.__cap.skip(4); window.__cap.cocotte(force); for (let i = 0; i < 16; i++) { window.__cap.skip(1); if (i % 4 === 0) window.__cap.frames(1); } }
-    for (let chapter = 1; chapter <= 22; chapter++) { window.__cap.voisin(chapter % 5 === 0 ? 1 : 0); window.__cap.start(chapter); window.__cap.skip(4); if (chapter === 16) window.__cap.veillee(); window.__cap.cachecache(chapter % 3); for (let i = 0; i < 26; i++) { window.__cap.skip(1); if (i % 5 === 0) window.__cap.frames(1); } }
+    for (const [chapter, sky] of [[1, 0], [2, 0.5], [3, 0.8], [4, 0.2], [5, 0.9], [6, 0.6], [9, 0.85], [13, 0.4], [16, 0.7], [18, 0.9], [19, 0.5], [20, 0.6], [21, 0.4], [22, 0.7], [23, 0.5]]) { window.__cap.start(chapter); window.__cap.skip(3); if (chapter === 16) window.__cap.veillee(); window.__cap.cerfvolant(sky); for (let i = 0; i < 24; i++) { window.__cap.skip(1); if (i % 4 === 0) window.__cap.frames(1); } }
+    for (const [chapter, knots] of [[1, 0], [2, 1], [3, 2], [4, 0], [5, 1], [6, 2], [7, 0], [8, 1], [10, 2], [12, 0], [15, 1], [17, 2], [19, 0], [20, 1], [21, 2], [22, 0], [23, 1]]) { window.__cap.start(chapter); window.__cap.skip(30); window.__cap.scoubidou(knots); for (let i = 0; i < 24; i++) { window.__cap.skip(1); if (i % 4 === 0) window.__cap.frames(1); } }
+    for (const [chapter, force] of [[1, 'or'], [2, 'coeur'], [3, 'temps'], [4, 'vent'], [5, 'deux'], [6, 'fete'], [7, 'toupie'], [8, 'ami'], [10, 'temps'], [12, 'fete'], [15, 'ami'], [17, 'toupie'], [18, 'vent'], [19, 'deux'], [20, 'or'], [21, 'coeur'], [22, 'fete'], [23, 'ami']]) { window.__cap.start(chapter); window.__cap.skip(4); window.__cap.cocotte(force); for (let i = 0; i < 16; i++) { window.__cap.skip(1); if (i % 4 === 0) window.__cap.frames(1); } }
+    for (let chapter = 1; chapter <= 23; chapter++) { window.__cap.voisin(chapter % 5 === 0 ? 1 : 0); window.__cap.start(chapter); window.__cap.skip(4); if (chapter === 16) window.__cap.veillee(); window.__cap.cachecache(chapter % 3); for (let i = 0; i < 26; i++) { window.__cap.skip(1); if (i % 5 === 0) window.__cap.frames(1); } }
     window.__cap.voisin(0); window.__cap.devoir({ chapter: 8, consigne: 'brouillard', pouce: 'gommettes', seed: 8 }); for (let i = 0; i < 50; i++) { window.__cap.skip(1); if (i % 8 === 0) window.__cap.frames(1); }
     window.__cap.start(9); window.__cap.skip(4); window.__cap.cocotte(); for (let i = 0; i < 12; i++) { window.__cap.skip(1); if (i % 4 === 0) window.__cap.frames(1); }
     window.__cap.devoir({ chapter: 11, consigne: 'miroir', pouce: 'cocotte', seed: 11 }); for (let i = 0; i < 40; i++) { window.__cap.skip(1); if (i % 8 === 0) window.__cap.frames(1); }
@@ -196,7 +201,7 @@ if (SMOKE) {
     window.__cap.devoir({ chapter: 7, consigne: 'courant', pouce: 'pluie', seed: 7 }); window.__cap.skip(3); window.__cap.cerfvolant(0.5); for (let i = 0; i < 16; i++) { window.__cap.skip(1); if (i % 4 === 0) window.__cap.frames(1); }
     for (const [chapter, pos] of [[1, 0], [8, 10], [16, 12], [7, 3]]) { window.__cap.start(chapter); window.__cap.skip(3); if (chapter === 16) window.__cap.veillee(); window.__cap.oie(pos); for (let i = 0; i < 30; i++) { window.__cap.skip(1); if (i % 5 === 0) window.__cap.frames(1); } }
     window.__cap.debloque(18); window.__cap.pages({ 1: { w: 2, t: 200 } }); window.__cap.bureau(); window.__cap.frames(3); for (let i = 0; i < 12; i++) { window.__cap.choisir(1); window.__cap.frames(2); } window.__cap.bureau(5); window.__cap.commencer(); window.__cap.skip(5); window.__cap.frames(2); window.__cap.debloque(1); window.__cap.bureau(4); window.__cap.commencer(); window.__cap.frames(2); window.__cap.bureau(); window.__cap.choisir(-1); window.__cap.commencer(); window.__cap.skip(5); window.__cap.frames(2);
-    for (const [chapter, consigne, pouce] of [[1, 'miroir', 'pluie'], [1, 'sansPate', 'propre'], [4, 'courant', 'pluie'], [2, 'brouillard', 'souffle'], [6, 'double', 'aimant'], [3, 'presse', 'souffle'], [5, 'fragile', 'propre'], [7, 'courant', 'aimant'], [8, 'miroir', 'pluie'], [9, 'double', 'souffle'], [10, 'sansPate', 'aimant'], [11, 'courant', 'pluie'], [12, 'presse', 'propre'], [13, 'courant', 'souffle'], [14, 'presse', 'aimant'], [15, 'courant', 'pluie'], [16, 'presse', 'souffle'], [17, 'courant', 'aimant'], [18, 'presse', 'pluie'], [19, 'courant', 'souffle'], [20, 'double', 'aimant'], [21, 'courant', 'pluie'], [22, 'presse', 'cocotte'], [2, 'taille', 'souffle'], [3, 'perfore', 'pluie'], [11, 'perfore', 'souffle'], [4, 'dateur', 'pluie'], [9, 'calculette', 'aimant']]) {
+    for (const [chapter, consigne, pouce] of [[1, 'miroir', 'pluie'], [1, 'sansPate', 'propre'], [4, 'courant', 'pluie'], [2, 'brouillard', 'souffle'], [6, 'double', 'aimant'], [3, 'presse', 'souffle'], [5, 'fragile', 'propre'], [7, 'courant', 'aimant'], [8, 'miroir', 'pluie'], [9, 'double', 'souffle'], [10, 'sansPate', 'aimant'], [11, 'courant', 'pluie'], [12, 'presse', 'propre'], [13, 'courant', 'souffle'], [14, 'presse', 'aimant'], [15, 'courant', 'pluie'], [16, 'presse', 'souffle'], [17, 'courant', 'aimant'], [18, 'presse', 'pluie'], [19, 'courant', 'souffle'], [20, 'double', 'aimant'], [21, 'courant', 'pluie'], [22, 'presse', 'cocotte'], [23, 'courant', 'gommettes'], [2, 'taille', 'souffle'], [3, 'perfore', 'pluie'], [11, 'perfore', 'souffle'], [4, 'dateur', 'pluie'], [9, 'calculette', 'aimant']]) {
       window.__cap.devoir({ chapter, consigne, pouce, seed: chapter }); window.__cap.skip(25); window.__cap.frames(2);
     }
     window.__cap.bonspoints(9); window.__cap.start(9); window.__cap.skip(40); window.__cap.frames(3); window.__cap.images(); window.__cap.frames(2); window.__cap.feuilleter(-1); window.__cap.frames(2); window.__cap.bonspoints(500); window.__cap.feuilleter(1); window.__cap.frames(2); window.__cap.refermer();
@@ -246,8 +251,8 @@ while (st.state !== 'gameover' && st.state !== 'victory' && st.t < BOSS_AT - 4) 
   st = await state();
 }
 if (st.state !== 'gameover' && st.state !== 'victory') {
-  await cap('… 3:00 : ding, ding ! La Grande Marmite sort de la cuisine !', 2.6);
-  await cap('« À la soupe ! » Sors de la couronne avant le « plouf »', 5);
+  await cap('… 3:00 : cocorico ! La Grande Girouette descend du toit de la grange !', 2.6);
+  await cap('Ses « cocorico » font des ondes, et son coup de vent te pousse', 5);
   for (let i = 0; i < BOSS_FILM && st.state !== 'victory' && st.state !== 'gameover'; i++) { await grab(1); st = await state(); }
   if (st.state !== 'victory' && st.state !== 'gameover') {   // la fin du combat est sautée, pour que la vidéo reste courte
     await page.evaluate(() => { for (let i = 0; i < 300; i++) { const s = window.__cap.state(); if (s.state === 'victory' || s.state === 'gameover') break; window.__cap.skip(0.5); } });
@@ -255,7 +260,7 @@ if (st.state !== 'gameover' && st.state !== 'victory') {
     if (st.state === 'victory') await cap('Quelques pages plus tard…', 3);
   }
 }
-// l'écran de fin compte les parties de cache-cache
+// l'écran de fin compte les troupeaux rentrés
 if (st.state === 'victory' || st.state === 'gameover') await grab(6.5);
 else await grab(1);
 // retour à l'écran titre

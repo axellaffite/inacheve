@@ -5,7 +5,7 @@
 /* =====================================================================
    MÉTA : à mettre à jour à CHAQUE itération (lu par tools/record.mjs)
    ===================================================================== */
-const GAME_META = { iteration: 43, date: '2026-12-08', title: 'Le cache-cache', chapter: 'XXII', chapterName: 'La cantine' };
+const GAME_META = { iteration: 44, date: '2026-12-08', title: 'La classe verte', chapter: 'XXIII', chapterName: 'La classe verte' };
 const JOURNAL = [
   { iteration: 1, date: '2026-10-09', title: 'Le premier brouillon',
     notes: [
@@ -345,6 +345,15 @@ const JOURNAL = [
       "Trouvée : « Coucou ! », et tout ce qui traîne autour prend le choc. La gommette se colle sur ta goutte, puis c’est la suivante qui se cache, un peu plus loin.",
       "Les trois trouvées, un cœur, et toute la planche de gommettes s’envole : chacune se colle sur une rature, qui reste figée un moment comme une image dans un cahier.",
       "Ton voisin de table triche un peu et montre la cachette du doigt. Le devoir du jour a un nouveau coup de pouce, « Gommettes coquines », et chaque partie gagnée rapporte un bon point."
+    ] },
+  { iteration: 44, date: '2026-12-08', title: 'La classe verte',
+    notes: [
+      "Le car n° 3 dépose la classe à la ferme : un dix-septième cahier, vert pré, arrive sur le bureau. Chapitre XXIII : un pré plein de pâquerettes, la grange rouge, la mare aux canards, les bottes de foin et le champ labouré de M. Martin.",
+      "Des moutons se sont échappés ! Ils ont peur de ta goutte et s’écartent quand tu approches : passe derrière eux pour les pousser jusqu’à l’enclos, et seulement par la barrière.",
+      "Tous rentrés : « Bêêê ! », un cœur, et une onde de laine emmitoufle les ratures alentour, qui traînent la patte un bon moment.",
+      "Les poules pondent des œufs : ramasse-les avant qu’ils n’éclosent, sinon un poussin en sort. Le jars broute… puis tend le cou et te court après. L’épouvantail tourne sur son bâton en lançant sa paille.",
+      "À 3:00, la Grande Girouette descend du toit de la grange : ses « cocorico » font des ondes, son coup de vent te pousse à travers la page, et elle sème son grain aux quatre vents.",
+      "Une gigue de ferme accompagne la page, avec une clochette de vache. Le bestiaire a une nouvelle page, et chaque troupeau rentré rapporte un bon point."
     ] }
 ];
 window.GAME_META = GAME_META;

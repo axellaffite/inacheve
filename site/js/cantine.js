@@ -8,7 +8,7 @@ const NOTES_CANT = [
   { x: WORLD.w / 2, y: -150, t: '— carnet n° 16 · chapitre XXII : la cantine —', r: -0.02 },
   { x: WORLD.w * 0.72, y: -96, t: 'ajouté : le self, et le rang deux par deux', r: 0.025 },
   { x: WORLD.w + 175, y: WORLD.h * 0.3, t: 'ici, plus tard :', r: 0.06 },
-  { x: WORLD.w + 190, y: WORLD.h * 0.3 + 46, t: 'le goûter ? la classe verte ?', r: 0.04 },
+  { x: WORLD.w + 190, y: WORLD.h * 0.3 + 46, t: 'le goûter ? → et la classe verte !', r: 0.04 },
   { x: -185, y: WORLD.h * 0.45, t: 'on goûte', r: -0.07 },
   { x: -175, y: WORLD.h * 0.45 + 44, t: 'à tout,', r: -0.05 },
   { x: -160, y: WORLD.h * 0.45 + 88, t: 'même aux épinards', r: -0.04 },

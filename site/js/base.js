@@ -614,6 +614,23 @@ const AU = {
       case 'haVie': [392, 493.88, 587.33, 783.99, 987.77, 1174.66, 1567.98].forEach((f, i) => this.tone(f, 0.25, { type: 'triangle', vol: 0.07, when: i * 0.08 })); this.tone(98, 1.2, { vol: 0.14 }); break;
       case 'haFouet': if (this.throttle('haFouet', 120)) { this.noise(0.08, { f: 2200, q: 1, vol: 0.08, sweep: 2 }); this.tone(1567.98, 0.06, { type: 'sine', vol: 0.03 }); } break;
       case 'haFin': [1174.66, 987.77, 783.99, 587.33].forEach((f, i) => this.tone(f, 0.3, { type: 'sine', vol: 0.05, when: i * 0.14 })); break;
+      // chapitre XXIII : la classe verte
+      case 'fermeKill': if (this.throttle('kill', 45)) { this.tone([587.33, 659.25, 783.99, 880, 987.77][k % 5], 0.14, { type: 'triangle', vol: 0.05 }); this.noise(0.05, { f: 1400, q: 3, vol: 0.06 }); } break;
+      case 'cotcot': if (this.throttle('cotcot', 250)) { [620, 640, 700].forEach((f, i) => this.tone(f, i === 2 ? 0.22 : 0.07, { type: 'square', vol: 0.025, when: i * 0.11, slide: i === 2 ? 1.25 : 0.9 })); } break;
+      case 'piou': if (this.throttle('piou', 120)) { this.tone(1900, 0.08, { type: 'sine', vol: 0.05, slide: 1.3 }); this.tone(2100, 0.1, { type: 'sine', vol: 0.04, when: 0.1, slide: 1.25 }); } break;
+      case 'oeuf': if (this.throttle('oeuf', 60)) { this.tone(PENTA[Math.min(PENTA.length - 1, 2 + (k % 6))] * 2, 0.16, { type: 'triangle', vol: 0.08 }); this.noise(0.03, { f: 3000, q: 4, vol: 0.04 }); } break;
+      case 'jarsHonk': if (this.throttle('jarsHonk', 300)) { for (let i = 0; i < 3; i++) { this.tone(440, 0.1, { type: 'sawtooth', vol: 0.03, when: i * 0.13, slide: 0.75 }); this.noise(0.08, { f: 900, q: 2, vol: 0.04, when: i * 0.13 }); } } break;
+      case 'jarsSiffle': if (this.throttle('jarsSiffle', 300)) this.noise(0.4, { f: 4200, q: 1.2, vol: 0.05, sweep: 0.8 }); break;
+      case 'paille': if (this.throttle('paille', 150)) this.noise(0.45, { f: 3200, q: 0.6, vol: 0.06, sweep: 0.6 }); break;
+      case 'grain': if (this.throttle('grain', 110)) this.noise(0.03, { f: 5200, q: 5, vol: 0.04 }); break;
+      case 'cocorico': [523.25, 587.33, 698.46, 880].forEach((f, i) => { const d = i === 3 ? 0.6 : 0.13; this.tone(f, d, { type: 'sawtooth', vol: 0.035, when: i * 0.15, slide: i === 3 ? 0.82 : 1 }); this.tone(f * 2, d, { type: 'square', vol: 0.012, when: i * 0.15, slide: i === 3 ? 0.82 : 1 }); }); break;
+      case 'ventSouffle': this.noise(2.4, { f: 500, q: 0.5, vol: 0.12, sweep: 2.4 }); this.noise(1.6, { f: 1800, q: 1, vol: 0.04, when: 0.4, sweep: 0.5 }); break;
+      case 'boss23': this.play('cocorico'); [1046.5, 1318.51, 1567.98].forEach((f, i) => this.tone(f, 0.5, { type: 'sine', vol: 0.05, when: 0.9 + i * 0.12 })); this.tone(98, 1.6, { vol: 0.16, when: 0.9 }); break;
+      case 'bee': if (this.throttle('bee', 500)) { const f = 270 + (k % 4) * 30; this.tone(f, 0.45, { type: 'sawtooth', vol: 0.025, slide: 0.92, attack: 0.03 }); this.tone(f * 1.025, 0.45, { type: 'sawtooth', vol: 0.02, slide: 0.92, attack: 0.03 }); } break;
+      case 'troupNew': [1567.98, 2349.32].forEach((f, i) => this.tone(f, 0.5, { type: 'sine', vol: 0.04, when: i * 0.18 })); this.play('bee', 1); break;
+      case 'troupIn': this.tone(PENTA[Math.min(PENTA.length - 1, 4 + k)] * 2, 0.35, { type: 'sine', vol: 0.06 }); this.tone(PENTA[Math.min(PENTA.length - 1, 4 + k)] * 3, 0.25, { type: 'sine', vol: 0.025 }); this.last.bee = 0; this.play('bee', k); break;
+      case 'troupWin': [250, 300, 340, 390].forEach((f, i) => { this.tone(f, 0.55, { type: 'sawtooth', vol: 0.022, when: i * 0.12, slide: 0.92, attack: 0.03 }); this.tone(f * 1.025, 0.55, { type: 'sawtooth', vol: 0.016, when: i * 0.12, slide: 0.92, attack: 0.03 }); });
+        [783.99, 987.77, 1174.66, 1567.98].forEach((f, i) => this.tone(f, 0.4, { type: 'triangle', vol: 0.07, when: 0.6 + i * 0.09 })); this.tone(2349.32, 1.2, { type: 'sine', vol: 0.03, when: 1 }); break;
       // chapitre XXII : la cantine
       case 'cantKill': if (this.throttle('kill', 45)) { this.tone([1046.5, 1174.66, 1318.51, 1567.98, 1760][k % 5], 0.18, { type: 'sine', vol: 0.035 }); this.noise(0.04, { f: 5200, q: 6, vol: 0.05 }); } break;
       case 'cossePop': if (this.throttle('cossePop', 90)) { this.noise(0.05, { f: 900, q: 2, vol: 0.12 }); for (let i = 0; i < 4; i++) this.tone(700 + i * 90, 0.04, { type: 'sine', vol: 0.03, when: 0.03 + i * 0.03 }); } break;
@@ -747,6 +764,9 @@ const AU = {
   // la chanson de la bibliothèque (un air original en fa majeur, comme une boîte à musique), une croche par case
   // la chanson du secrétariat (un air original en sol majeur, sur le rythme d'une machine à écrire), une croche par case
   // la chanson de la cantine (un air original en do majeur, une polka de midi), une croche par case
+  // la chanson de la classe verte (un air original en sol majeur, une petite gigue de ferme), une croche par case
+  FERME: [783.99, 0, 659.25, 783.99, 880, 0, 783.99, 0, 659.25, 0, 587.33, 523.25, 587.33, 0, 0, 0,
+          523.25, 0, 659.25, 783.99, 880, 0, 987.77, 880, 783.99, 0, 659.25, 587.33, 783.99, 0, 0, 0],
   CANTINE: [523.25, 0, 659.25, 0, 783.99, 0, 659.25, 783.99, 880, 0, 783.99, 0, 659.25, 0, 0, 0,
             698.46, 0, 587.33, 0, 659.25, 0, 523.25, 587.33, 493.88, 0, 587.33, 0, 523.25, 0, 0, 0],
   SECRET: [587.33, 0, 493.88, 0, 587.33, 659.25, 587.33, 0, 523.25, 0, 440, 0, 493.88, 0, 0, 0,
@@ -888,6 +908,19 @@ const AU = {
       const n = this.CARILLON[s % 32];
       if (n && (s >= 8 || intensity > 0.15)) { this.tone(n, beat * 1.8, { type: 'sine', vol: 0.1, when, dest: this.mus, attack: 0.002 }); this.tone(n * 2.76, beat * 0.8, { type: 'sine', vol: 0.02, when, dest: this.mus, attack: 0.002 }); }
       if (bossOn && s % 2 === 0) this.noise(0.05, { f: 5000, q: 1, vol: 0.03, when });
+      return;
+    }
+    if (chap === 23) {   // la chanson de la classe verte : basse qui sautille, un banjo pincé, et une clochette de vache
+      const root = [98, 98, 130.81, 98, 146.83, 146.83, 98, 98][Math.floor(s / 4) % 8];
+      if (s % 2 === 0) this.tone(s % 4 === 0 ? root : root * 1.5, beat * 0.8, { type: 'triangle', vol: 0.15, when, dest: this.mus, attack: 0.005 });
+      if (s % 2 === 1) { this.tone(root * 4, beat * 0.4, { type: 'triangle', vol: 0.03, when, dest: this.mus, attack: 0.002 }); this.tone(root * 5, beat * 0.4, { type: 'triangle', vol: 0.025, when, dest: this.mus, attack: 0.002 }); }
+      const i = s % 32, n = this.FERME[i];
+      if (n && (s >= 16 || intensity > 0.15)) {
+        this.tone(n, beat * 0.9, { type: 'triangle', vol: 0.06, when, dest: this.mus, attack: 0.004 });
+        this.tone(n * 2, beat * 0.4, { type: 'sine', vol: 0.012, when, dest: this.mus, attack: 0.002 });
+      }
+      if (i === 0 && intensity > 0.3) { this.tone(560, 0.25, { type: 'square', vol: 0.012, when, dest: this.mus }); this.tone(845, 0.25, { type: 'square', vol: 0.01, when, dest: this.mus }); }   // la clochette
+      if (bossOn && s % 2 === 0) this.noise(0.06, { f: 900, q: 1, vol: 0.04, when });
       return;
     }
     if (chap === 22) {   // la chanson de la cantine : basse « oum-pa », un petit accordéon, et les couverts qui tintent
