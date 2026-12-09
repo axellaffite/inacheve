@@ -135,14 +135,17 @@ async function load(seed) {
 // se sont échappés dans le pré : ils ont peur de la goutte, le pilote passe derrière eux et les pousse jusqu'à l'enclos, par la
 // barrière. Tous rentrés : « Bêêê ! », une onde de laine emmitoufle les ratures. Les poules qui pondent, les poussins et le jars
 // qui charge vers 0:40, puis la Grande Girouette à 3:00 : « Cocorico ! », le coup de vent et le grain semé aux quatre vents.
+// Montage (itération 45, « La partie de billes ») : sur la portée (chapitre II), un rond se trace à la craie sur un carré de terre battue, cinq
+// billes de verre tombent dedans, et un calot d'agate attend la goutte. Le pilote se place derrière le calot, dans l'axe d'une
+// bille, et lui court dedans : clac ! Les billes sortent du rond une à une et sautent dans la goutte. Les cinq gagnées, le sac
+// déborde : une pluie de billes roule sur les ratures. Puis une deuxième partie à la classe de neige, et la Grande Moufle à 3:00.
 const STEPS = [
-  { act: () => { const c = window.__cap; c.voisin(0); c.debloque(23); c.bureau(23); }, cap: ['Un dix-septième cahier arrive sur le bureau : la classe verte'], play: 3.4 },
-  { act: () => { const c = window.__cap; c.start(23); c.skip(4); c.troupeau(1, true); }, cap: ['Tout le monde descend du car : bienvenue à la ferme !', 'Des moutons se sont échappés… et ils ont peur de la goutte'], play: 6 },
-  { cap: ['Passe derrière eux pour les pousser vers l’enclos', 'On n’entre que par la barrière !'], play: 9, need: r => r.troup >= 3 || r.troupeaux >= 1 },
-  { act: () => { const c = window.__cap, r = c.state(); if (!r.troupeaux && r.troup !== 9) c.troupeau(3, true); }, cap: ['Tous à l’enclos : « Bêêê ! »', 'L’onde de laine emmitoufle les ratures : elles traînent la patte'], play: 7, need: r => r.troupeaux >= 1 },
-  { skip: 22, cap: ['La poule pond : ramasse l’œuf avant qu’il n’éclose !', 'Le jars tend le cou… et te court après en cacardant'], play: 8 }
+  { act: () => { const c = window.__cap; c.voisin(0); c.start(2); c.skip(4); c.sanscache(); c.sanscocotte(); c.billes(0, 330); }, cap: ['Une partie de billes dans la cour de la page !', 'Pas avec les doigts : on pousse son calot d’agate'], play: 7 },
+  { cap: ['Place-toi derrière le calot, dans l’axe d’une bille…', '… et cours-lui dedans : clac !'], play: 9, need: r => r.bilWon >= 2 || r.bilParties >= 1 },
+  { act: () => { const c = window.__cap, r = c.state(); if (!r.bilParties && r.bil === 1 && r.bilWon < 3) c.billes(3, 260); }, cap: ['Les billes qui sortent du rond sont gagnées', 'Les cinq avant la sonnerie, et c’est la fête !'], play: 10, need: r => r.bilParties >= 1 },
+  { act: () => { const c = window.__cap; c.start(18); c.skip(4); c.sanscache(); c.sanscocotte(); c.billes(2, 300); }, cap: ['Sur toutes les pages, même à la classe de neige', 'Le calot cogne aussi les ratures qu’il croise'], play: 10, need: r => r.bilWon >= 3 || r.bilParties >= 1 }
 ];
-const BOSS_AT = 180, BOSS_FILM = 20;   // la Grande Girouette arrive à 3:00 ; secondes de combat filmées au plus (la suite est sautée)
+const BOSS_AT = 180, BOSS_FILM = 20;   // la Grande Moufle arrive à 3:00 ; secondes de combat filmées au plus (la suite est sautée)
 const argOf = (st, s) => st.arg ? st.arg(s) : undefined;
 // Joue tout le montage en accéléré (sans filmer) pour savoir comment se termine la partie avec la graine s
 async function simulate(s) {
@@ -155,14 +158,14 @@ async function simulate(s) {
   const r = await page.evaluate(() => { for (let i = 0; i < 320; i++) { window.__cap.skip(1); const r = window.__cap.state(); if (r.state === 'victory' || r.state === 'gameover') return r; } return window.__cap.state(); });
   return { ...r, ok };
 }
-// une bonne graine : les moutons sont rentrés à l'écran, puis la Grande Girouette tombe avant la fin du tournage
-const good = r => r.ok && r.state === 'victory' && r.chapter === 23 && r.t <= BOSS_AT + 85;
+// une bonne graine : la partie de billes est gagnée à l'écran, puis la Grande Moufle tombe avant la fin du tournage
+const good = r => r.ok && r.state === 'victory' && r.chapter === 18 && r.t <= BOSS_AT + 85;
 let SEED = SEED_ARG ? parseInt(SEED_ARG, 10) : null;
 if (SEED === null && !SMOKE) {
   let best = null;
   for (const s of [42, 7, 5, 99, 3, 11, 23, 64, 1, 8, 13, 21]) {
     const r = await simulate(s);
-    console.log(`graine ${s} : ${r.state} à ${r.t.toFixed(0)} s (chapitre ${r.chapter}, niveau ${r.level}, ${r.hp} cœur(s), ${r.troupeaux} troupeau(x), ${r.oeufsPris} œuf(s), ok ${r.ok})`);
+    console.log(`graine ${s} : ${r.state} à ${r.t.toFixed(0)} s (chapitre ${r.chapter}, niveau ${r.level}, ${r.hp} cœur(s), ${r.bilParties} partie(s) de billes, ${r.bilKills} rature(s) cognée(s), ok ${r.ok})`);
     const score = x => (good(x) ? 1e6 : 0) + (x.ok ? 1e5 : 0) + (x.state === 'victory' ? 5e4 - x.t : x.t);
     if (!best || score(r) > score(best.r)) best = { s, r };
     if (good(r)) break;
@@ -194,6 +197,8 @@ if (SMOKE) {
     for (const [chapter, knots] of [[1, 0], [2, 1], [3, 2], [4, 0], [5, 1], [6, 2], [7, 0], [8, 1], [10, 2], [12, 0], [15, 1], [17, 2], [19, 0], [20, 1], [21, 2], [22, 0], [23, 1]]) { window.__cap.start(chapter); window.__cap.skip(30); window.__cap.scoubidou(knots); for (let i = 0; i < 24; i++) { window.__cap.skip(1); if (i % 4 === 0) window.__cap.frames(1); } }
     for (const [chapter, force] of [[1, 'or'], [2, 'coeur'], [3, 'temps'], [4, 'vent'], [5, 'deux'], [6, 'fete'], [7, 'toupie'], [8, 'ami'], [10, 'temps'], [12, 'fete'], [15, 'ami'], [17, 'toupie'], [18, 'vent'], [19, 'deux'], [20, 'or'], [21, 'coeur'], [22, 'fete'], [23, 'ami']]) { window.__cap.start(chapter); window.__cap.skip(4); window.__cap.cocotte(force); for (let i = 0; i < 16; i++) { window.__cap.skip(1); if (i % 4 === 0) window.__cap.frames(1); } }
     for (let chapter = 1; chapter <= 23; chapter++) { window.__cap.voisin(chapter % 5 === 0 ? 1 : 0); window.__cap.start(chapter); window.__cap.skip(4); if (chapter === 16) window.__cap.veillee(); window.__cap.cachecache(chapter % 3); for (let i = 0; i < 26; i++) { window.__cap.skip(1); if (i % 5 === 0) window.__cap.frames(1); } }
+    for (let chapter = 1; chapter <= 23; chapter++) { window.__cap.voisin(chapter % 4 === 0 ? 1 : 0); window.__cap.start(chapter); window.__cap.skip(4); if (chapter === 16) window.__cap.veillee(); window.__cap.sanscache(); window.__cap.billes(chapter % 5); for (let i = 0; i < 24; i++) { window.__cap.skip(1); if (i % 6 === 0) window.__cap.frames(1); } }
+    window.__cap.voisin(0); window.__cap.devoir({ chapter: 14, consigne: 'courant', pouce: 'billes', seed: 14 }); for (let i = 0; i < 70; i++) { window.__cap.skip(1); if (i % 10 === 0) window.__cap.frames(1); }
     window.__cap.voisin(0); window.__cap.devoir({ chapter: 8, consigne: 'brouillard', pouce: 'gommettes', seed: 8 }); for (let i = 0; i < 50; i++) { window.__cap.skip(1); if (i % 8 === 0) window.__cap.frames(1); }
     window.__cap.start(9); window.__cap.skip(4); window.__cap.cocotte(); for (let i = 0; i < 12; i++) { window.__cap.skip(1); if (i % 4 === 0) window.__cap.frames(1); }
     window.__cap.devoir({ chapter: 11, consigne: 'miroir', pouce: 'cocotte', seed: 11 }); for (let i = 0; i < 40; i++) { window.__cap.skip(1); if (i % 8 === 0) window.__cap.frames(1); }
@@ -251,8 +256,8 @@ while (st.state !== 'gameover' && st.state !== 'victory' && st.t < BOSS_AT - 4) 
   st = await state();
 }
 if (st.state !== 'gameover' && st.state !== 'victory') {
-  await cap('… 3:00 : cocorico ! La Grande Girouette descend du toit de la grange !', 2.6);
-  await cap('Ses « cocorico » font des ondes, et son coup de vent te pousse', 5);
+  await cap('… 3:00 : la Grande Moufle descend la piste !', 2.6);
+  await cap('Sa claque fait trembler la neige : gare à l’avalanche !', 5);
   for (let i = 0; i < BOSS_FILM && st.state !== 'victory' && st.state !== 'gameover'; i++) { await grab(1); st = await state(); }
   if (st.state !== 'victory' && st.state !== 'gameover') {   // la fin du combat est sautée, pour que la vidéo reste courte
     await page.evaluate(() => { for (let i = 0; i < 300; i++) { const s = window.__cap.state(); if (s.state === 'victory' || s.state === 'gameover') break; window.__cap.skip(0.5); } });
@@ -260,7 +265,7 @@ if (st.state !== 'gameover' && st.state !== 'victory') {
     if (st.state === 'victory') await cap('Quelques pages plus tard…', 3);
   }
 }
-// l'écran de fin compte les troupeaux rentrés
+// l'écran de fin compte les parties de billes
 if (st.state === 'victory' || st.state === 'gameover') await grab(6.5);
 else await grab(1);
 // retour à l'écran titre

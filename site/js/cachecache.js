@@ -51,7 +51,7 @@ function stepCache(dt) {
   const S = G.cache;
   if (!S) {
     if (G.t >= G.nextCache && G.state === 'play') {
-      const busy = G.boss || (G.colo && !G.colo.end) || (G.cerf && G.cerf.phase !== 'pose') || (G.scoub && G.scoub.phase === 'tresse') || (G.coc && G.coc.phase !== 'pose');
+      const busy = G.boss || (G.colo && !G.colo.end) || (G.cerf && G.cerf.phase !== 'pose') || (G.scoub && G.scoub.phase === 'tresse') || (G.coc && G.coc.phase !== 'pose') || (G.bil && G.bil.phase !== 'fin');
       if (busy) G.nextCache = G.t + 6; else startCache();
     }
     return;

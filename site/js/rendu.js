@@ -251,6 +251,7 @@ function drawWorld() {
   for (const pd of G.puddles) { ctx.globalAlpha = 0.28 * Math.min(1, pd.life / pd.max * 2); ctx.fillStyle = C.ink; ctx.beginPath(); ctx.arc(pd.x, pd.y, pd.r * (0.85 + 0.15 * Math.sin(pd.life * 6)), 0, TAU); ctx.fill(); }
   ctx.globalAlpha = 1;
   if (G.cafes) drawBrouillonGround(v);   // flaques de café
+  drawBilRond();   // la partie de billes : le rond à la craie, les billes et le calot, la pluie de billes
   // cercles de flammes (POINT DE FEU)
   if (G.fires) for (const f of G.fires) {
     if (!inView(f.x, f.y, f.r + 40)) continue;
@@ -380,6 +381,7 @@ function drawWorld() {
   drawCoc();   // la cocotte en papier, ses pastilles, l'oiseau plié et les prédictions en cours
   drawCocFortune();   // la prédiction, sur son billet
   drawCache();   // le cache-cache : la bosse sous la page, le chaud et le froid, le « coucou » et les gommettes collées
+  drawBil();   // les billes : la visée, les billes gagnées qui sautent dans le sac, le compte au-dessus de la goutte
   for (const pt of G.points) {
     if (pt.done) { const k = (pt.t - pt.fall) / 0.6; ctx.strokeStyle = 'rgba(18,39,95,' + (1 - k) + ')'; ctx.lineWidth = 6 * (1 - k) + 1; ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r * ease(k), 0, TAU); ctx.stroke(); continue; }
     if (pt.t < 0) continue;
@@ -630,6 +632,7 @@ function endTally() {
   if (G.scoubs) parts.push(['scoubidous', G.scoubs]);
   if (G.cocottes) parts.push(['cocottes', G.cocottes]);
   if (G.caches) parts.push(['parties de cache-cache', G.caches]);
+  if (G.bilParties) parts.push(['parties de billes', G.bilParties]);
   if (parts.length > 4) parts.splice(1, parts.length - 4);   // la copie ne déborde plus : les dictées et les trois derniers exploits
   return parts.length > 1 ? [parts.map(q => q[0]).join(' · '), parts.map(q => q[1]).join(' · ')] : ['dictées réussies', G.dictees];
 }
@@ -705,6 +708,7 @@ function render() {
     drawCerfArrow();
     drawScoubArrow();
     drawCocArrow();
+    drawBilArrow();
     drawHaArrow();
     drawRgArrow();
     drawDactyArrow();

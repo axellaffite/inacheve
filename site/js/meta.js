@@ -5,7 +5,7 @@
 /* =====================================================================
    MÉTA : à mettre à jour à CHAQUE itération (lu par tools/record.mjs)
    ===================================================================== */
-const GAME_META = { iteration: 44, date: '2026-12-08', title: 'La classe verte', chapter: 'XXIII', chapterName: 'La classe verte' };
+const GAME_META = { iteration: 45, date: '2026-12-09', title: 'La partie de billes', chapter: 'XXIII', chapterName: 'La classe verte' };
 const JOURNAL = [
   { iteration: 1, date: '2026-10-09', title: 'Le premier brouillon',
     notes: [
@@ -354,6 +354,14 @@ const JOURNAL = [
       "Les poules pondent des œufs : ramasse-les avant qu’ils n’éclosent, sinon un poussin en sort. Le jars broute… puis tend le cou et te court après. L’épouvantail tourne sur son bâton en lançant sa paille.",
       "À 3:00, la Grande Girouette descend du toit de la grange : ses « cocorico » font des ondes, son coup de vent te pousse à travers la page, et elle sème son grain aux quatre vents.",
       "Une gigue de ferme accompagne la page, avec une clochette de vache. Le bestiaire a une nouvelle page, et chaque troupeau rentré rapporte un bon point."
+    ] },
+  { iteration: 45, date: '2026-12-09', title: 'La partie de billes',
+    notes: [
+      "Sur toutes les pages, vers 1:35, un rond se trace à la craie sur un carré de terre battue, et cinq billes de verre tombent dedans. À côté t’attend un gros calot d’agate.",
+      "On ne touche pas les billes avec les doigts : cours dans ton calot pour le lancer. Il part entre la direction du choc et celle de ta course, et un petit pointillé te montre où il va.",
+      "Les billes s’entrechoquent pour de vrai : celles qui sortent du rond sont gagnées et sautent dans ta goutte. Ton calot, lui, cogne les ratures qu’il croise en roulant.",
+      "Les cinq gagnées avant la sonnerie, un cœur, et le sac déborde : une pluie de douze billes part dans tous les sens et roule sur les ratures.",
+      "Ton sac de billes se garde d’une partie à l’autre. Le devoir du jour a un nouveau coup de pouce, « Billes plein les poches », ton voisin de table donne ses conseils, et chaque partie gagnée rapporte un bon point."
     ] }
 ];
 window.GAME_META = GAME_META;
