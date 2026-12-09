@@ -5,7 +5,7 @@
 /* =====================================================================
    MÉTA : à mettre à jour à CHAQUE itération (lu par tools/record.mjs)
    ===================================================================== */
-const GAME_META = { iteration: 45, date: '2026-12-09', title: 'La partie de billes', chapter: 'XXIII', chapterName: 'La classe verte' };
+const GAME_META = { iteration: 46, date: '2026-12-09', title: 'Le potager', chapter: 'XXIV', chapterName: 'Le potager' };
 const JOURNAL = [
   { iteration: 1, date: '2026-10-09', title: 'Le premier brouillon',
     notes: [
@@ -362,6 +362,15 @@ const JOURNAL = [
       "Les billes s’entrechoquent pour de vrai : celles qui sortent du rond sont gagnées et sautent dans ta goutte. Ton calot, lui, cogne les ratures qu’il croise en roulant.",
       "Les cinq gagnées avant la sonnerie, un cœur, et le sac déborde : une pluie de douze billes part dans tous les sens et roule sur les ratures.",
       "Ton sac de billes se garde d’une partie à l’autre. Le devoir du jour a un nouveau coup de pouce, « Billes plein les poches », ton voisin de table donne ses conseils, et chaque partie gagnée rapporte un bon point."
+    ] },
+  { iteration: 46, date: '2026-12-09', title: 'Le potager',
+    notes: [
+      "Bottes aux pieds : un dix-huitième cahier, couleur terre, arrive sur le bureau. Chapitre XXIV : le jardin de l’école, avec sa cabane à outils, le tipi de haricots, la brouette, le tonneau d’eau de pluie et l’hôtel à insectes.",
+      "Un carré de potager s’installe : marche sur chaque trou pour semer une graine. Carottes, radis, salade, tomates, poireaux et potiron poussent ensuite sous tes yeux.",
+      "Mais les escargots et les chenilles ont faim ! Ils foncent sur tes semis pour les grignoter : biffe-les avant qu’ils ne mangent tout, puis récolte chaque légume mûr en passant dessus.",
+      "Toute la récolte rentrée, un cœur, et le panier se renverse : chaque légume vole sur une rature et lui fait « bonk ! ».",
+      "Nouvelles ratures : l’escargot dont la bave colle aux pattes, la taupe qui creuse sous la page et sort sous tes pieds, la chenille dont tout le corps pique. À 3:00, le Grand Potiron roule, crache ses pépins et fait jaillir ses vrilles.",
+      "Une ballade sifflée accompagne la page, avec un oiseau dans le tipi. Le bestiaire a une nouvelle page, et chaque récolte rapporte un bon point."
     ] }
 ];
 window.GAME_META = GAME_META;
