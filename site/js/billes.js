@@ -58,7 +58,7 @@ function stepBil(dt) {
   const S = G.bil;
   if (!S) {
     if (G.t >= G.nextBil && G.state === 'play') {
-      const busy = G.boss || (G.colo && !G.colo.end) || (G.cerf && G.cerf.phase !== 'pose') || (G.scoub && G.scoub.phase === 'tresse') || (G.coc && G.coc.phase !== 'pose') || (G.cache && G.cache.phase !== 'fin');
+      const busy = G.boss || (G.colo && !G.colo.end) || (G.cerf && G.cerf.phase !== 'pose') || (G.scoub && G.scoub.phase === 'tresse') || (G.coc && G.coc.phase !== 'pose') || (G.cache && G.cache.phase !== 'fin') || jacPlaying();
       if (busy) G.nextBil = G.t + 6; else startBil();
     }
     return;

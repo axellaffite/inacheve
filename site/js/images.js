@@ -43,6 +43,7 @@ const BON_SOURCES = [
   [() => G.cocottes || 0, 1, 'bonne aventure'],
   [() => G.caches || 0, 1, 'cache-cache gagné'],
   [() => G.bilParties || 0, 1, 'partie de billes gagnée'],
+  [() => G.jacs || 0, 1, '« Jacques a dit » gagné'],
   [() => Math.floor((G.kills || 0) / 300), 1, 'trois cents ratures biffées'],
   [() => bestCount(), 1, 'nouveau croquis'],
   [() => unionCount(), 2, 'nouvelle union'],

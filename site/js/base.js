@@ -741,6 +741,15 @@ const AU = {
       case 'bilGagne': this.noise(0.03, { f: 4200, q: 4, vol: 0.07 }); [659.25, 783.99, 987.77, 1174.66, 1318.51].slice(0, clamp(k || 1, 1, 5)).forEach((f, i) => this.tone(f * 2, 0.12, { type: 'triangle', vol: 0.05, when: 0.04 + i * 0.05 })); break;
       case 'bilFin': for (let i = 0; i < 9; i++) this.tone(i % 2 ? 1567.98 : 1396.91, 0.07, { type: 'square', vol: 0.025, when: i * 0.06 }); this.tone(523.25, 0.5, { type: 'triangle', vol: 0.05, when: 0.5, slide: 0.8 }); break;
       case 'bilWin': for (let i = 0; i < 14; i++) { this.noise(0.03, { f: 3000 + (i % 4) * 600, q: 3, vol: 0.06, when: 0.15 + i * 0.05 }); this.tone(2000 + (i * 457) % 1800, 0.05, { type: 'sine', vol: 0.03, when: 0.15 + i * 0.05 }); } [523.25, 659.25, 783.99, 1046.5, 1318.51].forEach((f, i) => this.tone(f, 0.3, { type: 'triangle', vol: 0.06, when: i * 0.07 })); break;
+      // « Jacques a dit » (itération 47)
+      case 'jacNew': [392, 523.25, 659.25, 783.99].forEach((f, i) => this.tone(f, i === 3 ? 0.3 : 0.1, { type: 'square', vol: 0.03, when: i * 0.11 })); this.noise(0.05, { f: 2600, q: 2, vol: 0.05, when: 0.44 }); break;
+      case 'jacOrdre': this.tone(880, 0.07, { type: 'triangle', vol: 0.05 }); this.tone(1174.66, 0.12, { type: 'triangle', vol: 0.05, when: 0.08 }); this.noise(0.03, { f: 3000, q: 3, vol: 0.04 }); break;
+      case 'jacBien': [659.25, 783.99, 1046.5].forEach((f, i) => this.tone(f * (1 + 0.06 * (k || 0)), 0.1, { type: 'triangle', vol: 0.05, when: i * 0.06 })); this.noise(0.04, { f: 1800, q: 2, vol: 0.06, when: 0.02 }); break;
+      case 'jacRate': this.tone(392, 0.22, { type: 'sawtooth', vol: 0.03, slide: 0.85 }); this.tone(349.23, 0.35, { type: 'sawtooth', vol: 0.03, when: 0.22, slide: 0.8 }); break;
+      case 'jacPiege': for (let i = 0; i < 3; i++) this.tone(1318.51 - i * 90, 0.07, { type: 'square', vol: 0.025, when: i * 0.1, slide: 0.9 }); this.tone(220, 0.4, { type: 'sawtooth', vol: 0.025, when: 0.3, slide: 0.7 }); break;
+      case 'jacWin': [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5].forEach((f, i) => this.tone(f, i > 3 ? 0.25 : 0.1, { type: 'square', vol: 0.03, when: i * 0.09 })); break;
+      case 'jacHop': for (let i = 0; i < 3; i++) this.tone(260, 0.2, { type: 'sine', vol: 0.06, when: 0.4 + i * 0.44, slide: 2.4 }); break;
+      case 'jacBoum': if (this.throttle('jacBoum', 70)) { this.tone(110 + (k || 0) * 14, 0.12, { type: 'sine', vol: 0.09, slide: 0.6 }); this.noise(0.06, { f: 500, q: 1, vol: 0.07 }); } break;
       case 'bhBall': this.noise(0.1, { f: 1200, q: 1, vol: 0.08 }); this.tone(523.25, 0.12, { type: 'triangle', vol: 0.05 }); break;
       case 'bhPret': [1046.5, 1318.51].forEach((f, i) => this.tone(f, 0.15, { type: 'sine', vol: 0.05, when: i * 0.08 })); break;
       case 'bhPose': this.noise(0.15, { f: 500, q: 0.8, vol: 0.12 }); [523.25, 659.25, 783.99].slice(0, k || 1).forEach((f, i) => this.tone(f * 2, 0.25, { type: 'triangle', vol: 0.06, when: 0.1 + i * 0.1 })); break;

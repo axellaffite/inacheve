@@ -5,7 +5,7 @@
 /* =====================================================================
    MÉTA : à mettre à jour à CHAQUE itération (lu par tools/record.mjs)
    ===================================================================== */
-const GAME_META = { iteration: 46, date: '2026-12-09', title: 'Le potager', chapter: 'XXIV', chapterName: 'Le potager' };
+const GAME_META = { iteration: 47, date: '2026-12-10', title: 'Jacques a dit', chapter: 'XXIV', chapterName: 'Le potager' };
 const JOURNAL = [
   { iteration: 1, date: '2026-10-09', title: 'Le premier brouillon',
     notes: [
@@ -371,6 +371,14 @@ const JOURNAL = [
       "Toute la récolte rentrée, un cœur, et le panier se renverse : chaque légume vole sur une rature et lui fait « bonk ! ».",
       "Nouvelles ratures : l’escargot dont la bave colle aux pattes, la taupe qui creuse sous la page et sort sous tes pieds, la chenille dont tout le corps pique. À 3:00, le Grand Potiron roule, crache ses pépins et fait jaillir ses vrilles.",
       "Une ballade sifflée accompagne la page, avec un oiseau dans le tipi. Le bestiaire a une nouvelle page, et chaque récolte rapporte un bon point."
+    ] },
+  { iteration: 47, date: '2026-12-10', title: 'Jacques a dit',
+    notes: [
+      "Sur toutes les pages, vers 1:45, un pantin de papier arrive à côté de toi : un chapeau en papier journal, des attaches dorées aux épaules, une ficelle à tirer. Il s’appelle Jacques et veut jouer à « Jacques a dit ».",
+      "Il donne six ordres l’un après l’autre : cours à gauche, cours vers le haut, fais la statue, fais un pâté… et il les mime en même temps.",
+      "Mais attention : on n’obéit que si « Jacques a dit » ! Deux pièges se glissent dans la partie. Quand il dit seulement « Cours à droite ! », surtout, ne cours pas à droite.",
+      "Quatre bonnes réponses, et tu gagnes un cœur. Jacques se tourne alors vers les ratures : « Jacques a dit : les ratures, à cloche-pied ! » Elles sautent trois fois sur place, et chaque retombée leur fait mal. Sans faute, il te lance aussi cinq lettrines d’or.",
+      "Le devoir du jour a un nouveau coup de pouce, « Jacques bavard », ton voisin de table te souffle des conseils, et chaque partie gagnée rapporte un bon point."
     ] }
 ];
 window.GAME_META = GAME_META;

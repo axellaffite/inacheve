@@ -40,7 +40,7 @@ function cerfTailLie(K) {
 function stepCerf(dt) {
   const K = G.cerf;
   if (!K) {
-    if (G.t >= G.nextCerf && G.state === 'play') { if (G.boss || (G.colo && !G.colo.end) || (G.scoub && G.scoub.phase === 'tresse') || (G.coc && G.coc.phase !== 'pose') || (G.cache && G.cache.phase !== 'fin') || (G.bil && G.bil.phase !== 'fin')) G.nextCerf = G.t + 6; else startCerf(); }
+    if (G.t >= G.nextCerf && G.state === 'play') { if (G.boss || (G.colo && !G.colo.end) || (G.scoub && G.scoub.phase === 'tresse') || (G.coc && G.coc.phase !== 'pose') || (G.cache && G.cache.phase !== 'fin') || (G.bil && G.bil.phase !== 'fin') || jacPlaying()) G.nextCerf = G.t + 6; else startCerf(); }
     return;
   }
   K.t += dt;

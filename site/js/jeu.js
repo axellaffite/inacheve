@@ -94,6 +94,7 @@ function newGame(demo, start = 1, devoir = null) {
     coc: null, nextCoc: null, cocBuff: {}, cocBird: null, cocSpin: null, cocWave: null, cocClock: null, cocFort: null, cocottes: 0, cocKills: 0,   // la cocotte en papier (cocSeen, cocColSeen, cocNumSeen : une fois par visite)
     cache: null, nextCache: null, cacheWave: null, gomVols: [], caches: 0, cacheKills: 0,   // le cache-cache des gommettes (cacheSeen, cacheSeekSeen : une fois par visite)
     bil: null, nextBil: null, bilRain: [], bilParties: 0, bilKills: 0,   // la partie de billes (bilSeen, bilAimSeen : une fois par visite)
+    jac: null, nextJac: null, jacHopEnd: 0, jacs: 0, jacKills: 0,   // « Jacques a dit » (jacSeen : une fois par visite)
     v: null, voisinKills: 0, voisinLends: 0, voisinStops: 0
   });
   const hp = demo ? 7 : 6;
@@ -152,6 +153,7 @@ function turnPage() {
     coc: null, nextCoc: null, cocBuff: {}, cocBird: null, cocSpin: null, cocWave: null, cocClock: null, cocFort: null,
     cache: null, nextCache: null, cacheWave: null, gomVols: [],
     bil: null, nextBil: null, bilRain: [],
+    jac: null, nextJac: null, jacHopEnd: 0,
     foyers: [], zaps: [], ha: null, nextHa: HA.first, chuts: [], rg: null, nextRg: RG.first,
     scotchs: [], anneaux: [], postits: [], dacty: null, nextDacty: DACTY.first,
     platees: [], sauces: [], opercs: [], self: null, nextSelf: SELF.first,
@@ -314,7 +316,7 @@ function dropLetter(x, y, value) {
 /* ===================== Joueur & entrées ===================== */
 const keys = {};
 function moveInput() {
-  if (G.demo) return botInput();
+  if (G.demo) return jacFilter(botInput());   // « Jacques a dit » : le pilote obéit (ou se méfie)
   let x = 0, y = 0;
   const ar = !(G.voisinMode === 2 && voisinOn());   // à deux, les flèches sont au voisin de table
   if (keys.KeyA || (ar && keys.ArrowLeft)) x -= 1; if (keys.KeyD || (ar && keys.ArrowRight)) x += 1;
@@ -432,6 +434,7 @@ function botInput() {
 }
 function stepPlayer(dt) {
   const p = G.p, S = G.S, inp = moveInput();
+  p.ix = inp.x; p.iy = inp.y;   // où l'on veut aller (lu par « Jacques a dit »)
   G.input.dashQueued = false;
   p.moving = Math.hypot(inp.x, inp.y) > 0.15 || inp.dash;   // pour « un, deux, trois… soleil ! »
   const pinned = stepPin(p, inp, dt);   // agrafée à la page : on se secoue (ou un pâté) pour s'arracher
@@ -837,6 +840,7 @@ function stepPlay(dt) {
   stepCoc(dt);   // la cocotte en papier et ses prédictions
   stepCache(dt);   // le cache-cache des gommettes
   stepBil(dt);   // la partie de billes, son calot et la pluie de billes
+  stepJac(dt);   // « Jacques a dit » : le pantin, ses ordres, et les ratures à cloche-pied
   stepDernierFx(dt);   // le chewing-gum aux pattes, le courant d'air, la brosse et les cercles de craie
   stepNeigeFx(dt);   // le verglas, la claque de la Moufle et les avalanches
   stepBonhomme(dt);   // la boule qui roule, le bonhomme de neige qui prend vie
