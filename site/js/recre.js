@@ -219,7 +219,7 @@ function stepRecreFx(dt) {
   for (const w of G.sifflets) {
     w.t += dt; if (w.t < 0) continue;
     const r = w.t * SIFFLET.waveSpeed;
-    if (!w.hit && !safe && Math.abs(Math.hypot(p.x - w.x, p.y - w.y) - r) < SIFFLET.band + p.r * 0.5 && !inGap(w, p.x, p.y)) { w.hit = true; hurtPlayer(1, w.x, w.y); }
+    if (!w.hit && !safe && Math.abs(Math.hypot(p.x - w.x, p.y - w.y) - r) < SIFFLET.band + p.r * 0.5 && !siffletGap(w, p.x, p.y)) { w.hit = true; hurtPlayer(1, w.x, w.y); }
   }
   G.sifflets = G.sifflets.filter(w => w.t * SIFFLET.waveSpeed < SIFFLET.waveR);
   for (const b of G.balles) {
@@ -232,10 +232,10 @@ function stepRecreFx(dt) {
   }
   G.balles = G.balles.filter(b => b.life > 0);
 }
-function inGap(w, x, y) { let a = Math.atan2(y - w.y, x - w.x) - w.gapA; while (a > Math.PI) a -= TAU; while (a < -Math.PI) a += TAU; return Math.abs(a) < SIFFLET.gap / 2; }
+function siffletGap(w, x, y) { let a = Math.atan2(y - w.y, x - w.x) - w.gapA; while (a > Math.PI) a -= TAU; while (a < -Math.PI) a += TAU; return Math.abs(a) < SIFFLET.gap / 2; }
 function recreDanger(x, y) {
   let s = 0;
-  for (const w of G.sifflets) { if (w.t < -0.3) continue; const r = Math.max(0, w.t) * SIFFLET.waveSpeed, dd = Math.abs(Math.hypot(x - w.x, y - w.y) - r - 40); if (dd < 60 && !inGap(w, x, y)) s += 3 + (60 - dd) * 0.05; else if (dd < 60) s -= 1.5; }
+  for (const w of G.sifflets) { if (w.t < -0.3) continue; const r = Math.max(0, w.t) * SIFFLET.waveSpeed, dd = Math.abs(Math.hypot(x - w.x, y - w.y) - r - 40); if (dd < 60 && !siffletGap(w, x, y)) s += 3 + (60 - dd) * 0.05; else if (dd < 60) s -= 1.5; }
   for (const b of G.balles) { const d = Math.hypot(x - b.x - b.vx * 0.25, y - b.y - b.vy * 0.25); if (d < SIFFLET.ballR + 60) s += 3.5; }
   for (const e of G.enemies) {
     if (e.type === 'corde' && e.ang !== undefined) { const [x1, y1, x2, y2] = cordeEnds(e), dd = segDist(x, y, x1, y1, x2, y2); if (dd < 50) s += e.cyc > 0.55 ? 4 : 1.5; }

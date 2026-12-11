@@ -151,13 +151,18 @@ async function load(seed) {
 // pousse au-dessus de la goutte : le pilote touche son tronc pour le secouer, puis court sous l'ombre de chaque pomme qui tombe pour
 // l'attraper. Les ratées se talent dans l'herbe (une guêpe en sort). Le panier plein : la confiture, où les ratures restent collées.
 // L'écureuil et ses noisettes, la pie voleuse vers 0:50, puis le Grand Pressoir à 3:00.
+// Montage (itération 49, « Le tir à la corde ») : à la classe verte (chapitre XXIII), une grosse corde se pose dans le pré, un
+// ruban rouge au milieu, trois traits de craie. Le pilote prend le bout ; quatre ratures accourent à l'autre bout, avec un rond
+// rouge à leurs pieds et deux petites mains sur la corde. « Oh… hisse ! » : il rate les cinq premiers « hisse » (le ruban file
+// de leur côté), puis fait un pâté pile sur chacun : le ruban revient. On saute jusqu'au moment où il touche presque sa ligne :
+// il la passe, et l'équipe tombe à la renverse en dominos, des étoiles au-dessus de la tête. Puis la Grande Girouette à 3:00.
 const STEPS = [
-  { act: () => { const c = window.__cap; c.voisin(0); c.debloque(25); c.bureau(25); }, cap: ['Un dix-neuvième cahier arrive sur le bureau : le verger'], play: 3.4 },
-  { act: () => { const c = window.__cap; c.start(25); c.skip(4); c.sanscache(); c.sanscocotte(); c.sansbilles(); c.sanscoloriage(60); c.cueillette(0, true); }, cap: ['Panier au bras : c’est jour de cueillette au verger !', 'Secoue le pommier, puis mets-toi sous l’ombre des pommes qui tombent'], play: 5, need: r => r.cueil >= 1 },
-  { act: () => { const c = window.__cap, r = c.state(); if (r.cueil === 1) c.panier(99); }, cap: ['Le panier est plein : on en fait de la confiture !', 'Les ratures restent collées dedans… et ça leur fait mal'], play: 9, need: r => r.cueillettes >= 1 },
-  { skip: 26, act: () => window.__cap.sanscueillette(30), cap: ['L’écureuil lance ses noisettes, la guêpe pique tout droit', 'La pie voleuse chipe tes lettres… et tes pommes !'], play: 8 }
+  { act: () => { const c = window.__cap; c.voisin(0); c.start(23); c.sanscoloriage(90); c.sanscache(); c.sanscocotte(); c.sansbilles(); c.sansjacques(); c.skip(6); c.tir(0, 260); }, cap: ['Une corde, un ruban rouge, trois traits de craie…', 'Tir à la corde ! Prends le bout : les ratures prennent l’autre'], play: 6, need: r => r.tac >= 1 },
+  { cap: ['« Oh… hisse ! » Tire en arrière, et fais un pâté pile sur chaque « hisse »', 'Raté ! Elles tirent fort : le ruban part de leur côté…'], play: 7 },
+  { cap: ['… puis il revient ! Chaque « hisse » repousse aussi les ratures qui approchent'], play: 4 },
+  { act: () => { const c = window.__cap; for (let i = 0; i < 300; i++) { const r = c.state(); if (r.tac !== 2 || r.tacR <= -0.82) break; c.skip(0.1); } c.sanstir(60); }, cap: ['Le ruban passe ta ligne… et l’équipe tombe en dominos !', 'Elles voient trente-six chandelles… et ça leur fait mal'], play: 6, need: r => r.tacs >= 1 }
 ];
-const BOSS_AT = 180, BOSS_FILM = 20;   // le Grand Pressoir arrive à 3:00 ; secondes de combat filmées au plus (la suite est sautée)
+const BOSS_AT = 180, BOSS_FILM = 20;   // la Grande Girouette arrive à 3:00 ; secondes de combat filmées au plus (la suite est sautée)
 const argOf = (st, s) => st.arg ? st.arg(s) : undefined;
 // Joue tout le montage en accéléré (sans filmer) pour savoir comment se termine la partie avec la graine s
 async function simulate(s) {
@@ -170,14 +175,14 @@ async function simulate(s) {
   const r = await page.evaluate(() => { for (let i = 0; i < 320; i++) { window.__cap.skip(1); const r = window.__cap.state(); if (r.state === 'victory' || r.state === 'gameover') return r; } return window.__cap.state(); });
   return { ...r, ok };
 }
-// une bonne graine : le panier est plein à l'écran, puis le Grand Pressoir tombe avant la fin du tournage
-const good = r => r.ok && r.state === 'victory' && r.chapter === 25 && r.t <= BOSS_AT + 85;
+// une bonne graine : le tir à la corde est gagné à l'écran, puis la Grande Girouette tombe avant la fin du tournage
+const good = r => r.ok && r.state === 'victory' && r.chapter === 23 && r.t <= BOSS_AT + 85;
 let SEED = SEED_ARG ? parseInt(SEED_ARG, 10) : null;
 if (SEED === null && !SMOKE) {
   let best = null;
   for (const s of [42, 7, 5, 99, 3, 11, 23, 64, 1, 8, 13, 21]) {
     const r = await simulate(s);
-    console.log(`graine ${s} : ${r.state} à ${r.t.toFixed(0)} s (chapitre ${r.chapter}, niveau ${r.level}, ${r.hp} cœur(s), ${r.cueillettes} panier(s), ${r.pommesPrises} pomme(s), ${r.confKills} collée(s), ok ${r.ok})`);
+    console.log(`graine ${s} : ${r.state} à ${r.t.toFixed(0)} s (chapitre ${r.chapter}, niveau ${r.level}, ${r.hp} cœur(s), ${r.tacs} tir(s) à la corde gagné(s), ${r.tacKills} rature(s) tombée(s) pour de bon, ok ${r.ok})`);
     const score = x => (good(x) ? 1e6 : 0) + (x.ok ? 1e5 : 0) + (x.state === 'victory' ? 5e4 - x.t : x.t);
     if (!best || score(r) > score(best.r)) best = { s, r };
     if (good(r)) break;
@@ -213,6 +218,9 @@ if (SMOKE) {
     for (let chapter = 1; chapter <= 25; chapter++) { window.__cap.voisin(chapter % 5 === 0 ? 1 : 0); window.__cap.start(chapter); window.__cap.skip(4); if (chapter === 16) window.__cap.veillee(); window.__cap.cachecache(chapter % 3); for (let i = 0; i < 26; i++) { window.__cap.skip(1); if (i % 5 === 0) window.__cap.frames(1); } }
     for (let chapter = 1; chapter <= 25; chapter++) { window.__cap.voisin(chapter % 4 === 0 ? 1 : 0); window.__cap.start(chapter); window.__cap.skip(4); if (chapter === 16) window.__cap.veillee(); window.__cap.sanscache(); window.__cap.billes(chapter % 5); for (let i = 0; i < 24; i++) { window.__cap.skip(1); if (i % 6 === 0) window.__cap.frames(1); } }
     for (let chapter = 1; chapter <= 25; chapter++) { window.__cap.voisin(chapter % 3 === 0 ? 1 : 0); window.__cap.start(chapter); window.__cap.skip(4); if (chapter === 16) window.__cap.veillee(); window.__cap.sanscache(); window.__cap.sansbilles(); window.__cap.jacques(chapter % 6); for (let i = 0; i < 26; i++) { window.__cap.skip(1); if (i % 6 === 0) window.__cap.frames(1); } }
+    for (let chapter = 1; chapter <= 25; chapter++) { window.__cap.voisin(chapter % 4 === 1 ? 1 : 0); window.__cap.start(chapter); window.__cap.skip(4); if (chapter === 16) window.__cap.veillee(); window.__cap.sanscache(); window.__cap.sansbilles(); window.__cap.sansjacques(); window.__cap.sanscoloriage(90); window.__cap.tir(chapter % 3 === 0 ? 0.5 : 0, 200); for (let i = 0; i < 30; i++) { window.__cap.skip(1); if (i % 6 === 0) window.__cap.frames(1); } }
+    window.__cap.voisin(0); window.__cap.devoir({ chapter: 10, consigne: 'sansPate', pouce: 'hisse', seed: 10 }); for (let i = 0; i < 80; i++) { window.__cap.skip(1); if (i % 10 === 0) window.__cap.frames(1); }
+    window.__cap.devoir({ chapter: 19, consigne: 'miroir', pouce: 'hisse', seed: 19 }); for (let i = 0; i < 80; i++) { window.__cap.skip(1); if (i % 10 === 0) window.__cap.frames(1); }
     window.__cap.voisin(0); window.__cap.devoir({ chapter: 5, consigne: 'sansPate', pouce: 'jacques', seed: 5 }); for (let i = 0; i < 70; i++) { window.__cap.skip(1); if (i % 10 === 0) window.__cap.frames(1); }
     window.__cap.devoir({ chapter: 12, consigne: 'miroir', pouce: 'jacques', seed: 12 }); for (let i = 0; i < 70; i++) { window.__cap.skip(1); if (i % 10 === 0) window.__cap.frames(1); }
     window.__cap.voisin(0); window.__cap.devoir({ chapter: 14, consigne: 'courant', pouce: 'billes', seed: 14 }); for (let i = 0; i < 70; i++) { window.__cap.skip(1); if (i % 10 === 0) window.__cap.frames(1); }
@@ -273,8 +281,8 @@ while (st.state !== 'gameover' && st.state !== 'victory' && st.t < BOSS_AT - 4) 
   st = await state();
 }
 if (st.state !== 'gameover' && st.state !== 'victory') {
-  await cap('… 3:00 : le Grand Pressoir sort de la cabane à fruits !', 2.6);
-  await cap('Il serre sa vis : sors du cercle rouge, gare aux pommes et au jus !', 5);
+  await cap('… 3:00 : la Grande Girouette descend du toit de la grange !', 2.6);
+  await cap('Ses « cocorico » font des ondes, et son coup de vent te pousse', 5);
   for (let i = 0; i < BOSS_FILM && st.state !== 'victory' && st.state !== 'gameover'; i++) { await grab(1); st = await state(); }
   if (st.state !== 'victory' && st.state !== 'gameover') {   // la fin du combat est sautée, pour que la vidéo reste courte
     await page.evaluate(() => { for (let i = 0; i < 300; i++) { const s = window.__cap.state(); if (s.state === 'victory' || s.state === 'gameover') break; window.__cap.skip(0.5); } });
@@ -282,7 +290,7 @@ if (st.state !== 'gameover' && st.state !== 'victory') {
     if (st.state === 'victory') await cap('Quelques pages plus tard…', 3);
   }
 }
-// l'écran de fin compte les paniers de pommes
+// l'écran de fin compte les tirs à la corde gagnés
 if (st.state === 'victory' || st.state === 'gameover') await grab(6.5);
 else await grab(1);
 // retour à l'écran titre

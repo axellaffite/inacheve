@@ -19,6 +19,11 @@ function drawHighlight(x, y, w, h, color = C.hl) {
   ctx.beginPath(); ctx.moveTo(x + 4, y + 2); ctx.lineTo(x + w, y - 1); ctx.lineTo(x + w - 3, y + h + 1); ctx.lineTo(x, y + h - 1); ctx.closePath(); ctx.fill();
   ctx.restore();
 }
+// la taille de police qui fait tenir le texte dans maxW (sans jamais dépasser size)
+function fitFont(s, size, font, weight, maxW) {
+  ctx.save(); ctx.font = weight + ' ' + size + 'px ' + font; const w = ctx.measureText(s).width; ctx.restore();
+  return w > maxW ? size * maxW / w : size;
+}
 function viewRect() { const vw = W / ZOOM, vh = H / ZOOM; return { x0: G.cam.x - vw / 2, y0: G.cam.y - vh / 2, x1: G.cam.x + vw / 2, y1: G.cam.y + vh / 2 }; }
 
 function drawPage(v) {
@@ -61,6 +66,7 @@ function drawEnemy(e) {
   ctx.save(); ctx.translate(e.x, e.y);
   const fl = e.flash > 0;
   if (e.jacT0 != null) ctx.translate(0, -jacHopY(e));   // « Jacques a dit : à cloche-pied ! »
+  if (e.tacTeam || e.tacFall) { const a = tacTilt(e); if (a) ctx.rotate(a); }   // penchée sur la corde, ou tombée à la renverse
   if (e.copie) ctx.globalAlpha = 0.55;   // une photocopie : plus pâle
   if (e.fall > 0) { const k = e.fall / PERFO.fallT; ctx.scale(k, k); ctx.rotate((1 - k) * 2.5); }   // elle tombe dans un trou
   if (e.big) ctx.scale(e.big, e.big);   // grossie par la Grande Loupe
@@ -262,6 +268,7 @@ function drawWorld() {
   if (G.cafes) drawBrouillonGround(v);   // flaques de café
   drawJacShadows();   // l'ombre des ratures qui sautent à cloche-pied
   drawBilRond();   // la partie de billes : le rond à la craie, les billes et le calot, la pluie de billes
+  drawTacGround();   // le tir à la corde : les traits de craie, la corde et son ruban rouge
   // cercles de flammes (POINT DE FEU)
   if (G.fires) for (const f of G.fires) {
     if (!inView(f.x, f.y, f.r + 40)) continue;
@@ -401,6 +408,7 @@ function drawWorld() {
   drawCache();   // le cache-cache : la bosse sous la page, le chaud et le froid, le « coucou » et les gommettes collées
   drawBil();   // les billes : la visée, les billes gagnées qui sautent dans le sac, le compte au-dessus de la goutte
   drawJac();   // « Jacques a dit » : le pantin de papier, sa bulle et la flèche de l'ordre
+  drawTac();   // le tir à la corde : le rond du « hisse », la jauge du ruban, les étoiles des ratures tombées
   for (const pt of G.points) {
     if (pt.done) { const k = (pt.t - pt.fall) / 0.6; ctx.strokeStyle = 'rgba(18,39,95,' + (1 - k) + ')'; ctx.lineWidth = 6 * (1 - k) + 1; ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r * ease(k), 0, TAU); ctx.stroke(); continue; }
     if (pt.t < 0) continue;
@@ -657,6 +665,7 @@ function endTally() {
   if (G.caches) parts.push(['parties de cache-cache', G.caches]);
   if (G.bilParties) parts.push(['parties de billes', G.bilParties]);
   if (G.jacs) parts.push(['« Jacques a dit » gagnés', G.jacs]);
+  if (G.tacs) parts.push(['tirs à la corde gagnés', G.tacs]);
   if (parts.length > 4) parts.splice(1, parts.length - 4);   // la copie ne déborde plus : les dictées et les trois derniers exploits
   return parts.length > 1 ? [parts.map(q => q[0]).join(' · '), parts.map(q => q[1]).join(' · ')] : ['dictées réussies', G.dictees];
 }
@@ -670,8 +679,9 @@ function drawEnd() {
     if (W >= 900) drawNote(W / 2 + Math.min(360 * s, W * 0.3), y0 + 250 * s, 1, t);
     else drawNote(W - SAFE.r - 122 * s, SAFE.t + 70 * s, 0.6, t);
   }
-  txt(G.devoir ? (win ? 'Devoir rendu !' : 'Devoir rendu… un peu raturé.') : win ? CH().done : 'La page a été effacée.', W / 2, y0, Math.min(66 * s, W / 11), { font: FONT_CURSIVE, weight: 400, color: win ? C.ink : C.red, alpha: a });
-  txt('« ' + G.endPhrase + ' »', W / 2, y0 + 82 * s, Math.min(32 * s, W / 26), { color: C.graphite, weight: 400, alpha: a });
+  const head = G.devoir ? (win ? 'Devoir rendu !' : 'Devoir rendu… un peu raturé.') : win ? CH().done : 'La page a été effacée.', phrase = '« ' + G.endPhrase + ' »';
+  txt(head, W / 2, y0, fitFont(head, Math.min(66 * s, W / 11), FONT_CURSIVE, 400, W * 0.92), { font: FONT_CURSIVE, weight: 400, color: win ? C.ink : C.red, alpha: a });   // les longs titres (la classe verte) ne débordent plus
+  txt(phrase, W / 2, y0 + 82 * s, fitFont(phrase, Math.min(32 * s, W / 26), FONT_MAIN, 400, W * 0.94), { color: C.graphite, weight: 400, alpha: a });
   const rows = [['temps', mmss((G.totalT || 0) + G.t)], ['ratures biffées', G.kills], ['lettres ramassées', G.letters], endTally(), ['niveau', G.level], ['score', G.score]];
   if (G.newCroquis) rows.splice(4, 0, ['nouveaux croquis', G.newCroquis]);
   if (G.bpRun) rows.splice(rows.length - 2, 0, ['bons points', G.bpRun + (imageCount() ? ' · ' + imageCount() + ' / ' + IMAGES.length + ' images' : '')]);
@@ -680,7 +690,7 @@ function drawEnd() {
   const rs = (rows.length > 7 ? 32 : 38) * s;   // un peu plus serré quand la partie a beaucoup à raconter
   rows.forEach(([k, v], i) => {
     const y = y0 + 150 * s + i * rs, aa = clamp(t * 3 - 1 - i * 0.25, 0, 1);
-    txt(k, W / 2 - 14 * s, y, 26 * s, { align: 'right', color: C.pencil, weight: 400, alpha: aa });
+    txt(k, W / 2 - 14 * s, y, fitFont(k, 26 * s, FONT_MAIN, 400, W / 2 - 40 * s), { align: 'right', color: C.pencil, weight: 400, alpha: aa });
     txt(String(v), W / 2 + 14 * s, y, 30 * s, { align: 'left', color: C.ink, alpha: aa, hl: k === 'score' && G.newBest ? C.hl : null });
   });
   const by = y0 + 150 * s + rows.length * rs + 26 * s, ab = clamp(t * 2 - 2.2, 0, 1);
@@ -733,6 +743,7 @@ function render() {
     drawScoubArrow();
     drawCocArrow();
     drawBilArrow();
+    drawTacArrow();
     drawHaArrow();
     drawRgArrow();
     drawDactyArrow();

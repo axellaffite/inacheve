@@ -5,7 +5,7 @@
 /* =====================================================================
    MÉTA : à mettre à jour à CHAQUE itération (lu par tools/record.mjs)
    ===================================================================== */
-const GAME_META = { iteration: 48, date: '2026-12-11', title: 'Le verger', chapter: 'XXV', chapterName: 'Le verger' };
+const GAME_META = { iteration: 49, date: '2026-12-11', title: 'Le tir à la corde', chapter: 'XXV', chapterName: 'Le verger' };
 const JOURNAL = [
   { iteration: 1, date: '2026-10-09', title: 'Le premier brouillon',
     notes: [
@@ -388,6 +388,15 @@ const JOURNAL = [
       "Nouvelles ratures : la guêpe qui fait du surplace puis pique tout droit, l’écureuil qui lance ses noisettes en cloche, et la pie voleuse qui chipe tes lettres et même une pomme de ton panier (biffe-la, elle rend tout).",
       "À 3:00, le Grand Pressoir sort de la cabane : il serre sa vis (sors du cercle rouge !), lance ses pommes qui éclatent en pépins et arrose tout de jus collant.",
       "Une ronde d’automne à six temps accompagne la page. Le bestiaire a une nouvelle page, et chaque panier plein rapporte un bon point."
+    ] },
+  { iteration: 49, date: '2026-12-11', title: 'Le tir à la corde',
+    notes: [
+      "Sur toutes les pages, vers 1:55, une grosse corde se pose dans l’herbe : un ruban rouge noué au milieu, et trois traits de craie en travers. Prends le bout… et les ratures accourent pour tirer à l’autre !",
+      "« Oh… hisse ! » : tire en arrière, et fais un pâté pile sur chaque « hisse » pour donner un grand coup. Un rond doré se resserre sur ta goutte pour te dire quand. À contretemps, ça glisse !",
+      "Chaque « hisse » réussi repousse aussi les ratures qui s’approchent : au bout de la corde, on ne peut plus esquiver, alors on garde le rythme.",
+      "De temps en temps, elles tirent fort tous ensemble. Si le ruban passe ta ligne, toute l’équipe tombe à la renverse, l’une après l’autre, et voit trente-six chandelles. Gagné vite, cinq lettrines d’or en prime.",
+      "Le devoir du jour a un nouveau coup de pouce, « Gros bras », ton voisin de table t’encourage, et chaque tir à la corde gagné rapporte un bon point.",
+      "Réparations : le grand zéro du Stylo Rouge a retrouvé son ouverture (on peut de nouveau s’y faufiler), les griffonnages du cahier de brouillon réapparaissent, et les longs titres de fin tiennent dans l’écran."
     ] }
 ];
 window.GAME_META = GAME_META;

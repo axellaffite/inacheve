@@ -9,12 +9,18 @@ const scripts = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/scri
 if (!scripts.length && !/<script[^>]*\bsrc=/.test(html)) errors.push('aucun script trouvé');
 scripts.forEach((code, i) => { try { new vm.Script(code, { filename: `inline-${i}.js` }); } catch (e) { errors.push(`script ${i} : ${e.message}`); } });
 let allCode = scripts.join('\n');
+const declared = new Map();   // nom de premier niveau → fichier qui le déclare
 for (const m of html.matchAll(/<script[^>]*\bsrc="([^"]+)"/g)) {
   const src = m[1];
   if (/^https?:/.test(src)) continue;
   if (!fs.existsSync('site/' + src)) { errors.push(`${src} : fichier introuvable`); continue; }
   const code = fs.readFileSync('site/' + src, 'utf8'); allCode += '\n' + code;
   try { new vm.Script(code, { filename: src }); } catch (e) { errors.push(`${src} : ${e.message}`); }
+  // les scripts partagent leurs déclarations de premier niveau : une fonction déclarée deux fois écrase l'autre sans prévenir
+  for (const d of code.matchAll(/^(?:function\*?|const|let|class)\s+([A-Za-z_$][\w$]*)/gm)) {
+    if (declared.has(d[1])) errors.push(`${d[1]} est déclaré deux fois (${declared.get(d[1])} et ${src}) : la seconde déclaration écrase la première`);
+    else declared.set(d[1], src);
+  }
 }
 
 let meta;

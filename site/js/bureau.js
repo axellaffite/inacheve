@@ -269,7 +269,7 @@ function drawCahier(b, L, sel, k) {
     ctx.strokeStyle = me ? C.ink : 'rgba(60,45,30,0.35)'; ctx.lineWidth = me ? 2.2 : 1; ctx.stroke();
     if (!ok) { ctx.save(); roundRect(ox - 6 * s, oy, w + 6 * s, tb.h, 4 * s); ctx.clip(); ctx.strokeStyle = 'rgba(109,109,116,0.35)'; ctx.lineWidth = 1; ctx.beginPath(); for (let q = -2; q < 12; q++) { ctx.moveTo(ox + q * 7 * s, oy + tb.h); ctx.lineTo(ox + q * 7 * s + tb.h, oy); } ctx.stroke(); ctx.restore(); }
     txt(CHAPTERS[n].num, ox + w * 0.55, oy + tb.h / 2 + 1, Math.min(tb.h * 0.62, w * 0.42), { color: ok ? C.graphite : C.pencil, alpha: ok ? 1 : 0.6 });
-    if (G.pages[n]) drawStar(ox + w - 2 * s, oy + 3 * s, 5 * s);
+    if (G.pages[n]) bureauStar(ox + w - 2 * s, oy + 3 * s, 5 * s);
   }
   // la couverture
   ctx.shadowColor = 'rgba(40,22,8,' + (on ? 0.45 : 0.3) + ')'; ctx.shadowBlur = on ? 22 : 12; ctx.shadowOffsetY = on ? 10 : 5;
@@ -286,19 +286,19 @@ function drawCahier(b, L, sel, k) {
   ctx.strokeStyle = C.ruleMinor; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(lx + 8 * s, ly + lh * 0.72); ctx.lineTo(lx + lw - 8 * s, ly + lh * 0.72); ctx.stroke();
   txt(c.name, lx + lw / 2, ly + lh * 0.38, Math.min(lh * 0.36, lw / (c.name.length * 0.5)), { color: C.ink });
   txt(open ? c.sub : 'pas encore écrit', lx + lw / 2, ly + lh * 0.72 - 6 * s, Math.min(lh * 0.24, lw / 9), { color: open ? C.pencil : C.red, weight: 400 });
-  drawDoodle(c.doodle, x0 + b.w * 0.52, y0 + b.h * 0.67, b.w * 0.2, open);
+  bureauDoodle(c.doodle, x0 + b.w * 0.52, y0 + b.h * 0.67, b.w * 0.2, open);
   if (!open) { ctx.fillStyle = 'rgba(60,50,40,0.35)'; roundRect(x0, y0, b.w, b.h, 6 * s); ctx.fill(); }
   // combien de pages battues dans ce cahier
   const won = pages.filter(n => G.pages[n]).length;
   if (won) txt('★ ' + won + ' / ' + pages.length, x0 + b.w * 0.54, y0 + b.h - 16 * s, Math.min(18 * s, b.w / 7), { color: '#fff3c0', weight: 700 });
   ctx.restore();
 }
-function drawStar(x, y, r) {
+function bureauStar(x, y, r) {
   ctx.save(); ctx.fillStyle = C.gold; ctx.strokeStyle = '#8a6210'; ctx.lineWidth = 1; ctx.beginPath();
   for (let k = 0; k < 10; k++) { const an = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? r * 0.45 : r; ctx.lineTo(x + Math.cos(an) * rr, y + Math.sin(an) * rr); }
   ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
 }
-function drawDoodle(kind, x, y, r, open) {
+function bureauDoodle(kind, x, y, r, open) {
   ctx.save(); ctx.translate(x, y); ctx.globalAlpha *= open ? 0.9 : 0.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   if (kind === 'goutte') { ctx.strokeStyle = '#fffdf4'; ctx.lineWidth = 2.5; drawEmblem(ctx, 'goutte', r / 20); }
   else if (kind === 'cafe') { ctx.strokeStyle = 'rgba(110,70,30,0.6)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, 0, r, 0.3, TAU - 0.2); ctx.stroke(); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(0, 0, r * 0.82, 0.9, 5.6); ctx.stroke(); }
