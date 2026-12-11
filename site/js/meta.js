@@ -5,7 +5,7 @@
 /* =====================================================================
    MÉTA : à mettre à jour à CHAQUE itération (lu par tools/record.mjs)
    ===================================================================== */
-const GAME_META = { iteration: 47, date: '2026-12-10', title: 'Jacques a dit', chapter: 'XXIV', chapterName: 'Le potager' };
+const GAME_META = { iteration: 48, date: '2026-12-11', title: 'Le verger', chapter: 'XXV', chapterName: 'Le verger' };
 const JOURNAL = [
   { iteration: 1, date: '2026-10-09', title: 'Le premier brouillon',
     notes: [
@@ -379,6 +379,15 @@ const JOURNAL = [
       "Mais attention : on n’obéit que si « Jacques a dit » ! Deux pièges se glissent dans la partie. Quand il dit seulement « Cours à droite ! », surtout, ne cours pas à droite.",
       "Quatre bonnes réponses, et tu gagnes un cœur. Jacques se tourne alors vers les ratures : « Jacques a dit : les ratures, à cloche-pied ! » Elles sautent trois fois sur place, et chaque retombée leur fait mal. Sans faute, il te lance aussi cinq lettrines d’or.",
       "Le devoir du jour a un nouveau coup de pouce, « Jacques bavard », ton voisin de table te souffle des conseils, et chaque partie gagnée rapporte un bon point."
+    ] },
+  { iteration: 48, date: '2026-12-11', title: 'Le verger',
+    notes: [
+      "Panier au bras : un dix-neuvième cahier, rouge pomme, arrive sur le bureau. Chapitre XXV : le verger de l’école en automne, ses rangées de pommiers, ses feuilles mortes, l’échelle couchée dans l’herbe, les cagettes et la cabane à fruits.",
+      "La cueillette : un grand pommier attend qu’on le secoue. Touche son tronc, et les pommes se détachent une à une. Leur ombre grandit sur l’herbe là où elles vont tomber : mets-toi dessous pour les attraper !",
+      "Une pomme ratée se tale dans l’herbe… et parfois une guêpe en sort. Le panier plein, un cœur, et on en fait de la confiture : les ratures restent collées dedans, et ça leur fait mal.",
+      "Nouvelles ratures : la guêpe qui fait du surplace puis pique tout droit, l’écureuil qui lance ses noisettes en cloche, et la pie voleuse qui chipe tes lettres et même une pomme de ton panier (biffe-la, elle rend tout).",
+      "À 3:00, le Grand Pressoir sort de la cabane : il serre sa vis (sors du cercle rouge !), lance ses pommes qui éclatent en pépins et arrose tout de jus collant.",
+      "Une ronde d’automne à six temps accompagne la page. Le bestiaire a une nouvelle page, et chaque panier plein rapporte un bon point."
     ] }
 ];
 window.GAME_META = GAME_META;

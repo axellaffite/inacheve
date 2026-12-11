@@ -8,7 +8,7 @@ const NOTES_POT = [
   { x: WORLD.w / 2, y: -150, t: '— carnet n° 18 · chapitre XXIV : le potager —', r: -0.02 },
   { x: WORLD.w * 0.72, y: -96, t: 'ajouté : le carré à semer', r: 0.025 },
   { x: WORLD.w + 175, y: WORLD.h * 0.3, t: 'ici, plus tard :', r: 0.06 },
-  { x: WORLD.w + 190, y: WORLD.h * 0.3 + 46, t: 'la cueillette ? les confitures ?', r: 0.04 },
+  { x: WORLD.w + 190, y: WORLD.h * 0.3 + 46, t: 'la cueillette ? → au verger !', r: 0.04 },
   { x: -185, y: WORLD.h * 0.45, t: 'on ne marche', r: -0.07 },
   { x: -175, y: WORLD.h * 0.45 + 44, t: 'pas sur', r: -0.05 },
   { x: -160, y: WORLD.h * 0.45 + 88, t: 'les semis !', r: -0.04 },

@@ -614,6 +614,23 @@ const AU = {
       case 'haVie': [392, 493.88, 587.33, 783.99, 987.77, 1174.66, 1567.98].forEach((f, i) => this.tone(f, 0.25, { type: 'triangle', vol: 0.07, when: i * 0.08 })); this.tone(98, 1.2, { vol: 0.14 }); break;
       case 'haFouet': if (this.throttle('haFouet', 120)) { this.noise(0.08, { f: 2200, q: 1, vol: 0.08, sweep: 2 }); this.tone(1567.98, 0.06, { type: 'sine', vol: 0.03 }); } break;
       case 'haFin': [1174.66, 987.77, 783.99, 587.33].forEach((f, i) => this.tone(f, 0.3, { type: 'sine', vol: 0.05, when: i * 0.14 })); break;
+      // chapitre XXV : le verger
+      case 'vergKill': if (this.throttle('kill', 45)) { this.tone([293.66, 369.99, 440, 493.88, 587.33][k % 5], 0.16, { type: 'triangle', vol: 0.05 }); this.noise(0.05, { f: 1100, q: 2, vol: 0.05 }); } break;
+      case 'guepeBzz': if (this.throttle('guepeBzz', 160)) { this.tone(220, 0.45, { type: 'sawtooth', vol: 0.018, slide: 1.06 }); this.tone(223, 0.45, { type: 'square', vol: 0.012 }); } break;
+      case 'guepePique': if (this.throttle('guepePique', 90)) { this.tone(880, 0.12, { type: 'sawtooth', vol: 0.03, slide: 1.8 }); this.noise(0.06, { f: 3000, q: 2, vol: 0.04 }); } break;
+      case 'noixLance': if (this.throttle('noixLance', 120)) { this.tone(520, 0.14, { type: 'sine', vol: 0.05, slide: 1.6 }); this.noise(0.05, { f: 1800, q: 2, vol: 0.04 }); } break;
+      case 'noixTombe': if (this.throttle('noixTombe', 80)) { this.tone(1200, 0.05, { type: 'square', vol: 0.03 }); this.tone(900, 0.06, { type: 'square', vol: 0.025, when: 0.06 }); } break;
+      case 'pieVole': if (this.throttle('pieVole', 200)) { [1760, 1568, 1760].forEach((f, i) => this.tone(f, 0.06, { type: 'square', vol: 0.02, when: i * 0.07 })); } break;
+      case 'pressoirSerre': for (let i = 0; i < 5; i++) this.noise(0.08, { f: 300 + i * 60, q: 3, vol: 0.06, when: i * 0.18 }); this.tone(98, 1, { vol: 0.1, slide: 0.8 }); break;
+      case 'pressoirBoum': if (this.throttle('pressoirBoum', 150)) { this.tone(61.74, 0.5, { vol: 0.22, slide: 0.6 }); this.noise(0.35, { f: 500, q: 0.7, vol: 0.12, type: 'lowpass' }); } break;
+      case 'jusJet': if (this.throttle('jusJet', 110)) { this.noise(0.08, { f: 2400, q: 1, vol: 0.035 }); } break;
+      case 'boss25': this.play('pressoirSerre'); [293.66, 369.99, 440, 587.33].forEach((f, i) => this.tone(f, 0.45, { type: 'triangle', vol: 0.07, when: 0.9 + i * 0.12 })); this.tone(73.42, 1.6, { vol: 0.16, when: 0.9 }); break;
+      case 'cueilNew': [587.33, 739.99, 880].forEach((f, i) => this.tone(f, 0.3, { type: 'triangle', vol: 0.06, when: i * 0.1 })); this.noise(0.4, { f: 1200, q: 0.8, vol: 0.04, when: 0.3 }); break;
+      case 'secoue': for (let i = 0; i < 8; i++) this.noise(0.07, { f: 2200 + (i % 2) * 600, q: 1, vol: 0.05, when: i * 0.06 }); break;
+      case 'pommeTombe': if (this.throttle('pommeTombe', 100)) { this.tone(1046.5, 0.5, { type: 'sine', vol: 0.025, slide: 0.5 }); } break;
+      case 'pommePrise': this.tone(PENTA[Math.min(PENTA.length - 1, 2 + k)] * 2, 0.25, { type: 'triangle', vol: 0.07 }); this.noise(0.06, { f: 700, q: 1, vol: 0.06, type: 'lowpass' }); break;
+      case 'pommeTalee': if (this.throttle('pommeTalee', 90)) { this.tone(130.81, 0.12, { type: 'sine', vol: 0.12, slide: 0.7 }); this.noise(0.08, { f: 400, q: 1, vol: 0.08, type: 'lowpass' }); } break;
+      case 'cueilWin': [293.66, 369.99, 440, 587.33, 739.99].forEach((f, i) => this.tone(f, 0.4, { type: 'triangle', vol: 0.07, when: i * 0.09 })); this.tone(73.42, 1.2, { vol: 0.14 }); this.noise(0.6, { f: 300, q: 0.6, vol: 0.06, type: 'lowpass', when: 0.4 }); this.tone(1174.66, 1, { type: 'sine', vol: 0.03, when: 0.5 }); break;
       // chapitre XXIV : le potager
       case 'potKill': if (this.throttle('kill', 45)) { this.tone([349.23, 392, 440, 523.25, 587.33][k % 5], 0.16, { type: 'triangle', vol: 0.05 }); this.noise(0.06, { f: 700, q: 1.5, vol: 0.06 }); } break;
       case 'taupeGratte': if (this.throttle('taupeGratte', 200)) { for (let i = 0; i < 4; i++) this.noise(0.05, { f: 500 + i * 80, q: 2, vol: 0.05, when: i * 0.12 }); } break;
@@ -799,6 +816,9 @@ const AU = {
   // la chanson du secrétariat (un air original en sol majeur, sur le rythme d'une machine à écrire), une croche par case
   // la chanson de la cantine (un air original en do majeur, une polka de midi), une croche par case
   // la chanson de la classe verte (un air original en sol majeur, une petite gigue de ferme), une croche par case
+  // la chanson du verger (un air original en ré majeur, une ronde d'automne à six temps), une croche par case
+  VERGER: [587.33, 0, 739.99, 880, 0, 739.99, 659.25, 0, 587.33, 659.25, 0, 0,
+           739.99, 0, 880, 987.77, 0, 880, 739.99, 0, 659.25, 587.33, 0, 0],
   // la chanson du potager (un air original en fa majeur, une petite ballade sifflée), une croche par case
   JARDIN: [523.25, 0, 440, 0, 523.25, 587.33, 523.25, 0, 440, 0, 392, 0, 349.23, 0, 0, 0,
            392, 0, 440, 466.16, 523.25, 0, 587.33, 0, 523.25, 440, 392, 0, 349.23, 0, 0, 0],
@@ -945,6 +965,16 @@ const AU = {
       const n = this.CARILLON[s % 32];
       if (n && (s >= 8 || intensity > 0.15)) { this.tone(n, beat * 1.8, { type: 'sine', vol: 0.1, when, dest: this.mus, attack: 0.002 }); this.tone(n * 2.76, beat * 0.8, { type: 'sine', vol: 0.02, when, dest: this.mus, attack: 0.002 }); }
       if (bossOn && s % 2 === 0) this.noise(0.05, { f: 5000, q: 1, vol: 0.03, when });
+      return;
+    }
+    if (chap === 25) {   // la chanson du verger : une ronde à six temps, une basse qui balance, une flûte, et le vent dans les feuilles
+      const root = [73.42, 73.42, 98, 110, 73.42, 98, 110, 73.42][Math.floor(s / 6) % 8];
+      if (s % 6 === 0) this.tone(root, beat * 2.4, { type: 'triangle', vol: 0.15, when, dest: this.mus, attack: 0.005 });
+      if (s % 6 === 3) [2, 2.52, 3].forEach((m, j) => this.tone(root * m, beat * 1.2, { type: 'triangle', vol: 0.026, when: when + j * 0.015, dest: this.mus, attack: 0.003 }));
+      const i = s % 24, n = this.VERGER[i];
+      if (n && (s >= 24 || intensity > 0.15)) this.tone(n, beat * 1.1, { type: 'sine', vol: 0.05, when, dest: this.mus, attack: 0.015 });
+      if (i === 11 && intensity > 0.3) this.noise(beat * 4, { f: 900, q: 0.5, vol: 0.02, when, dest: this.mus });
+      if (bossOn && s % 3 === 0) this.noise(0.06, { f: 250, q: 1, vol: 0.05, when, type: 'lowpass' });
       return;
     }
     if (chap === 24) {   // la chanson du potager : une guitare qui gratte, une basse ronde, un air sifflé et un oiseau dans le tipi
