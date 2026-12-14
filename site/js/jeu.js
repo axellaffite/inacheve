@@ -98,6 +98,7 @@ function newGame(demo, start = 1, devoir = null) {
     bil: null, nextBil: null, bilRain: [], bilParties: 0, bilKills: 0,   // la partie de billes (bilSeen, bilAimSeen : une fois par visite)
     jac: null, nextJac: null, jacHopEnd: 0, jacs: 0, jacKills: 0,   // « Jacques a dit » (jacSeen : une fois par visite)
     tac: null, nextTac: null, tacFxEnd: 0, tacs: 0, tacKills: 0,   // le tir à la corde (tacSeen, tacPullSeen, tacHitSeen : une fois par visite)
+    chz: null, nextChz: null, chzDisque: null, chzs: 0, chzKills: 0, chzOut: 0,   // les chaises musicales (chzSeen, chzStopSeen : une fois par visite)
     v: null, voisinKills: 0, voisinLends: 0, voisinStops: 0
   });
   const hp = demo ? 7 : 6;
@@ -158,6 +159,7 @@ function turnPage() {
     bil: null, nextBil: null, bilRain: [],
     jac: null, nextJac: null, jacHopEnd: 0,
     tac: null, nextTac: null, tacFxEnd: 0,
+    chz: null, nextChz: null, chzDisque: null,
     foyers: [], zaps: [], ha: null, nextHa: HA.first, chuts: [], rg: null, nextRg: RG.first,
     scotchs: [], anneaux: [], postits: [], dacty: null, nextDacty: DACTY.first,
     platees: [], sauces: [], opercs: [], self: null, nextSelf: SELF.first,
@@ -257,6 +259,7 @@ function director(dt) {
 function hurtEnemy(e, dmg, src, kx = 0, ky = 0) {
   if (e.dead) return;
   if (e.tacTeam && e.tacUntil > G.t && src !== 'tac') return;   // au bout de la corde, elle tient bon : seule la chute lui fait mal
+  if (e.chzUntil > G.t && src !== 'chz') return;   // aux chaises musicales, on joue : rien ne lui fait mal
   if (G.agenda && e.type === G.agenda.type && !G.agenda.box) dmg *= AGENDA.fragile;   // surlignée pour le devoir : plus fragile
   if (e.datee > 0) dmg *= DATEUR.mul;   // datée par le tampon : elle prend plus cher
   if (e.stun > 0) dmg *= MANEGE.stunMul;   // le Grand Manège étourdi par le pompon
@@ -339,16 +342,17 @@ function moveInput() {
 // Le pilote automatique des vidéos : teste 16 directions et prend la plus sûre (lettres et dictée en bonus)
 function botInput() {
   const p = G.p, near = [], bul = [];
-  for (const e of G.enemies) if (Math.abs(e.x - p.x) < 520 && Math.abs(e.y - p.y) < 520) near.push(e);
+  for (const e of G.enemies) if (Math.abs(e.x - p.x) < 520 && Math.abs(e.y - p.y) < 520 && !chzSafe(e)) near.push(e);   // les danseuses des chaises musicales ne mordent pas
   for (const b of G.ebul) if (Math.abs(b.x - p.x) < 320 && Math.abs(b.y - p.y) < 320) bul.push(b);
   let goal = null, gd = 1e9;
   const need = G.dicteeWord[G.dicteeProg];
   for (const it of G.items) { const d = Math.hypot(it.x - p.x, it.y - p.y) - (it.ch === need ? 160 : 0) - (it.rare ? 80 : 0); if (d < gd && d < 520) { gd = d; goal = it; } }
   if (soleilFreezeBot()) return { x: 0, y: 0, dash: false };   // « soleil ! » : on ne bouge plus
   const tb = tacBot(); if (tb) return tb;   // au bout de la corde : on tient, et un pâté sur chaque « hisse »
-  const rn = tacTarget() || scoubRun() || cocRun() || cacheRun() || bilRun() || veilleeTarget() || farandoleTarget() || bonhommeTarget() || haricotTarget() || rangeTarget() || dactyTarget() || selfTarget() || troupTarget() || jardTarget() || cueilTarget() || recTarget() || coloTarget() || oieTarget() || scoubTarget() || cocTarget() || cerfTarget() || caletTarget() || dateurTarget() || photoTarget() || agrafTarget() || perfoTarget() || tailleTarget() || (G.refrain && G.refrain.notes[G.refrain.prog]) || figureTarget() || tresorTarget() || enluTarget() || sceauTarget() || lignesTarget() || morpionTarget() || labyTarget() || calcTarget() || marelleTarget() || rimesTarget() || agendaTarget() || motTarget() || ctrlTarget() || chambouleTarget();   // coloriage, machines égarées, refrain, figure, trésor, lettrine, sceau, lignes, morpion, labyrinthe, calcul, marelle, rimes, case à cocher, mot à signer, questions du contrôle, chamboule-tout et pompon passent avant les lettres
+  const zb = chzBot(); if (zb) return zb;   // la musique s'est arrêtée : droit sur une chaise libre (et assise, on ne bouge plus)
+  const rn = tacTarget() || chzTarget() || scoubRun() || cocRun() || cacheRun() || bilRun() || veilleeTarget() || farandoleTarget() || bonhommeTarget() || haricotTarget() || rangeTarget() || dactyTarget() || selfTarget() || troupTarget() || jardTarget() || cueilTarget() || recTarget() || coloTarget() || oieTarget() || scoubTarget() || cocTarget() || cerfTarget() || caletTarget() || dateurTarget() || photoTarget() || agrafTarget() || perfoTarget() || tailleTarget() || (G.refrain && G.refrain.notes[G.refrain.prog]) || figureTarget() || tresorTarget() || enluTarget() || sceauTarget() || lignesTarget() || morpionTarget() || labyTarget() || calcTarget() || marelleTarget() || rimesTarget() || agendaTarget() || motTarget() || ctrlTarget() || chambouleTarget();   // coloriage, machines égarées, refrain, figure, trésor, lettrine, sceau, lignes, morpion, labyrinthe, calcul, marelle, rimes, case à cocher, mot à signer, questions du contrôle, chamboule-tout et pompon passent avant les lettres
   const toSong = rn && Math.hypot(rn.x - p.x, rn.y - p.y) < 1600;
-  const pull = toSong ? ((G.laby && !G.laby.end && rn === G.labyGoal) || rn === calcTarget() || (G.marelle && !G.marelle.end) || (G.rimes && !G.rimes.end) || rn === agendaTarget() || rn === motTarget() || rn === G.pompon || (G.colo && rn === G.colo.tgt) || (G.oie && rn === G.oie.de) || rn === G.cerf || tacPulls(rn) || scoubPulls(rn) || cocPulls(rn) || cachePulls(rn) || bilPulls(rn) || rn === G.luciT || rn === G.copain || (G.bh && (rn === G.bh.ball || rn === G.bh.spot)) || (rn && (rn.rg || rn.dacty || rn.self || rn.troup || rn.jard || rn.cueil || rn.rec)) || (G.ha && (rn === G.ha.can || rn === G.ha.spot || rn === G.ha.rain)) ? 5 : 3) : 1.5;   // le labyrinthe, la bonne réponse, la marelle, les rimes, la case à cocher et le mot attirent plus fort : il faut traverser la foule
+  const pull = toSong ? ((G.laby && !G.laby.end && rn === G.labyGoal) || rn === calcTarget() || (G.marelle && !G.marelle.end) || (G.rimes && !G.rimes.end) || rn === agendaTarget() || rn === motTarget() || rn === G.pompon || (G.colo && rn === G.colo.tgt) || (G.oie && rn === G.oie.de) || rn === G.cerf || tacPulls(rn) || chzPulls(rn) || scoubPulls(rn) || cocPulls(rn) || cachePulls(rn) || bilPulls(rn) || rn === G.luciT || rn === G.copain || (G.bh && (rn === G.bh.ball || rn === G.bh.spot)) || (rn && (rn.rg || rn.dacty || rn.self || rn.troup || rn.jard || rn.cueil || rn.rec)) || (G.ha && (rn === G.ha.can || rn === G.ha.spot || rn === G.ha.rain)) ? 5 : 3) : 1.5;   // le labyrinthe, la bonne réponse, la marelle, les rimes, la case à cocher et le mot attirent plus fort : il faut traverser la foule
   if (toSong) goal = rn;
   if (!goal) goal = { x: WORLD.w / 2 + Math.cos(G.t * 0.21) * 700, y: WORLD.h / 2 + Math.sin(G.t * 0.17) * 420 };
   const gdx = goal.x - p.x, gdy = goal.y - p.y, gl = Math.hypot(gdx, gdy) || 1;
@@ -441,6 +445,7 @@ function botInput() {
   if (labyGuiding()) { const X = labyTarget(), dx = X.x - p.x, dy = X.y - p.y, dd = Math.hypot(dx, dy) || 1; return { x: dx / dd, y: dy / dd, dash: close && p.dashCd <= 0 }; }   // dans le labyrinthe, on suit le chemin
   if (motHolding() && !close && bestS > -6) { const X = motTarget(); return { x: (X.x - p.x) / 70, y: (X.y - p.y) / 70, dash: false }; }   // on reste près du mot pendant qu'il se signe
   if (tacGoing() && !close && bestS > -40) { const X = tacTarget(), dx = X.x - p.x, dy = X.y - p.y, dd = Math.max(30, Math.hypot(dx, dy)); return { x: dx / dd, y: dy / dd, dash: false }; }   // le bout de la corde : on va le prendre
+  if (chzGoing() && !close && bestS > -40) { const X = G.chz, dx = X.cx - p.x, dy = X.cy - p.y, dd = Math.max(30, Math.hypot(dx, dy)); return { x: dx / dd, y: dy / dd, dash: false }; }   // le tourne-disque : on va jouer
   if (recGoing() && !close && bestS > -40) { const X = recTarget(), dx = X.x - p.x, dy = X.y - p.y, dd = Math.max(30, Math.hypot(dx, dy)); return { x: dx / dd, y: dy / dd, dash: false }; }   // l'ingrédient suivant, ou le saladier : on y va droit
   if (cueilGoing() && !close && bestS > -40) { const X = cueilTarget(), dx = X.x - p.x, dy = X.y - p.y, dd = Math.max(30, Math.hypot(dx, dy)); return { x: dx / dd, y: dy / dd, dash: false }; }   // sous l'ombre de la pomme qui tombe : on y court
   if (jardGoing() && !close && bestS > -40) { const X = jardTarget(), dx = X.x - p.x, dy = X.y - p.y, dd = Math.max(40, Math.hypot(dx, dy)); return { x: dx / dd, y: dy / dd, dash: false }; }   // un trou à semer ou un légume mûr : on y va droit
@@ -450,7 +455,7 @@ function botInput() {
   return { x: best.x, y: best.y, dash: close && p.dashCd <= 0 };
 }
 function stepPlayer(dt) {
-  const p = G.p, S = G.S, inp = tacInput(moveInput(), dt);   // au bout de la corde, on tire sur place
+  const p = G.p, S = G.S, inp = chzInput(tacInput(moveInput(), dt));   // au bout de la corde, on tire sur place ; assise, on ne bouge plus
   p.ix = inp.x; p.iy = inp.y;   // où l'on veut aller (lu par « Jacques a dit »)
   G.input.dashQueued = false;
   p.moving = Math.hypot(inp.x, inp.y) > 0.15 || inp.dash;   // pour « un, deux, trois… soleil ! »
@@ -473,6 +478,7 @@ function stepPlayer(dt) {
   labyMove(p, clamp(p.x + p.vx * dt, p.r, WORLD.w - p.r), clamp(p.y + p.vy * dt, p.r, WORLD.h - p.r));   // les murs du labyrinthe arrêtent la goutte
   trouPush(p);   // et les trous de la perforatrice aussi (sauf pendant un pâté)
   tacAnchor(p, dt);   // la goutte reste au bout de la corde
+  chzAnchor(p, dt);   // assise sur sa chaise ; pendant la musique, on ne monte pas sur le disque
   if (CH().paper === 'portee') staffCross(oy, p.y);   // les lignes de la portée chantent quand on les traverse
   const sp = Math.hypot(p.vx, p.vy);
   if (sp > 20) { const f = Math.atan2(p.vy, p.vx); let df = f - p.face; while (df > Math.PI) df -= TAU; while (df < -Math.PI) df += TAU; p.face += df * Math.min(1, dt * 12); }
@@ -483,7 +489,7 @@ function stepPlayer(dt) {
   p.fireCd -= dt;
   if (p.fireCd <= 0 && !bibMuet()) {   // « CHUT ! » : dans le cercle de silence, la plume se tait
     let tgt = null, bd = 600 * 600;
-    for (const e of G.enemies) { let d = (e.x - p.x) ** 2 + (e.y - p.y) ** 2; if (e.ghost || (e.tacTeam && e.tacUntil > G.t)) continue; if ((e.isBoss || ERRANTES.has(e.type)) && d < 480 * 480) d *= 0.15; else if (G.agenda && e.type === G.agenda.type && !G.agenda.box && d < 520 * 520) d *= 0.15; else if (e.q && d < 520 * 520) d *= 0.15; if (d < bd) { bd = d; tgt = e; } }
+    for (const e of G.enemies) { let d = (e.x - p.x) ** 2 + (e.y - p.y) ** 2; if (e.ghost || (e.tacTeam && e.tacUntil > G.t) || chzSafe(e)) continue; if ((e.isBoss || ERRANTES.has(e.type)) && d < 480 * 480) d *= 0.15; else if (G.agenda && e.type === G.agenda.type && !G.agenda.box && d < 520 * 520) d *= 0.15; else if (e.q && d < 520 * 520) d *= 0.15; if (d < bd) { bd = d; tgt = e; } }
     const boite = chambouleAim(bd); if (boite) { tgt = boite; bd = boite.w; }   // le chamboule-tout : les boîtes à portée d'abord
     if (tgt) {
       p.fireCd = 1 / (S.rate * cocRate());   // « tu écriras deux fois plus vite »
@@ -561,7 +567,7 @@ function stepPlay(dt) {
     if (e.fall > 0) { stepFall(e, dt); continue; }   // elle tombe dans un trou de la perforatrice
     if (e.pin > 0) {   // agrafée à la page : elle ne bouge plus, mais elle mord encore
       e.pin -= dt; e.vx = 0; e.vy = 0;
-      if (!e.ghost && (p.x - e.x) ** 2 + (p.y - e.y) ** 2 < (e.r + p.r - 3) ** 2) hurtPlayer(e.dmg, e.x, e.y);
+      if (!e.ghost && !chzSafe(e) && (p.x - e.x) ** 2 + (p.y - e.y) ** 2 < (e.r + p.r - 3) ** 2) hurtPlayer(e.dmg, e.x, e.y);
       continue;
     }
     if (G.freeze && !e.isBoss) {   // « soleil ! » : toute la cour se fige (elle mord encore si on la touche)
@@ -732,7 +738,7 @@ function stepPlay(dt) {
     if (s.life <= 0) continue;
     query(s.x, s.y, s.r + 80, tmpA);
     for (const e of tmpA) {
-      if (e.dead || e.ghost || s.hit.has(e.id)) continue;
+      if (e.dead || e.ghost || chzSafe(e) || s.hit.has(e.id)) continue;   // les danseuses des chaises musicales : la plume passe au travers
       const rr = e.r + s.r; if ((e.x - s.x) ** 2 + (e.y - s.y) ** 2 > rr * rr) continue;
       const sp = Math.hypot(s.vx, s.vy) || 1;
       hurtEnemy(e, S.dmg * (s.k || 1), 'shot', s.vx / sp, s.vy / sp); s.hit.add(e.id);
@@ -869,6 +875,7 @@ function stepPlay(dt) {
   stepBil(dt);   // la partie de billes, son calot et la pluie de billes
   stepJac(dt);   // « Jacques a dit » : le pantin, ses ordres, et les ratures à cloche-pied
   stepTac(dt);   // le tir à la corde : « Oh… hisse ! », et l'équipe des ratures à la renverse
+  stepChz(dt);   // les chaises musicales : la musique s'arrête, vite une chaise ! et le disque-frisbee
   stepDernierFx(dt);   // le chewing-gum aux pattes, le courant d'air, la brosse et les cercles de craie
   stepNeigeFx(dt);   // le verglas, la claque de la Moufle et les avalanches
   stepBonhomme(dt);   // la boule qui roule, le bonhomme de neige qui prend vie

@@ -799,6 +799,18 @@ const AU = {
       case 'tacWin': [392, 523.25, 659.25, 783.99, 1046.5].forEach((f, i) => this.tone(f, i === 4 ? 0.35 : 0.1, { type: 'square', vol: 0.03, when: i * 0.08 })); break;
       case 'tacBoum': if (this.throttle('tacBoum', 60)) { this.tone(90 + (k || 0) * 10, 0.16, { type: 'sine', vol: 0.1, slide: 0.55 }); this.noise(0.08, { f: 400, q: 1, vol: 0.08 }); } break;
       case 'tacRate': this.tone(330, 0.2, { type: 'sawtooth', vol: 0.03, slide: 0.8 }); this.tone(262, 0.4, { type: 'sawtooth', vol: 0.03, when: 0.2, slide: 0.7 }); break;
+      case 'chzNew': this.noise(0.22, { f: 1400, q: 0.8, vol: 0.06, sweep: 1.8 }); [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => this.tone(f, 0.12, { type: 'triangle', vol: 0.045, when: 0.2 + i * 0.09 })); break;
+      case 'chzJoin': [392, 523.25, 659.25].forEach((f, i) => this.tone(f, 0.14, { type: 'square', vol: 0.025, when: i * 0.07 })); break;
+      case 'chzStop': this.noise(0.3, { f: 2200, q: 0.7, vol: 0.13, sweep: 0.15 }); this.tone(330, 0.28, { type: 'sawtooth', vol: 0.04, slide: 0.25 }); break;
+      case 'chzAssis': this.tone(170, 0.12, { type: 'sine', vol: 0.13, slide: 0.6 }); this.noise(0.05, { f: 700, q: 1.2, vol: 0.08 }); this.tone(1046.5, 0.14, { type: 'triangle', vol: 0.05, when: 0.05 }); break;
+      case 'chzPrise': if (this.throttle('chzPrise', 70)) { this.tone(120 + (k || 0) * 14, 0.09, { type: 'triangle', vol: 0.07, slide: 0.7 }); this.noise(0.04, { f: 600, q: 1, vol: 0.05 }); } break;
+      case 'chzOut': [523.25, 392, 261.63].forEach((f, i) => this.tone(f, 0.16, { type: 'square', vol: 0.03, when: i * 0.1 })); this.noise(0.3, { f: 3000, q: 1, vol: 0.04, sweep: 0.3, when: 0.05 }); break;
+      case 'chzChaise': this.noise(0.18, { f: 900, q: 0.8, vol: 0.08, sweep: 3 }); break;
+      case 'chzWin': [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5, 1318.51].forEach((f, i) => this.tone(f, i === 6 ? 0.4 : 0.11, { type: 'square', vol: 0.03, when: i * 0.08 })); break;
+      case 'chzRate': this.tone(392, 0.2, { type: 'sawtooth', vol: 0.03, slide: 0.8 }); this.tone(294, 0.45, { type: 'sawtooth', vol: 0.03, when: 0.2, slide: 0.7 }); break;
+      case 'chzDisque': if (this.throttle('chzDisque', 250)) this.noise(0.4, { f: 2600, q: 0.9, vol: 0.05, sweep: 0.4 }); break;
+      case 'chzHit': if (this.throttle('chzHit', 50)) this.tone(660 + Math.min(20, k || 0) * 25, 0.07, { type: 'square', vol: 0.025 }); break;
+      case 'chzFence': this.tone(180, 0.09, { type: 'sine', vol: 0.08 }); break;
       case 'bhBall': this.noise(0.1, { f: 1200, q: 1, vol: 0.08 }); this.tone(523.25, 0.12, { type: 'triangle', vol: 0.05 }); break;
       case 'bhPret': [1046.5, 1318.51].forEach((f, i) => this.tone(f, 0.15, { type: 'sine', vol: 0.05, when: i * 0.08 })); break;
       case 'bhPose': this.noise(0.15, { f: 500, q: 0.8, vol: 0.12 }); [523.25, 659.25, 783.99].slice(0, k || 1).forEach((f, i) => this.tone(f * 2, 0.25, { type: 'triangle', vol: 0.06, when: 0.1 + i * 0.1 })); break;
@@ -813,12 +825,15 @@ const AU = {
   // Musique générative : un petit kalimba en ré dorien, qui s'agite quand ça chauffe
   tick(intensity, bossOn, chap = 1) {
     if (!this.ctx || this.muted) return;
+    this.duck(chap === 'stop', this.ctx.currentTime);   // les chaises musicales : la musique se tait d'un coup
     while (this.nextBeat < this.ctx.currentTime + 0.15) {
       this.beatAt(this.nextBeat - this.ctx.currentTime, this.step, intensity, bossOn, chap);
       this.nextBeat += this.BEAT; this.step++;
     }
   },
   BEAT: 0.36,
+  // couper net la musique (les notes déjà lancées se taisent aussi), puis la rendre
+  duck(on, t) { if (on === !!this.ducked || !this.mus) return; this.ducked = on; this.mus.gain.setTargetAtTime(on ? 0.0001 : 0.2, t, on ? 0.012 : 0.04); },
   // « frère Jacques » (traditionnel), en canon : huit mesures de quatre temps ; un temps peut porter deux croches
   JACQUES: [[523.25], [587.33], [659.25], [523.25], [523.25], [587.33], [659.25], [523.25],
             [659.25], [698.46], [783.99], 0, [659.25], [698.46], [783.99], 0,
@@ -889,6 +904,8 @@ const AU = {
   // Chapitre III : arpèges réguliers en la mineur, comme des figures qu'on répète, et le cliquetis d'une règle.
   beatAt(when, s, intensity, bossOn, chap = 1) {
     const beat = this.BEAT, two = chap === 2;
+    if (chap === 'chz') { this.chzBeat(when, s); return; }   // l'air des chaises musicales (chaises.js)
+    if (chap === 'stop') return;   // la musique s'est arrêtée : vite, une chaise !
     if (chap === 3) {
       const sc = [220, 261.63, 293.66, 329.63, 392, 440, 523.25, 587.33, 659.25], pat = [0, 2, 4, 6, 4, 2, 1, 3];
       if (s % 8 === 0) this.tone([55, 65.41, 73.42, 49][(s >> 5) % 4], beat * 7, { type: 'sine', vol: 0.22, when, dest: this.mus, attack: 0.05 });
@@ -1199,7 +1216,7 @@ const AU = {
   // Rejoue la bande-son d'une capture dans un OfflineAudioContext et renvoie un WAV (base64)
   async renderCapture(duration) {
     const sr = 44100, oc = new OfflineAudioContext(1, Math.ceil(sr * duration), sr);
-    const saved = { ctx: this.ctx, master: this.master, sfx: this.sfx, mus: this.mus, noiseBuf: this.noiseBuf, muted: this.muted };
+    const saved = { ctx: this.ctx, master: this.master, sfx: this.sfx, mus: this.mus, noiseBuf: this.noiseBuf, muted: this.muted, ducked: this.ducked };
     this.ctx = oc; this.muted = false; this.offline = true;
     this.master = oc.createGain(); this.master.gain.value = 0.9;
     const comp = oc.createDynamicsCompressor(); this.master.connect(comp); comp.connect(oc.destination);
@@ -1208,6 +1225,7 @@ const AU = {
     const len = sr * 0.6; this.noiseBuf = oc.createBuffer(1, len, sr); const d = this.noiseBuf.getChannelData(0); for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
     this.last = {};
     const st = CAPLOG.states;
+    this.ducked = false; for (const x of st) this.duck(x.c === 'stop', x.t);   // les silences des chaises musicales
     for (let s = 0, tb = 0.05; tb < duration; s++, tb += this.BEAT) {
       let k = 0; while (k < st.length - 1 && st[k + 1].t <= tb) k++;
       this.beatAt(tb, s, st[k] ? st[k].i : 0.1, st[k] ? st[k].b : false, st[k] ? st[k].c : 1);

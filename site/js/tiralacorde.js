@@ -42,7 +42,7 @@ function startTac(r0, near) {
 
 // pendant une autre partie (ou un patron), la corde attend par terre
 function tacOthers() {
-  return (G.colo && !G.colo.end) || (G.cerf && G.cerf.phase !== 'pose') || (G.scoub && G.scoub.phase === 'tresse') || (G.coc && G.coc.phase !== 'pose') || (G.cache && G.cache.phase !== 'fin') || (G.bil && G.bil.phase !== 'fin') || jacPlaying();
+  return (G.colo && !G.colo.end) || (G.cerf && G.cerf.phase !== 'pose') || (G.scoub && G.scoub.phase === 'tresse') || (G.coc && G.coc.phase !== 'pose') || (G.cache && G.cache.phase !== 'fin') || (G.bil && G.bil.phase !== 'fin') || jacPlaying() || chzPlaying();
 }
 const tacBusy = () => G.boss || tacOthers();
 const tacPlaying = () => !!G.tac && G.tac.phase !== 'pose' && G.tac.phase !== 'fin';

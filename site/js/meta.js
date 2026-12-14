@@ -5,7 +5,7 @@
 /* =====================================================================
    MÉTA : à mettre à jour à CHAQUE itération (lu par tools/record.mjs)
    ===================================================================== */
-const GAME_META = { iteration: 50, date: '2026-12-14', title: 'L’atelier cuisine', chapter: 'XXVI', chapterName: 'L’atelier cuisine' };
+const GAME_META = { iteration: 51, date: '2026-12-14', title: 'Les chaises musicales', chapter: 'XXVI', chapterName: 'L’atelier cuisine' };
 const JOURNAL = [
   { iteration: 1, date: '2026-10-09', title: 'Le premier brouillon',
     notes: [
@@ -406,6 +406,14 @@ const JOURNAL = [
       "La recette finie, la tarte part au four… et en ressort toute fumante, découpée en huit. Les huit parts s’envolent en étoile à travers les ratures : une part pour chacune ! Un cœur et un bon point en prime.",
       "Nouvelles ratures : le fouet qui tourne autour de toi et projette sa pâte en cercle, le sachet de farine qui gonfle avant de faire « pouf ! », et le minuteur qui compte « 3, 2, 1… » avant de sonner. À 3:00, le Grand Rouleau descend du placard : il roule tout droit dans sa bande rouge et étale la pâte derrière lui.",
       "Une petite valse de cuisine accompagne la page, avec la cuillère en bois qui tape la mesure. Le bestiaire a une nouvelle page."
+    ] },
+  { iteration: 51, date: '2026-12-14', title: 'Les chaises musicales',
+    notes: [
+      "Sur toutes les pages, vers 2:05, un tourne-disque géant se pose par terre, avec quatre chaises d’école sur le disque. Approche-toi : des ratures mettent leur chapeau de fête pour jouer avec toi aux chaises musicales !",
+      "Tant que la musique joue, on tourne autour du disque sans monter dessus, et les chaises tournent avec lui : marche pour rester près de l’une d’elles. Quand la musique s’arrête (celle de la page se tait aussi, pour de vrai !), vite, une chaise ! Un pâté peut te sauver la mise.",
+      "Celle qui reste debout est éliminée, et on retire une chaise à chaque manche. Si c’est toi qui restes debout, on rejouera tout à l’heure.",
+      "La dernière chaise gagnée, le disque s’envole comme un frisbee et fait trois grandes boucles à travers les ratures. Un cœur et un bon point en prime, et cinq lettrines d’or si tu t’es assise la première à chaque manche.",
+      "Le devoir du jour a un nouveau coup de pouce, « Tourne-disque », qui fait venir les chaises musicales dès 0:40, et ton voisin de table s’en mêle."
     ] }
 ];
 window.GAME_META = GAME_META;

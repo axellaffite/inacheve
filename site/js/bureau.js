@@ -96,6 +96,7 @@ function bureauChapter() { const it = bureauItems()[G.bureauSel]; return !it ? 1
 // la musique : celle de l'onglet choisi tant qu'on est au bureau
 function musicChapter() {
   if (G.state === 'title') return 1;
+  const chz = chzMusic(); if (chz) return chz;   // les chaises musicales : leur air, puis le silence
   if (G.state === 'bureau' || (G.state === 'bestiaire' && G.bestFrom === 'bureau')) return bureauChapter();
   return CH().paper === 'textes' && G.state !== 'title' ? textesMusic() : G.chapter || 1;   // au cahier de textes : la musique de la matière de l'heure
 }

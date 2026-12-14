@@ -23,6 +23,33 @@ for (const m of html.matchAll(/<script[^>]*\bsrc="([^"]+)"/g)) {
   }
 }
 
+// l'état du jeu G est rempli par de grands littéraux (`Object.assign(G, { … })`) : une clé répétée écrase la première sans prévenir
+function dupKeys(code, file) {
+  for (const m of code.matchAll(/Object\.assign\(G, \{/g)) {
+    const seen = new Set(), line = code.slice(0, m.index).split('\n').length;
+    let depth = 1, i = m.index + m[0].length, expectKey = true;
+    while (i < code.length && depth > 0) {
+      const ch = code[i];
+      if (ch === '/' && code[i + 1] === '/') { i = code.indexOf('\n', i); if (i < 0) break; continue; }
+      if (ch === '/' && code[i + 1] === '*') { i = code.indexOf('*/', i) + 2; continue; }
+      if (ch === "'" || ch === '"' || ch === '`') { let j = i + 1; while (j < code.length && code[j] !== ch) j += code[j] === '\\' ? 2 : 1; i = j + 1; expectKey = false; continue; }
+      if ('{[('.includes(ch)) depth++;
+      else if ('}])'.includes(ch)) depth--;
+      else if (ch === ',' && depth === 1) expectKey = true;
+      else if (depth === 1 && expectKey && /[A-Za-z_$]/.test(ch)) {
+        const k = /^[A-Za-z_$][\w$]*/.exec(code.slice(i))[0], rest = code.slice(i + k.length).trimStart();
+        if (rest[0] === ':' || rest[0] === ',' || rest[0] === '}') {
+          if (seen.has(k)) errors.push(`${file} (ligne ${line}) : la clé « ${k} » de G est écrite deux fois, la seconde écrase la première`);
+          seen.add(k);
+        }
+        expectKey = false; i += k.length; continue;
+      } else if (!/\s/.test(ch)) expectKey = false;
+      i++;
+    }
+  }
+}
+for (const m of html.matchAll(/<script[^>]*\bsrc="([^"]+)"/g)) if (!/^https?:/.test(m[1]) && fs.existsSync('site/' + m[1])) dupKeys(fs.readFileSync('site/' + m[1], 'utf8'), m[1]);
+
 let meta;
 try { meta = readMeta(); } catch (e) { errors.push(e.message); }
 if (meta) {

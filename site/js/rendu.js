@@ -66,6 +66,7 @@ function drawEnemy(e) {
   ctx.save(); ctx.translate(e.x, e.y);
   const fl = e.flash > 0;
   if (e.jacT0 != null) ctx.translate(0, -jacHopY(e));   // « Jacques a dit : à cloche-pied ! »
+  if (e.chzTeam) ctx.translate(0, -chzHopY(e));   // elle sautille en tournant autour des chaises
   if (e.tacTeam || e.tacFall) { const a = tacTilt(e); if (a) ctx.rotate(a); }   // penchée sur la corde, ou tombée à la renverse
   if (e.copie) ctx.globalAlpha = 0.55;   // une photocopie : plus pâle
   if (e.fall > 0) { const k = e.fall / PERFO.fallT; ctx.scale(k, k); ctx.rotate((1 - k) * 2.5); }   // elle tombe dans un trou
@@ -272,6 +273,7 @@ function drawWorld() {
   if (G.cafes) drawBrouillonGround(v);   // flaques de café
   drawJacShadows();   // l'ombre des ratures qui sautent à cloche-pied
   drawBilRond();   // la partie de billes : le rond à la craie, les billes et le calot, la pluie de billes
+  drawChzGround();   // les chaises musicales : le tourne-disque, ses chaises et son bras
   drawTacGround();   // le tir à la corde : les traits de craie, la corde et son ruban rouge
   // cercles de flammes (POINT DE FEU)
   if (G.fires) for (const f of G.fires) {
@@ -416,6 +418,7 @@ function drawWorld() {
   drawCache();   // le cache-cache : la bosse sous la page, le chaud et le froid, le « coucou » et les gommettes collées
   drawBil();   // les billes : la visée, les billes gagnées qui sautent dans le sac, le compte au-dessus de la goutte
   drawJac();   // « Jacques a dit » : le pantin de papier, sa bulle et la flèche de l'ordre
+  drawChz();   // les chaises musicales : les chapeaux de fête, les notes, le « STOP ! » et le disque-frisbee
   drawTac();   // le tir à la corde : le rond du « hisse », la jauge du ruban, les étoiles des ratures tombées
   for (const pt of G.points) {
     if (pt.done) { const k = (pt.t - pt.fall) / 0.6; ctx.strokeStyle = 'rgba(18,39,95,' + (1 - k) + ')'; ctx.lineWidth = 6 * (1 - k) + 1; ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r * ease(k), 0, TAU); ctx.stroke(); continue; }
@@ -676,6 +679,7 @@ function endTally() {
   if (G.bilParties) parts.push(['parties de billes', G.bilParties]);
   if (G.jacs) parts.push(['« Jacques a dit » gagnés', G.jacs]);
   if (G.tacs) parts.push(['tirs à la corde gagnés', G.tacs]);
+  if (G.chzs) parts.push(['chaises musicales gagnées', G.chzs]);
   if (parts.length > 4) parts.splice(1, parts.length - 4);   // la copie ne déborde plus : les dictées et les trois derniers exploits
   return parts.length > 1 ? [parts.map(q => q[0]).join(' · '), parts.map(q => q[1]).join(' · ')] : ['dictées réussies', G.dictees];
 }
@@ -754,6 +758,7 @@ function render() {
     drawCocArrow();
     drawBilArrow();
     drawTacArrow();
+    drawChzArrow();
     drawHaArrow();
     drawRgArrow();
     drawDactyArrow();

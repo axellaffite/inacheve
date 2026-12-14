@@ -160,14 +160,18 @@ async function load(seed) {
 // saladier se pose au-dessus de la goutte, les ingrédients de la tarte en arc de cercle autour : le pilote les rapporte un par
 // un dans l'ordre de la recette (et lâche tout quand il est touché). La recette finie : au four ! La tarte sort, toute fumante,
 // et ses huit parts s'envolent en étoile à travers les ratures. Le fouet, la farine et le minuteur, puis le Grand Rouleau à 3:00.
+// Montage (itération 51, « Les chaises musicales ») : à la récré (chapitre X), un tourne-disque géant se pose dans la cour, quatre
+// chaises d'école sur le disque. Le pilote s'approche ; quatre ratures mettent un chapeau de fête et tournent avec lui autour du
+// disque pendant que l'air des chaises joue. La musique s'arrête pour de vrai (celle de la page aussi) : « STOP ! », tout le monde
+// court s'asseoir, et celle qui reste debout est éliminée. Une chaise de moins à chaque manche, jusqu'à la dernière : le disque
+// s'envole comme un frisbee et fait trois grandes boucles à travers les ratures. Puis le Grand Sifflet à 3:00.
 const STEPS = [
-  { act: () => { const c = window.__cap; c.voisin(0); c.debloque(26); c.bureau(26); }, cap: ['Un vingtième cahier arrive sur le bureau : l’atelier cuisine'], play: 3.4 },
-  { act: () => { const c = window.__cap; c.start(26); c.skip(4); c.sanscache(); c.sanscocotte(); c.sansbilles(); c.sanscoloriage(60); c.sansjacques(); c.sanstir(120); c.recette(0, true); }, cap: ['Tablier noué : aujourd’hui, on fait une tarte aux pommes !', 'Rapporte les ingrédients au saladier, dans l’ordre de la recette'], play: 7, need: r => r.rec >= 0 },
-  { cap: ['La farine, le beurre, le sucre… et gare aux coups : on lâche tout !'], play: 5 },
-  { act: () => { const c = window.__cap, r = c.state(); if (r.rec === 0 || r.rec === 1) c.ingredients(99); }, cap: ['Plus qu’un ingrédient… et la tarte part au four !', 'Une part de tarte pour chaque rature !'], play: 10, need: r => r.tartes >= 1 },
-  { skip: 26, act: () => window.__cap.sansrecette(30), cap: ['Le fouet projette sa pâte, le sachet de farine fait « pouf ! »', 'Et le minuteur compte « 3, 2, 1… » avant de sonner'], play: 8 }
+  { act: () => { const c = window.__cap; c.voisin(0); c.start(10); c.skip(3); c.sanscache(); c.sanscocotte(); c.sansbilles(); c.sansjacques(); c.sanstir(300); c.sanscoloriage(300); c.chaises(300); }, cap: ['À la récré, un tourne-disque géant et quatre chaises d’école…', 'Approche-toi : les ratures mettent leur chapeau de fête !'], play: 6, need: r => r.chz >= 1 },
+  { cap: ['Tant que la musique joue, on tourne autour du disque…', 'La musique s’arrête pour de vrai : vite, une chaise !'], play: 12 },
+  { cap: ['Celle qui reste debout est éliminée… et on retire une chaise'], play: 10 },
+  { cap: ['Plus qu’une chaise pour deux…', 'La dernière chaise : le disque s’envole comme un frisbee !'], play: 9, need: r => r.chzs >= 1 }
 ];
-const BOSS_AT = 180, BOSS_FILM = 20;   // le Grand Rouleau arrive à 3:00 ; secondes de combat filmées au plus (la suite est sautée)
+const BOSS_AT = 180, BOSS_FILM = 20;   // le Grand Sifflet arrive à 3:00 ; secondes de combat filmées au plus (la suite est sautée)
 const argOf = (st, s) => st.arg ? st.arg(s) : undefined;
 // Joue tout le montage en accéléré (sans filmer) pour savoir comment se termine la partie avec la graine s
 async function simulate(s) {
@@ -180,14 +184,14 @@ async function simulate(s) {
   const r = await page.evaluate(() => { for (let i = 0; i < 320; i++) { window.__cap.skip(1); const r = window.__cap.state(); if (r.state === 'victory' || r.state === 'gameover') return r; } return window.__cap.state(); });
   return { ...r, ok };
 }
-// une bonne graine : la tarte sort du four à l'écran, puis le Grand Rouleau tombe avant la fin du tournage
-const good = r => r.ok && r.state === 'victory' && r.chapter === 26 && r.t <= BOSS_AT + 85;
+// une bonne graine : la dernière chaise gagnée à l'écran, puis le Grand Sifflet tombe avant la fin du tournage
+const good = r => r.ok && r.state === 'victory' && r.chapter === 10 && r.t <= BOSS_AT + 85;
 let SEED = SEED_ARG ? parseInt(SEED_ARG, 10) : null;
 if (SEED === null && !SMOKE) {
   let best = null;
   for (const s of [42, 7, 5, 99, 3, 11, 23, 64, 1, 8, 13, 21]) {
     const r = await simulate(s);
-    console.log(`graine ${s} : ${r.state} à ${r.t.toFixed(0)} s (chapitre ${r.chapter}, niveau ${r.level}, ${r.hp} cœur(s), ${r.tartes} tarte(s), ${r.ingrPortes} ingrédient(s) porté(s), ${r.ingrLaches} lâché(s), ${r.partsKills} rature(s) biffée(s) par les parts, ok ${r.ok})`);
+    console.log(`graine ${s} : ${r.state} à ${r.t.toFixed(0)} s (chapitre ${r.chapter}, niveau ${r.level}, ${r.hp} cœur(s), ${r.chzs} partie(s) de chaises gagnée(s), ${r.chzOut} rature(s) éliminée(s), ${r.chzKills} biffée(s) en tout, ok ${r.ok})`);
     const score = x => (good(x) ? 1e6 : 0) + (x.ok ? 1e5 : 0) + (x.state === 'victory' ? 5e4 - x.t : x.t);
     if (!best || score(r) > score(best.r)) best = { s, r };
     if (good(r)) break;
@@ -225,6 +229,10 @@ if (SMOKE) {
     for (let chapter = 1; chapter <= 26; chapter++) { window.__cap.voisin(chapter % 4 === 0 ? 1 : 0); window.__cap.start(chapter); window.__cap.skip(4); if (chapter === 16) window.__cap.veillee(); window.__cap.sanscache(); window.__cap.billes(chapter % 5); for (let i = 0; i < 24; i++) { window.__cap.skip(1); if (i % 6 === 0) window.__cap.frames(1); } }
     for (let chapter = 1; chapter <= 26; chapter++) { window.__cap.voisin(chapter % 3 === 0 ? 1 : 0); window.__cap.start(chapter); window.__cap.skip(4); if (chapter === 16) window.__cap.veillee(); window.__cap.sanscache(); window.__cap.sansbilles(); window.__cap.jacques(chapter % 6); for (let i = 0; i < 26; i++) { window.__cap.skip(1); if (i % 6 === 0) window.__cap.frames(1); } }
     for (let chapter = 1; chapter <= 26; chapter++) { window.__cap.voisin(chapter % 4 === 1 ? 1 : 0); window.__cap.start(chapter); window.__cap.skip(4); if (chapter === 16) window.__cap.veillee(); window.__cap.sanscache(); window.__cap.sansbilles(); window.__cap.sansjacques(); window.__cap.sanscoloriage(90); window.__cap.tir(chapter % 3 === 0 ? 0.5 : 0, 200); for (let i = 0; i < 30; i++) { window.__cap.skip(1); if (i % 6 === 0) window.__cap.frames(1); } }
+    for (let chapter = 1; chapter <= 26; chapter++) { window.__cap.voisin(chapter % 4 === 2 ? 1 : 0); window.__cap.start(chapter); window.__cap.skip(4); if (chapter === 16) window.__cap.veillee(); window.__cap.sanscache(); window.__cap.sansbilles(); window.__cap.sansjacques(); window.__cap.sanstir(); window.__cap.sanscoloriage(90); window.__cap.chaises(chapter % 3 === 0 ? 420 : 260); for (let i = 0; i < 40; i++) { window.__cap.skip(1); if (i % 8 === 0) window.__cap.frames(1); } }
+    window.__cap.start(3); window.__cap.skip(4); window.__cap.chaises(250); window.__cap.skip(9); window.__cap.patron(); for (let i = 0; i < 6; i++) { window.__cap.skip(1); window.__cap.frames(1); }
+    window.__cap.voisin(0); window.__cap.devoir({ chapter: 21, consigne: 'sansPate', pouce: 'chaises', seed: 21 }); for (let i = 0; i < 90; i++) { window.__cap.skip(1); if (i % 10 === 0) window.__cap.frames(1); }
+    window.__cap.devoir({ chapter: 16, consigne: 'miroir', pouce: 'chaises', seed: 16 }); for (let i = 0; i < 90; i++) { window.__cap.skip(1); if (i % 10 === 0) window.__cap.frames(1); }
     window.__cap.voisin(0); window.__cap.devoir({ chapter: 10, consigne: 'sansPate', pouce: 'hisse', seed: 10 }); for (let i = 0; i < 80; i++) { window.__cap.skip(1); if (i % 10 === 0) window.__cap.frames(1); }
     window.__cap.devoir({ chapter: 19, consigne: 'miroir', pouce: 'hisse', seed: 19 }); for (let i = 0; i < 80; i++) { window.__cap.skip(1); if (i % 10 === 0) window.__cap.frames(1); }
     window.__cap.voisin(0); window.__cap.devoir({ chapter: 5, consigne: 'sansPate', pouce: 'jacques', seed: 5 }); for (let i = 0; i < 70; i++) { window.__cap.skip(1); if (i % 10 === 0) window.__cap.frames(1); }
@@ -287,8 +295,8 @@ while (st.state !== 'gameover' && st.state !== 'victory' && st.t < BOSS_AT - 4) 
   st = await state();
 }
 if (st.state !== 'gameover' && st.state !== 'victory') {
-  await cap('… 3:00 : le Grand Rouleau descend du placard !', 2.6);
-  await cap('Il roule tout droit dans sa bande rouge : sors-en vite !', 5);
+  await cap('… 3:00 : le Grand Sifflet entre dans la cour !', 2.6);
+  await cap('« Un, deux, trois… soleil ! » : on ne bouge plus d’un poil', 5);
   for (let i = 0; i < BOSS_FILM && st.state !== 'victory' && st.state !== 'gameover'; i++) { await grab(1); st = await state(); }
   if (st.state !== 'victory' && st.state !== 'gameover') {   // la fin du combat est sautée, pour que la vidéo reste courte
     await page.evaluate(() => { for (let i = 0; i < 300; i++) { const s = window.__cap.state(); if (s.state === 'victory' || s.state === 'gameover') break; window.__cap.skip(0.5); } });
@@ -296,7 +304,7 @@ if (st.state !== 'gameover' && st.state !== 'victory') {
     if (st.state === 'victory') await cap('Quelques pages plus tard…', 3);
   }
 }
-// l'écran de fin compte les tartes aux pommes
+// l'écran de fin compte les chaises musicales gagnées
 if (st.state === 'victory' || st.state === 'gameover') await grab(6.5);
 else await grab(1);
 // retour à l'écran titre
