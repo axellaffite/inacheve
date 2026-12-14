@@ -39,6 +39,7 @@ const BON_SOURCES = [
   [() => G.troupeaux || 0, 1, 'moutons rentrés à l’enclos'],
   [() => G.jardins || 0, 1, 'récolte du potager'],
   [() => G.cueillettes || 0, 1, 'panier de pommes plein'],
+  [() => G.tartes || 0, 1, 'tarte aux pommes'],
   [() => G.cerfs || 0, 1, 'cerf-volant dans les nuages'],
   [() => G.scoubs || 0, 1, 'scoubidou fini'],
   [() => G.cocottes || 0, 1, 'bonne aventure'],

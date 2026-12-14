@@ -5,7 +5,7 @@
 /* =====================================================================
    MÉTA : à mettre à jour à CHAQUE itération (lu par tools/record.mjs)
    ===================================================================== */
-const GAME_META = { iteration: 49, date: '2026-12-11', title: 'Le tir à la corde', chapter: 'XXV', chapterName: 'Le verger' };
+const GAME_META = { iteration: 50, date: '2026-12-14', title: 'L’atelier cuisine', chapter: 'XXVI', chapterName: 'L’atelier cuisine' };
 const JOURNAL = [
   { iteration: 1, date: '2026-10-09', title: 'Le premier brouillon',
     notes: [
@@ -397,6 +397,15 @@ const JOURNAL = [
       "De temps en temps, elles tirent fort tous ensemble. Si le ruban passe ta ligne, toute l’équipe tombe à la renverse, l’une après l’autre, et voit trente-six chandelles. Gagné vite, cinq lettrines d’or en prime.",
       "Le devoir du jour a un nouveau coup de pouce, « Gros bras », ton voisin de table t’encourage, et chaque tir à la corde gagné rapporte un bon point.",
       "Réparations : le grand zéro du Stylo Rouge a retrouvé son ouverture (on peut de nouveau s’y faufiler), les griffonnages du cahier de brouillon réapparaissent, et les longs titres de fin tiennent dans l’écran."
+    ] },
+  { iteration: 50, date: '2026-12-14', title: 'L’atelier cuisine',
+    notes: [
+      "Cinquantième passage ! Tablier noué : un vingtième cahier, jaune beurre, arrive sur le bureau. Chapitre XXVI : l’atelier cuisine, sa nappe à carreaux, le four qui rougeoie, la fiche de la recette, la balance et de la farine partout.",
+      "La recette : un grand saladier attend sur la nappe, et les ingrédients de la tarte aux pommes sont éparpillés autour. Rapporte-les un par un, dans l’ordre : la farine, le beurre, le sucre… La fiche, en haut à gauche, les raye au fur et à mesure.",
+      "Attention, on porte l’ingrédient dans ses bras : au moindre coup, on le lâche par terre, et il faut retourner le chercher.",
+      "La recette finie, la tarte part au four… et en ressort toute fumante, découpée en huit. Les huit parts s’envolent en étoile à travers les ratures : une part pour chacune ! Un cœur et un bon point en prime.",
+      "Nouvelles ratures : le fouet qui tourne autour de toi et projette sa pâte en cercle, le sachet de farine qui gonfle avant de faire « pouf ! », et le minuteur qui compte « 3, 2, 1… » avant de sonner. À 3:00, le Grand Rouleau descend du placard : il roule tout droit dans sa bande rouge et étale la pâte derrière lui.",
+      "Une petite valse de cuisine accompagne la page, avec la cuillère en bois qui tape la mesure. Le bestiaire a une nouvelle page."
     ] }
 ];
 window.GAME_META = GAME_META;

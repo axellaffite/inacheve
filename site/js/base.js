@@ -614,6 +614,28 @@ const AU = {
       case 'haVie': [392, 493.88, 587.33, 783.99, 987.77, 1174.66, 1567.98].forEach((f, i) => this.tone(f, 0.25, { type: 'triangle', vol: 0.07, when: i * 0.08 })); this.tone(98, 1.2, { vol: 0.14 }); break;
       case 'haFouet': if (this.throttle('haFouet', 120)) { this.noise(0.08, { f: 2200, q: 1, vol: 0.08, sweep: 2 }); this.tone(1567.98, 0.06, { type: 'sine', vol: 0.03 }); } break;
       case 'haFin': [1174.66, 987.77, 783.99, 587.33].forEach((f, i) => this.tone(f, 0.3, { type: 'sine', vol: 0.05, when: i * 0.14 })); break;
+      // chapitre XXVI : l'atelier cuisine
+      case 'cuisKill': if (this.throttle('kill', 45)) { this.tone([392, 493.88, 587.33, 659.25, 783.99][k % 5], 0.14, { type: 'triangle', vol: 0.05 }); this.noise(0.05, { f: 1600, q: 2, vol: 0.04 }); } break;
+      case 'farineGonfle': if (this.throttle('farineGonfle', 200)) { this.noise(0.6, { f: 500, q: 0.8, vol: 0.04, sweep: 3 }); } break;
+      case 'farinePouf': if (this.throttle('farinePouf', 120)) { this.noise(0.4, { f: 900, q: 0.5, vol: 0.12, type: 'lowpass' }); this.tone(110, 0.2, { vol: 0.1, slide: 0.6 }); } break;
+      case 'farineJet': if (this.throttle('farineJet', 110)) { this.noise(0.07, { f: 3000, q: 0.8, vol: 0.03 }); } break;
+      case 'fouetTourne': if (this.throttle('fouetTourne', 160)) { for (let i = 0; i < 6; i++) this.tone(1760 + (i % 2) * 220, 0.04, { type: 'square', vol: 0.012, when: i * 0.07 }); } break;
+      case 'fouetPate': if (this.throttle('fouetPate', 120)) { this.noise(0.12, { f: 700, q: 1.5, vol: 0.07, type: 'lowpass' }); this.tone(330, 0.12, { type: 'sine', vol: 0.05, slide: 0.6 }); } break;
+      case 'minuteurTic': if (this.throttle('minuteurTic', 90)) { this.tone(k >= 3 ? 1318.51 : k === 2 ? 1479.98 : 1661.22, 0.06, { type: 'square', vol: 0.03 }); this.noise(0.02, { f: 4000, q: 8, vol: 0.04 }); } break;
+      case 'minuteurDring': if (this.throttle('minuteurDring', 150)) { for (let i = 0; i < 10; i++) this.tone(i % 2 ? 2093 : 2349.32, 0.045, { type: 'square', vol: 0.025, when: i * 0.045 }); } break;
+      case 'rouleauVise': this.tone(196, 0.5, { type: 'triangle', vol: 0.08, slide: 1.5 }); break;
+      case 'rouleauRoule': for (let i = 0; i < 8; i++) this.noise(0.12, { f: 180 + i * 20, q: 2, vol: 0.07, when: i * 0.1, type: 'lowpass' }); this.tone(73.42, 1, { vol: 0.12 }); break;
+      case 'rouleauBoum': if (this.throttle('rouleauBoum', 150)) { this.tone(65.41, 0.5, { vol: 0.2, slide: 0.6 }); this.noise(0.3, { f: 400, q: 0.7, vol: 0.1, type: 'lowpass' }); } break;
+      case 'emporteLance': if (this.throttle('emporteLance', 120)) { [1567.98, 1760, 1975.53].forEach((f, i) => this.tone(f, 0.08, { type: 'triangle', vol: 0.03, when: i * 0.05 })); } break;
+      case 'biscuitBoum': if (this.throttle('biscuitBoum', 80)) { this.noise(0.08, { f: 2600, q: 2, vol: 0.06 }); this.tone(880, 0.05, { type: 'square', vol: 0.02 }); } break;
+      case 'boss26': this.play('rouleauRoule'); [392, 493.88, 587.33, 783.99].forEach((f, i) => this.tone(f, 0.45, { type: 'triangle', vol: 0.07, when: 0.9 + i * 0.12 })); this.tone(98, 1.6, { vol: 0.16, when: 0.9 }); break;
+      case 'recNew': [783.99, 987.77, 1174.66].forEach((f, i) => this.tone(f, 0.25, { type: 'triangle', vol: 0.06, when: i * 0.09 })); this.tone(2349.32, 0.5, { type: 'sine', vol: 0.03, when: 0.3 }); break;
+      case 'recPrend': this.tone(PENTA[Math.min(PENTA.length - 1, 2 + k)] * 2, 0.18, { type: 'triangle', vol: 0.06 }); this.noise(0.05, { f: 1200, q: 1, vol: 0.04 }); break;
+      case 'recPose': this.tone(PENTA[Math.min(PENTA.length - 1, 3 + k)] * 2, 0.3, { type: 'triangle', vol: 0.07 }); this.noise(0.15, { f: 500, q: 1, vol: 0.07, type: 'lowpass' }); this.tone(196, 0.15, { type: 'sine', vol: 0.06, when: 0.05 }); break;
+      case 'recLache': this.tone(392, 0.25, { type: 'triangle', vol: 0.06, slide: 0.5 }); this.noise(0.08, { f: 400, q: 1, vol: 0.07, type: 'lowpass', when: 0.2 }); break;
+      case 'recFour': for (let i = 0; i < 3; i++) this.noise(0.3, { f: 300, q: 0.6, vol: 0.05, when: i * 0.3, type: 'lowpass' }); this.tone(1567.98, 0.6, { type: 'sine', vol: 0.05, when: 1 }); this.tone(2093, 0.8, { type: 'sine', vol: 0.04, when: 1.05 }); break;
+      case 'recWin': [392, 493.88, 587.33, 783.99, 987.77].forEach((f, i) => this.tone(f, 0.4, { type: 'triangle', vol: 0.07, when: i * 0.09 })); this.tone(98, 1.2, { vol: 0.14 }); for (let i = 0; i < 8; i++) this.noise(0.12, { f: 1500 + i * 200, q: 1, vol: 0.03, when: 0.2 + i * 0.06 }); break;
+      case 'partTouche': if (this.throttle('partTouche', 70)) { this.noise(0.06, { f: 900, q: 1.2, vol: 0.06, type: 'lowpass' }); this.tone(523.25, 0.08, { type: 'sine', vol: 0.03 }); } break;
       // chapitre XXV : le verger
       case 'vergKill': if (this.throttle('kill', 45)) { this.tone([293.66, 369.99, 440, 493.88, 587.33][k % 5], 0.16, { type: 'triangle', vol: 0.05 }); this.noise(0.05, { f: 1100, q: 2, vol: 0.05 }); } break;
       case 'guepeBzz': if (this.throttle('guepeBzz', 160)) { this.tone(220, 0.45, { type: 'sawtooth', vol: 0.018, slide: 1.06 }); this.tone(223, 0.45, { type: 'square', vol: 0.012 }); } break;
@@ -826,6 +848,9 @@ const AU = {
   // la chanson du secrétariat (un air original en sol majeur, sur le rythme d'une machine à écrire), une croche par case
   // la chanson de la cantine (un air original en do majeur, une polka de midi), une croche par case
   // la chanson de la classe verte (un air original en sol majeur, une petite gigue de ferme), une croche par case
+  // la chanson de l'atelier cuisine (un air original en sol majeur, une petite valse de cuisine), une noire par case
+  CUISINE: [392, 0, 493.88, 587.33, 0, 493.88, 523.25, 493.88, 440, 392, 0, 0,
+            440, 0, 523.25, 659.25, 0, 587.33, 523.25, 493.88, 440, 392, 0, 0],
   // la chanson du verger (un air original en ré majeur, une ronde d'automne à six temps), une croche par case
   VERGER: [587.33, 0, 739.99, 880, 0, 739.99, 659.25, 0, 587.33, 659.25, 0, 0,
            739.99, 0, 880, 987.77, 0, 880, 739.99, 0, 659.25, 587.33, 0, 0],
@@ -975,6 +1000,16 @@ const AU = {
       const n = this.CARILLON[s % 32];
       if (n && (s >= 8 || intensity > 0.15)) { this.tone(n, beat * 1.8, { type: 'sine', vol: 0.1, when, dest: this.mus, attack: 0.002 }); this.tone(n * 2.76, beat * 0.8, { type: 'sine', vol: 0.02, when, dest: this.mus, attack: 0.002 }); }
       if (bossOn && s % 2 === 0) this.noise(0.05, { f: 5000, q: 1, vol: 0.03, when });
+      return;
+    }
+    if (chap === 26) {   // la valse de l'atelier cuisine : une basse sur le premier temps, deux accords pincés, un air de boîte à musique, et la cuillère qui tape
+      const root = [98, 98, 130.81, 98, 146.83, 130.81, 146.83, 98][Math.floor(s / 3) % 8];
+      if (s % 3 === 0) this.tone(root, beat * 1.8, { type: 'triangle', vol: 0.15, when, dest: this.mus, attack: 0.005 });
+      else [2, 2.52, 3].forEach((m, j) => this.tone(root * m, beat * 0.6, { type: 'triangle', vol: 0.022, when: when + j * 0.012, dest: this.mus, attack: 0.003 }));
+      const i = s % 24, n = this.CUISINE[i];
+      if (n && (s >= 24 || intensity > 0.15)) { this.tone(n * 2, beat * 0.9, { type: 'sine', vol: 0.045, when, dest: this.mus, attack: 0.004 }); this.tone(n * 4, beat * 0.3, { type: 'sine', vol: 0.008, when, dest: this.mus, attack: 0.002 }); }
+      if (s % 3 === 0 && intensity > 0.3) this.noise(0.03, { f: 1400, q: 6, vol: 0.04, when });   // toc, la cuillère en bois
+      if (bossOn && s % 3 !== 0) this.noise(0.06, { f: 250, q: 1, vol: 0.05, when, type: 'lowpass' });
       return;
     }
     if (chap === 25) {   // la chanson du verger : une ronde à six temps, une basse qui balance, une flûte, et le vent dans les feuilles

@@ -23,7 +23,8 @@ const CAHIERS = [
   { name: 'Cantine', sub: 'page XXII', pages: [22], cover: '#c0503a', dark: '#863424', doodle: 'assiette' },
   { name: 'Classe verte', sub: 'page XXIII', pages: [23], cover: '#4f8a3a', dark: '#2f5a1e', doodle: 'mouton' },
   { name: 'Potager', sub: 'page XXIV', pages: [24], cover: '#a8642a', dark: '#6e3e16', doodle: 'carotte' },
-  { name: 'Verger', sub: 'page XXV', pages: [25], cover: '#b8433a', dark: '#7a2620', doodle: 'pomme' }
+  { name: 'Verger', sub: 'page XXV', pages: [25], cover: '#b8433a', dark: '#7a2620', doodle: 'pomme' },
+  { name: 'Cuisine', sub: 'page XXVI', pages: [26], cover: '#d9a531', dark: '#94680c', doodle: 'tarte' }
 ];
 // L'histoire du cahier : une phrase par page, qu'on ne lit qu'une fois la page débloquée
 const HISTOIRE = [null,
@@ -51,9 +52,10 @@ const HISTOIRE = [null,
   'À la cantine, elle remplit son plateau au self, et toutes les ratures se mirent en rang deux par deux.',
   'À la classe verte, elle rentra les moutons à l’enclos, et la girouette retrouva le toit de la grange.',
   'Au potager, elle sema, garda et récolta tout le carré, et le Grand Potiron s’endormit au soleil.',
-  'Au verger, elle rattrapa les pommes au vol, et la confiture colla toutes les ratures au fond du pot.'
+  'Au verger, elle rattrapa les pommes au vol, et la confiture colla toutes les ratures au fond du pot.',
+  'À l’atelier cuisine, elle suivit la recette à la lettre, et la tarte aux pommes se partagea en huit parts qui firent le tour de la page.'
 ];
-const TAB_COLORS = [null, '#f6e75e', '#ff9ec4', '#9be59b', '#8fd3f0', '#f7b267', '#c9a7f0', '#dcd6bc', '#ffd36b', '#b5e3d0', '#ffc4d6', '#d9c2ff', '#a8e6dc', '#f5c98a', '#a9c8ee', '#ffc98a', '#a6dcb8', '#ffb59a', '#cfe6f7', '#cfe8a8', '#f2c4a8', '#c8d3e6', '#ffb0a0', '#b8e0a0', '#f2c79a', '#f4a8a0'];
+const TAB_COLORS = [null, '#f6e75e', '#ff9ec4', '#9be59b', '#8fd3f0', '#f7b267', '#c9a7f0', '#dcd6bc', '#ffd36b', '#b5e3d0', '#ffc4d6', '#d9c2ff', '#a8e6dc', '#f5c98a', '#a9c8ee', '#ffc98a', '#a6dcb8', '#ffb59a', '#cfe6f7', '#cfe8a8', '#f2c4a8', '#c8d3e6', '#ffb0a0', '#b8e0a0', '#f2c79a', '#f4a8a0', '#ffd99a'];
 const BUREAU = { hop: 0.24, key: 'inacheve.pages' };
 
 /* ----- les records de chaque page : { chapitre: { w: victoires, t: meilleur temps } } ----- */
@@ -323,6 +325,13 @@ function bureauDoodle(kind, x, y, r, open) {
     ctx.beginPath(); ctx.moveTo(-r * 0.7, -r * 0.45); ctx.lineTo(0, r * 0.12); ctx.lineTo(r * 0.7, -r * 0.45); ctx.stroke();
     ctx.fillStyle = '#e85a5f'; ctx.fillRect(r * 0.38, -r * 0.36, r * 0.22, r * 0.26);
   }
+  else if (kind === 'tarte') {   // une tarte vue de dessus, ses lamelles en rosace et une part qui manque, à la craie
+    ctx.strokeStyle = '#fffdf4'; ctx.lineWidth = 2.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.arc(0, 0, r * 0.75, -0.3, TAU - 1.1); ctx.lineTo(0, 0); ctx.closePath(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, 0, r * 0.5, -0.3, TAU - 1.1); ctx.stroke();
+    ctx.beginPath(); for (let i = 0; i < 5; i++) { const a = -0.1 + i * 1.0; ctx.moveTo(Math.cos(a) * r * 0.2, Math.sin(a) * r * 0.2); ctx.lineTo(Math.cos(a) * r * 0.45, Math.sin(a) * r * 0.45); } ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(r * 0.95, -r * 0.7); ctx.lineTo(r * 0.55, -r * 0.95); ctx.lineTo(r * 0.75, -r * 0.35); ctx.closePath(); ctx.stroke();   // la part qui s'en va
+  }
   else if (kind === 'pomme') {   // une pomme, sa queue et sa feuille, à la craie
     ctx.strokeStyle = '#fffdf4'; ctx.lineWidth = 2.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     ctx.beginPath(); ctx.moveTo(0, -r * 0.35); ctx.bezierCurveTo(-r * 0.8, -r * 0.8, -r * 0.9, r * 0.4, -r * 0.3, r * 0.6); ctx.quadraticCurveTo(0, r * 0.7, r * 0.3, r * 0.6); ctx.bezierCurveTo(r * 0.9, r * 0.4, r * 0.8, -r * 0.8, 0, -r * 0.35); ctx.stroke();
@@ -408,7 +417,7 @@ function drawGhost(g, k) {
   roundRect(g.x, g.y, g.w, g.h, 6 * s); ctx.stroke(); ctx.setLineDash([]);
   const fz = Math.min(19 * s, g.w / 9);
   txt('ici, plus tard :', g.x + g.w / 2, g.y + g.h / 2 - fz * 0.8, fz, { color: '#fff3d8', weight: 400, rot: -0.05 });
-  txt('un ' + ['premier', 'deuxième', 'troisième', 'quatrième', 'cinquième', 'sixième', 'septième', 'huitième', 'neuvième', 'dixième', 'onzième', 'douzième', 'treizième', 'quatorzième', 'quinzième', 'seizième', 'dix-septième', 'dix-huitième', 'dix-neuvième', 'vingtième'][CAHIERS.length] + ' cahier ?', g.x + g.w / 2, g.y + g.h / 2 + fz * 0.6, fz, { color: '#fff3d8', weight: 400, rot: -0.05 });
+  txt('un ' + ['premier', 'deuxième', 'troisième', 'quatrième', 'cinquième', 'sixième', 'septième', 'huitième', 'neuvième', 'dixième', 'onzième', 'douzième', 'treizième', 'quatorzième', 'quinzième', 'seizième', 'dix-septième', 'dix-huitième', 'dix-neuvième', 'vingtième', 'vingt et unième'][CAHIERS.length] + ' cahier ?', g.x + g.w / 2, g.y + g.h / 2 + fz * 0.6, fz, { color: '#fff3d8', weight: 400, rot: -0.05 });
   ctx.restore();
 }
 function drawDevoirSheet(d, me, k) {
