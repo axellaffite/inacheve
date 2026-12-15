@@ -36,7 +36,7 @@ function drawPage(v) {
   ctx.restore();
   ctx.fillStyle = paperPattern; ctx.fillRect(Math.max(0, v.x0), Math.max(0, v.y0), Math.min(WORLD.w, v.x1) - Math.max(0, v.x0), Math.min(WORLD.h, v.y1) - Math.max(0, v.y0));
   const paper = CH().paper;
-  if (paper === 'portee') drawPortee(v); else if (paper === 'milli') drawMilli(v); else if (paper === 'carte') drawCarte(v); else if (paper === 'calli') drawCalli(v); else if (paper === 'garde') drawGarde(v); else if (paper === 'brouillon') drawBrouillon(v); else if (paper === 'vacances') drawVacances(v); else if (paper === 'tables') drawTables(v); else if (paper === 'recre') drawRecre(v); else if (paper === 'poesie') drawPoesie(v); else if (paper === 'textes') drawTextes(v); else if (paper === 'carnet') drawCarnet(v); else if (paper === 'bulletin') drawBulletin(v); else if (paper === 'kermesse') drawKermesse(v); else if (paper === 'camp') drawCamp(v); else if (paper === 'dernier') drawDernier(v); else if (paper === 'neige') drawNeige(v); else if (paper === 'sciences') drawSciences(v); else if (paper === 'biblio') drawBiblio(v); else if (paper === 'secretariat') drawSecretariat(v); else if (paper === 'cantine') drawCantine(v); else if (paper === 'ferme') drawFerme(v); else if (paper === 'potager') drawPotager(v); else if (paper === 'verger') drawVerger(v); else if (paper === 'cuisine') drawCuisine(v); else drawSeyes(v);
+  if (paper === 'portee') drawPortee(v); else if (paper === 'milli') drawMilli(v); else if (paper === 'carte') drawCarte(v); else if (paper === 'calli') drawCalli(v); else if (paper === 'garde') drawGarde(v); else if (paper === 'brouillon') drawBrouillon(v); else if (paper === 'vacances') drawVacances(v); else if (paper === 'tables') drawTables(v); else if (paper === 'recre') drawRecre(v); else if (paper === 'poesie') drawPoesie(v); else if (paper === 'textes') drawTextes(v); else if (paper === 'carnet') drawCarnet(v); else if (paper === 'bulletin') drawBulletin(v); else if (paper === 'kermesse') drawKermesse(v); else if (paper === 'camp') drawCamp(v); else if (paper === 'dernier') drawDernier(v); else if (paper === 'neige') drawNeige(v); else if (paper === 'sciences') drawSciences(v); else if (paper === 'biblio') drawBiblio(v); else if (paper === 'secretariat') drawSecretariat(v); else if (paper === 'cantine') drawCantine(v); else if (paper === 'ferme') drawFerme(v); else if (paper === 'potager') drawPotager(v); else if (paper === 'verger') drawVerger(v); else if (paper === 'cuisine') drawCuisine(v); else if (paper === 'piscine') drawPiscine(v); else drawSeyes(v);
   // bord crayonné
   ctx.save(); ctx.strokeStyle = C.pencil; ctx.globalAlpha = 0.55; ctx.lineWidth = 1.6; ctx.setLineDash([14, 9]);
   ctx.strokeRect(-6, -6, WORLD.w + 12, WORLD.h + 12); ctx.restore();
@@ -149,6 +149,10 @@ function drawEnemy(e) {
     drawCuisEnemy(e, fr, fl);
   } else if (e.type === 'rouleau') {
     drawRouleau(e, fr, fl);
+  } else if (PISC_TYPES.has(e.type)) {
+    drawPiscEnemy(e, fr, fl);
+  } else if (e.type === 'requin') {
+    drawRequin(e, fr, fl);
   } else if (VERG_TYPES.has(e.type)) {
     drawVergEnemy(e, fr, fl);
   } else if (e.type === 'pressoir') {
@@ -331,6 +335,8 @@ function drawWorld() {
   drawCueillette();   // les pommes talées, la confiture et le pommier à secouer, sous les ratures
   if (G.abaisses) drawCuisUnder();   // la pâte étalée, la bande du rouleau et les ronds des emporte-pièces
   drawRecette();   // le saladier et les ingrédients de la tarte, sous les ratures
+  drawBrevet();   // le couloir du brevet, le plot de départ et le mur à toucher
+  drawPiscUnder();   // le rond où le Requin Gonflable va sauter
   if (G.baves) drawPotUnder();   // la bave d'escargot, les taupinières et la terre qui se fendille
   drawJardin();   // le carré à semer et ses légumes, sous les ratures
   drawTroupeau();   // l'enclos et les moutons à rentrer, sous les ratures
@@ -358,7 +364,7 @@ function drawWorld() {
   if (G.quotes) drawCitations();
   // traits rouges du boss
   ctx.strokeStyle = C.red; ctx.lineWidth = 4;
-  for (const b of G.ebul) { if (b.note || b.deg || b.cork || b.blot || b.ink || b.fleur || b.crayon || b.copeau || b.sheet || b.sun || b.bead || b.eq || b.agrafe || b.vers || b.heure || b.lettre || b.tampon || b.lettreT || b.epine || b.etoile || b.zz || b.craie || b.gum || b.glace || b.neige || b.aig || b.reflet || b.defn || b.pageV || b.interc || b.postit || b.pois || b.bulle || b.paille || b.grain || b.pepin || b.jus || b.pomPep || b.pate || b.miette || b.farineB) continue; const n = Math.hypot(b.vx, b.vy) || 1; ctx.beginPath(); ctx.moveTo(b.x - b.vx / n * 9, b.y - b.vy / n * 9); ctx.lineTo(b.x + b.vx / n * 9, b.y + b.vy / n * 9); ctx.stroke(); }
+  for (const b of G.ebul) { if (b.note || b.deg || b.cork || b.blot || b.ink || b.fleur || b.crayon || b.copeau || b.sheet || b.sun || b.bead || b.eq || b.agrafe || b.vers || b.heure || b.lettre || b.tampon || b.lettreT || b.epine || b.etoile || b.zz || b.craie || b.gum || b.glace || b.neige || b.aig || b.reflet || b.defn || b.pageV || b.interc || b.postit || b.pois || b.bulle || b.paille || b.grain || b.pepin || b.jus || b.pomPep || b.pate || b.miette || b.farineB || b.goutteP) continue; const n = Math.hypot(b.vx, b.vy) || 1; ctx.beginPath(); ctx.moveTo(b.x - b.vx / n * 9, b.y - b.vy / n * 9); ctx.lineTo(b.x + b.vx / n * 9, b.y + b.vy / n * 9); ctx.stroke(); }
   drawNoteBullets();
   drawDegBullets();
   if (G.waves) drawWaves();
@@ -388,6 +394,8 @@ function drawWorld() {
   if (G.noix) drawVergFx();   // noisettes et pommes en l'air, gouttes de jus et pépins
   drawCueilTop();   // les pommes qui tombent du pommier
   drawRecTop();   // l'ingrédient qu'on porte, et les parts de tarte qui volent
+  drawSillage();   // les bulles du crawl et l'anneau de la grande vague
+  drawPiscFx();   // les gouttes d'eau et les vagues du Requin
   if (G.abaisses) drawCuisFx();   // pâte, miettes, farine, emporte-pièces en l'air, et les nuages de farine par-dessus tout
   if (G.baves) drawPotFx();   // pépins, vrilles et papillons
   drawJardFx();   // les légumes qui volent du panier
@@ -517,6 +525,7 @@ function drawHUD() {
   drawTroupHUD();   // les moutons à rentrer
   drawCueilHUD();   // le panier de la cueillette
   drawRecHUD();   // la fiche de la recette
+  drawBrevHUD();   // le brevet de natation, ses longueurs et ses écussons
   drawJardHUD();   // le carré à semer
   drawHaHUD();   // les trois arrosages du haricot
   if (G.input.touch && !G.demo && !devoirHas('sansPate')) {
@@ -622,7 +631,7 @@ function drawTitle() {
   txt(G.input.touch ? 'Touche l’écran pour commencer' : 'Appuie sur Entrée pour commencer', W / 2, ty + 196 * s, Math.min(38 * s, W / 18), { color: C.ink, alpha: a * (0.6 + 0.4 * Math.sin(G.time * 3)), hl: C.hl });
   if (!G.input.touch) txt('ZQSD, WASD ou flèches : bouger    Espace : pâté d’encre    Échap : pause    Tab : le bureau    N : voisin    J : devoir du jour    B : bestiaire    I : images    M : son', W / 2, ty + 252 * s, Math.min(22 * s, W / 40), { color: C.pencil, weight: 400, alpha: a });
   else txt('Glisse pour bouger, bouton « pâté » pour foncer', W / 2, ty + 252 * s, 22 * s, { color: C.pencil, weight: 400, alpha: a });
-  const news = 'Nouveau : le chapitre XXVI, l’atelier cuisine ! Suis la recette de la tarte, et gare au Grand Rouleau.';
+  const news = 'Nouveau : le chapitre XXVII, la piscine ! Passe ton brevet de natation, et gare au Requin Gonflable.';
   txt(news, W / 2, ty + (G.best ? 322 : 290) * s, Math.min(22 * s, W / 30), { color: C.ink, weight: 400, alpha: a * 0.85 });
   const bn = bestCount(), un = unionCount(), keyI = G.input.touch ? ' (au bout du bestiaire)' : ' (touche I)';
   const bnews = !G.bonsPoints ? 'Nouveau : les bons points ! Chaque exploit en rapporte, et dix bons points font une image' + keyI + '.'
@@ -669,6 +678,7 @@ function endTally() {
   if (G.dactys) parts.push(['mots tapés à la machine', G.dactys]);
   if (G.plateaux) parts.push(['plateaux du self', G.plateaux]);
   if (G.troupeaux) parts.push(['troupeaux rentrés', G.troupeaux]);
+  if (G.brevets) parts.push(['brevets de natation', G.brevets]);
   if (G.tartes) parts.push(['tartes aux pommes', G.tartes]);
   if (G.cueillettes) parts.push(['paniers de pommes', G.cueillettes]);
   if (G.jardins) parts.push(['récoltes rentrées', G.jardins]);
@@ -767,6 +777,7 @@ function render() {
     drawJardArrow();
     drawCueilArrow();
     drawRecArrow();
+    drawBrevArrow();
     drawFaraArrow();
     drawBhArrow();
     drawVeilleeArrow();

@@ -5,7 +5,7 @@
 /* =====================================================================
    MÉTA : à mettre à jour à CHAQUE itération (lu par tools/record.mjs)
    ===================================================================== */
-const GAME_META = { iteration: 51, date: '2026-12-14', title: 'Les chaises musicales', chapter: 'XXVI', chapterName: 'L’atelier cuisine' };
+const GAME_META = { iteration: 52, date: '2026-12-15', title: 'La piscine', chapter: 'XXVII', chapterName: 'La piscine' };
 const JOURNAL = [
   { iteration: 1, date: '2026-10-09', title: 'Le premier brouillon',
     notes: [
@@ -414,6 +414,14 @@ const JOURNAL = [
       "Celle qui reste debout est éliminée, et on retire une chaise à chaque manche. Si c’est toi qui restes debout, on rejouera tout à l’heure.",
       "La dernière chaise gagnée, le disque s’envole comme un frisbee et fait trois grandes boucles à travers les ratures. Un cœur et un bon point en prime, et cinq lettrines d’or si tu t’es assise la première à chaque manche.",
       "Le devoir du jour a un nouveau coup de pouce, « Tourne-disque », qui fait venir les chaises musicales dès 0:40, et ton voisin de table s’en mêle."
+    ] },
+  { iteration: 52, date: '2026-12-15', title: 'La piscine',
+    notes: [
+      "Bonnet sur la tête : un vingt et unième cahier, bleu piscine, arrive sur le bureau. Chapitre XXVII : la piscine, son grand bassin à cinq couloirs, ses lignes de bouchons rouges et blancs, le plongeoir, la chaise du maître-nageur et des reflets qui dansent au fond de l’eau. Dans l’eau, la goutte glisse un peu ; sur le carrelage de la plage, elle accroche.",
+      "Le brevet de natation : un couloir s’allume en jaune. Monte sur le plot de départ, le sifflet part, et nage jusqu’au mur d’en face avant que le chrono ne tourne trop. Dans ton couloir, tu nages le crawl : plus vite, avec un sillage de bulles qui éclatent sur les ratures.",
+      "Le mur touché : « Plouf ! », une grande vague en anneau emporte toutes les ratures autour de toi. Un cœur, des lettres d’or, un bon point, et un écusson brodé cousu dans le coin de l’écran. Le brevet suivant demande deux longueurs, puis quatre.",
+      "De nouvelles ratures : la bouée canard, qui file tout droit et rebondit sur les bords du bassin ; la frite en mousse, qui prend son élan et balaie tout le rond rouge ; et le pistolet à eau, qui vise en pointillés avant de tirer un long jet.",
+      "À 3:00, le Requin Gonflable saute dans le grand bain. Il plonge et surgit sous tes pieds, souffle des éventails de gouttes et soulève des vagues d’un bout à l’autre du bassin : passe par le trou… ou sors de l’eau ! Une petite marche au marimba accompagne la page, et le bestiaire a une nouvelle page."
     ] }
 ];
 window.GAME_META = GAME_META;

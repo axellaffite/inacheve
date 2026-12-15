@@ -820,6 +820,7 @@ const AU = {
       case 'ronde': [587.33, 739.99, 880, 1174.66, 880, 1174.66, 1479.98].forEach((f, i) => this.tone(f, 0.22, { type: 'triangle', vol: 0.07, when: i * 0.09 })); break;
       case 'rondeFin': [1174.66, 987.77, 880, 739.99, 880, 1174.66].forEach((f, i) => this.tone(f, 0.3, { type: 'sine', vol: 0.06, when: i * 0.12 })); break;
       case 'lose': [6, 4, 2, 0].forEach((n, i) => this.tone(PENTA[n], 0.8, { type: 'triangle', vol: 0.15, when: i * 0.18 })); break;
+      default: if (this.extra[name]) this.extra[name].call(this, k, PENTA);   // les sons rangés avec leur page (piscine.js…)
     }
   },
   // Musique générative : un petit kalimba en ré dorien, qui s'agite quand ça chauffe
@@ -832,6 +833,8 @@ const AU = {
     }
   },
   BEAT: 0.36,
+  extra: {},   // sons ajoutés par les fichiers des pages
+  beats: {},   // airs ajoutés par les fichiers des pages, par numéro de chapitre
   // couper net la musique (les notes déjà lancées se taisent aussi), puis la rendre
   duck(on, t) { if (on === !!this.ducked || !this.mus) return; this.ducked = on; this.mus.gain.setTargetAtTime(on ? 0.0001 : 0.2, t, on ? 0.012 : 0.04); },
   // « frère Jacques » (traditionnel), en canon : huit mesures de quatre temps ; un temps peut porter deux croches
@@ -906,6 +909,7 @@ const AU = {
     const beat = this.BEAT, two = chap === 2;
     if (chap === 'chz') { this.chzBeat(when, s); return; }   // l'air des chaises musicales (chaises.js)
     if (chap === 'stop') return;   // la musique s'est arrêtée : vite, une chaise !
+    if (this.beats[chap]) { this.beats[chap].call(this, when, s, intensity, bossOn); return; }   // les airs rangés avec leur page (piscine.js…)
     if (chap === 3) {
       const sc = [220, 261.63, 293.66, 329.63, 392, 440, 523.25, 587.33, 659.25], pat = [0, 2, 4, 6, 4, 2, 1, 3];
       if (s % 8 === 0) this.tone([55, 65.41, 73.42, 49][(s >> 5) % 4], beat * 7, { type: 'sine', vol: 0.22, when, dest: this.mus, attack: 0.05 });
