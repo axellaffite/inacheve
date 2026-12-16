@@ -5,7 +5,7 @@
 /* =====================================================================
    MÉTA : à mettre à jour à CHAQUE itération (lu par tools/record.mjs)
    ===================================================================== */
-const GAME_META = { iteration: 52, date: '2026-12-15', title: 'La piscine', chapter: 'XXVII', chapterName: 'La piscine' };
+const GAME_META = { iteration: 53, date: '2026-12-16', title: 'Le chat perché', chapter: 'XXVII', chapterName: 'La piscine' };
 const JOURNAL = [
   { iteration: 1, date: '2026-10-09', title: 'Le premier brouillon',
     notes: [
@@ -422,6 +422,14 @@ const JOURNAL = [
       "Le mur touché : « Plouf ! », une grande vague en anneau emporte toutes les ratures autour de toi. Un cœur, des lettres d’or, un bon point, et un écusson brodé cousu dans le coin de l’écran. Le brevet suivant demande deux longueurs, puis quatre.",
       "De nouvelles ratures : la bouée canard, qui file tout droit et rebondit sur les bords du bassin ; la frite en mousse, qui prend son élan et balaie tout le rond rouge ; et le pistolet à eau, qui vise en pointillés avant de tirer un long jet.",
       "À 3:00, le Requin Gonflable saute dans le grand bain. Il plonge et surgit sous tes pieds, souffle des éventails de gouttes et soulève des vagues d’un bout à l’autre du bassin : passe par le trou… ou sors de l’eau ! Une petite marche au marimba accompagne la page, et le bestiaire a une nouvelle page."
+    ] },
+  { iteration: 53, date: '2026-12-16', title: 'Le chat perché',
+    notes: [
+      "Sur toutes les pages, vers 2:15, un serre-tête à oreilles de chat attend dans un rond de craie. Mets-le : « Miaou ! », c’est toi le chat ! Pour une fois, ce n’est pas toi qu’on poursuit.",
+      "Jusqu’à cinq ratures mettent des oreilles de souris en papier (et une queue en tire-bouchon) et se sauvent sur un grand terrain tracé à la craie. Touche-les pour les attraper : « Chat ! ». Elles courent presque aussi vite que toi, mais elles s’essoufflent : coince-les contre la craie, et un pâté fera le reste.",
+      "Trois perchoirs sur le terrain : un tabouret, un banc et une pile de dictionnaires. Perchée, une souris est à l’abri… mais trois secondes seulement, et jamais deux fois de suite sur le même perchoir. Attends-la en bas !",
+      "Toutes attrapées : une pelote de laine roule à travers la page, rebondit partout et déroule son fil rouge sur les ratures. Un cœur, un bon point, cinq lettrines d’or si tu es un chat très rapide, et ton meilleur temps est gardé dans ton cahier.",
+      "Le devoir du jour a un nouveau coup de pouce, « Oreilles de chat », qui fait venir le chat perché dès 0:45, et ton voisin de table s’en mêle."
     ] }
 ];
 window.GAME_META = GAME_META;
