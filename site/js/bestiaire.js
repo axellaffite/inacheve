@@ -170,6 +170,13 @@ const BESTIAIRE = [null,
     ['frite', 'la frite en mousse', 'Prend son élan, puis balaie tout le rond rouge devant elle. Recule, ou passe derrière elle !'],
     ['pistolet', 'le pistolet à eau', 'Garde ses distances, vise en pointillés, puis tire un long jet tout droit. Écarte-toi de la ligne.'],
     ['requin', 'le Requin Gonflable', 'Plonge et surgit sous tes pieds (sors du rond rouge !), souffle ses gouttes et soulève des vagues : passe par le trou.']
+  ],
+  [
+    ['marionnette', 'la marionnette', 'Danse au bout de ses fils, puis saute et retombe dans le rond rouge, là où tu étais. Bouge !'],
+    ['chapeau', 'le chapeau de magicien', 'Garde ses distances. Abracadabra : il fait sortir trois foulards de soie.'],
+    ['foulard', 'le foulard', 'Sort du chapeau du magicien et volette vers toi en zigzag. Un seul pâté suffit.'],
+    ['tambour', 'le tambour', 'Lève ses baguettes… BOUM ! Tout le rond rouge tremble : sors-en avant le coup.'],
+    ['dragon', 'le Dragon de carton', 'Fonce dans son couloir rouge, crache des flammes en crépon, et éteint la scène : « Noir ! »']
   ]
 ];
 // Les rares (itération 18) : les machines égarées, qui n'appartiennent à aucune page
@@ -185,7 +192,7 @@ const rarePage = () => CHAPTERS.length;
 const bestList = n => n === rarePage() ? RARES : BESTIAIRE[n];
 const BEST_TYPES = new Set(BESTIAIRE.slice(1).concat([RARES]).flat().map(b => b[0]));
 // rayon apparent de chaque croquis, pour qu'il tienne dans sa case
-const BEST_VIS = { requin: 190, bouee: 36, frite: 50, pistolet: 30, rouleau: 175, fouet: 32, farine: 34, minuteur: 30, pressoir: 190, guepe: 28, ecureuil: 36, pie: 36, potiron: 200, escargot: 36, taupe: 40, chenille: 70, girouette: 210, poule: 30, poussin: 18, jars: 34, epouvantail: 46, marmite: 175, cosse: 34, puree: 30, yaourt: 26, classeur: 175, elastique: 26, scotch: 30, postit: 30, dico: 175, marquepage: 30, livre: 30, poussiere: 30, loupe: 175, tetard: 26, grenouille: 30, pissenlit: 34, moufle: 170, flocon: 26, boule: 30, tableau: 165, chewing: 30, feuille: 26, ourse: 175, moustique: 26, herisson: 34, manege: 150, canard: 30, sac: 34, grandbulletin: 125, zeropointe: 32, note20: 32, grandtampon: 125, colle: 34, enveloppe: 30, horloge: 130, reveil: 30, cocotte: 28, alexandrin: 125, ver: 30, rime: 52, exclam: 34, corbeau: 36, sifflet: 120, calot: 22, toupie: 30, corde: 150, avion: 32, photocopieuse: 76, agrafeuse: 66, perforatrice: 64, taillelec: 70, dateur: 72, calculette: 70, boulier: 125, chiffre: 26, fois: 30, egal: 30, retenue: 26, soleil: 135, cornet: 34, ballon: 30, pointille: 70, coquillage: 24, stylo: 150, blanco: 32, taillecrayon: 30, cafe: 30, trombone: 24, cartable: 130, tampon: 38, peigne: 36, signet: 26, marbrure: 22, paraphe: 175, majuscule: 40, plumeoie: 30, arabesque: 36, delie: 30, boss: 92, fausse: 128, regle: 282, pieuvre: 150, metronome: 54, compas: 42, tourbillon: 34, equerre: 32, rapporteur: 32, bouteille: 34, crabe: 34, mouette: 24, tache: 30, gomme: 32 };
+const BEST_VIS = { dragon: 175, marionnette: 70, chapeau: 40, foulard: 22, tambour: 40, requin: 190, bouee: 36, frite: 50, pistolet: 30, rouleau: 175, fouet: 32, farine: 34, minuteur: 30, pressoir: 190, guepe: 28, ecureuil: 36, pie: 36, potiron: 200, escargot: 36, taupe: 40, chenille: 70, girouette: 210, poule: 30, poussin: 18, jars: 34, epouvantail: 46, marmite: 175, cosse: 34, puree: 30, yaourt: 26, classeur: 175, elastique: 26, scotch: 30, postit: 30, dico: 175, marquepage: 30, livre: 30, poussiere: 30, loupe: 175, tetard: 26, grenouille: 30, pissenlit: 34, moufle: 170, flocon: 26, boule: 30, tableau: 165, chewing: 30, feuille: 26, ourse: 175, moustique: 26, herisson: 34, manege: 150, canard: 30, sac: 34, grandbulletin: 125, zeropointe: 32, note20: 32, grandtampon: 125, colle: 34, enveloppe: 30, horloge: 130, reveil: 30, cocotte: 28, alexandrin: 125, ver: 30, rime: 52, exclam: 34, corbeau: 36, sifflet: 120, calot: 22, toupie: 30, corde: 150, avion: 32, photocopieuse: 76, agrafeuse: 66, perforatrice: 64, taillelec: 70, dateur: 72, calculette: 70, boulier: 125, chiffre: 26, fois: 30, egal: 30, retenue: 26, soleil: 135, cornet: 34, ballon: 30, pointille: 70, coquillage: 24, stylo: 150, blanco: 32, taillecrayon: 30, cafe: 30, trombone: 24, cartable: 130, tampon: 38, peigne: 36, signet: 26, marbrure: 22, paraphe: 175, majuscule: 40, plumeoie: 30, arabesque: 36, delie: 30, boss: 92, fausse: 128, regle: 282, pieuvre: 150, metronome: 54, compas: 42, tourbillon: 34, equerre: 32, rapporteur: 32, bouteille: 34, crabe: 34, mouette: 24, tache: 30, gomme: 32 };
 const BEST_TOAST = 3.4;
 
 G.bestiary = {};
@@ -341,6 +348,11 @@ function bestFake(type, i) {
   else if (type === 'bouee') { e.face = 1; e.squeak = Math.sin(t * 2) > 0.85 ? 0.2 : 0; }
   else if (type === 'frite') { e.phase = 'walk'; e.fa = -0.5 + Math.sin(t) * 0.35; }
   else if (type === 'pistolet') { e.phase = 'walk'; e.aim = Math.sin(t * 0.7) * 0.3; }
+  else if (type === 'marionnette') { e.phase = 'walk'; e.face = 1; e.dance = t; }
+  else if (type === 'chapeau') { e.phase = Math.sin(t * 1.1) > 0.6 ? 'abra' : 'walk'; }
+  else if (type === 'foulard') { e.fa = Math.sin(t) * 0.6; }
+  else if (type === 'tambour') { e.phase = Math.sin(t * 1.2) > 0.4 ? 'arme' : 'walk'; e.pt = TAMB.arme * (1 - ((t * 0.7) % 1)); }
+  else if (type === 'dragon') { e.x = 70; e.phase = 'walk'; e.face = 1; e.walkT = t; e.blink = 0; e.volley = Math.sin(t * 0.8) > 0.6 ? 1 : 0; }
   else if (type === 'requin') { e.phase = 'walk'; e.face = 1; e.swim = t; e.blink = 0; e.volley = 0; }
   else if (type === 'guepe') { const k = Math.sin(t * 0.9); e.phase = k > 0.5 ? 'vise' : 'walk'; e.da = 0; }
   else if (type === 'ecureuil') { e.face = 1; e.hopZ = Math.max(0, Math.sin(t * 5)); e.throwAnim = Math.sin(t * 1.3) > 0.8 ? 0.2 : 0; }

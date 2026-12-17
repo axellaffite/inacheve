@@ -83,6 +83,7 @@ function newGame(demo, start = 1, devoir = null) {
     vent: null, brosse: null, crisses: [], gumSeen: false, ventSeen: false, brosseSeen: false, crisseSeen: false,
     glaces: null, claque: null, avalanches: [], glaceSeen: false, claqueSeen: false, avalSeen: false,
     bh: null, nextBh: BH.first, bonshommes: 0, bhKills: 0, bhSeen: false, bhRollSeen: false, bhSmallSeen: false,
+    boums: [], sceneNoir: null, roses: [], solo: null, nextSolo: SOLO.first, solos: 0, soloKills: 0, rosesKills: 0, scAppels: 0, scFoulards: 0, bravoT: 0, soloSeen: false, noirSeen: false, chargeSeen: false,
     vagues: [], sillage: [], plouf: null, brev: null, nextBrev: BREV.first, brevLast: -1, brevets: 0, bullesKills: 0, ploufKills: 0, piscAppels: 0, brevSeen: false, vagueSeen: false, surgitSeen: false,
     abaisses: [], farines: [], cuisLobs: [], tartParts: [], rec: null, nextRec: REC.first, tartes: 0, ingrPortes: 0, ingrLaches: 0, partsKills: 0, cuisAppels: 0, recSeen: false, lacheSeen: false, abaisseSeen: false, etaleSeen: false,
     noix: [], jus: [], talees: [], confiture: null, cueil: null, nextCueil: CUEIL.first, cueillettes: 0, pommesPrises: 0, pommesVolees: 0, pieVols: 0, confKills: 0, vergAppels: 0, cueilSeen: false, chuteSeen: false, pieSeen: false, jusSeen: false, serreSeen: false,
@@ -170,7 +171,8 @@ function turnPage() {
     baves: [], taupis: [], vrilles: [], papillons: [], jard: null, nextJard: JARD.first, legVols: [],
     noix: [], jus: [], talees: [], confiture: null, cueil: null, nextCueil: CUEIL.first,
     abaisses: [], farines: [], cuisLobs: [], tartParts: [], rec: null, nextRec: REC.first,
-    vagues: [], sillage: [], plouf: null, brev: null, nextBrev: BREV.first
+    vagues: [], sillage: [], plouf: null, brev: null, nextBrev: BREV.first,
+    boums: [], sceneNoir: null, roses: [], solo: null, nextSolo: SOLO.first, bravoT: 0
   });
   G.dicteeWord = CH().dictees[0];
   const p = G.p; Object.assign(p, { x: WORLD.w / 2, y: WORLD.h / 2, vx: 0, vy: 0, hp: p.maxHp, inv: 2.5, dashT: 0, hidden: 0, pin: 0 });
@@ -294,8 +296,9 @@ function killEnemy(e) {
     return;
   }
   const paper = CH().paper;
-  if (paper === 'portee') AU.play('noteKill', staffPitch(e.y)); else if (paper === 'milli') AU.play('mmKill'); else if (paper === 'carte') AU.play('carteKill'); else if (paper === 'calli') AU.play('calliKill'); else if (paper === 'garde') AU.play('gardeKill'); else if (paper === 'brouillon') AU.play('brouKill'); else if (paper === 'vacances') AU.play('vacKill'); else if (paper === 'tables') AU.play('tablesKill', e.type === 'chiffre' ? 1 + e.id % 9 : 5); else if (paper === 'recre') AU.play('recreKill', e.id); else if (paper === 'poesie') AU.play('poesieKill', e.id); else if (paper === 'textes') textesKill(e); else if (paper === 'carnet') AU.play('carnetKill', e.id); else if (paper === 'bulletin') AU.play('bulletinKill', e.id); else if (paper === 'kermesse') AU.play('kermesseKill', e.id); else if (paper === 'camp') AU.play('campKill', e.id); else if (paper === 'dernier') AU.play('dernierKill', e.id); else if (paper === 'neige') AU.play('neigeKill', e.id); else if (paper === 'sciences') AU.play('sciKill', e.id); else if (paper === 'biblio') AU.play('bibKill', e.id); else if (paper === 'secretariat') AU.play('secKill', e.id); else if (paper === 'cantine') AU.play('cantKill', e.id); else if (paper === 'ferme') AU.play('fermeKill', e.id); else if (paper === 'potager') AU.play('potKill', e.id); else if (paper === 'verger') AU.play('vergKill', e.id); else if (paper === 'cuisine') AU.play('cuisKill', e.id); else if (paper === 'piscine') AU.play('piscKill', e.id); else AU.play('kill');
+  if (paper === 'portee') AU.play('noteKill', staffPitch(e.y)); else if (paper === 'milli') AU.play('mmKill'); else if (paper === 'carte') AU.play('carteKill'); else if (paper === 'calli') AU.play('calliKill'); else if (paper === 'garde') AU.play('gardeKill'); else if (paper === 'brouillon') AU.play('brouKill'); else if (paper === 'vacances') AU.play('vacKill'); else if (paper === 'tables') AU.play('tablesKill', e.type === 'chiffre' ? 1 + e.id % 9 : 5); else if (paper === 'recre') AU.play('recreKill', e.id); else if (paper === 'poesie') AU.play('poesieKill', e.id); else if (paper === 'textes') textesKill(e); else if (paper === 'carnet') AU.play('carnetKill', e.id); else if (paper === 'bulletin') AU.play('bulletinKill', e.id); else if (paper === 'kermesse') AU.play('kermesseKill', e.id); else if (paper === 'camp') AU.play('campKill', e.id); else if (paper === 'dernier') AU.play('dernierKill', e.id); else if (paper === 'neige') AU.play('neigeKill', e.id); else if (paper === 'sciences') AU.play('sciKill', e.id); else if (paper === 'biblio') AU.play('bibKill', e.id); else if (paper === 'secretariat') AU.play('secKill', e.id); else if (paper === 'cantine') AU.play('cantKill', e.id); else if (paper === 'ferme') AU.play('fermeKill', e.id); else if (paper === 'potager') AU.play('potKill', e.id); else if (paper === 'verger') AU.play('vergKill', e.id); else if (paper === 'cuisine') AU.play('cuisKill', e.id); else if (paper === 'piscine') AU.play('piscKill', e.id); else if (paper === 'scene') AU.play('scKill', e.id); else AU.play('kill');
   if (SCI_TYPES.has(e.type)) sciDeath(e);   // le pissenlit lâche ses aigrettes
+  if (SC_TYPES.has(e.type)) scDeath(e);   // des fils emmêlés, un tour raté, un dernier « ploum »
   if (PISC_TYPES.has(e.type)) piscDeath(e);   // de l'air qui s'échappe, de la mousse ou une dernière goutte
   if (CUIS_TYPES.has(e.type)) cuisDeath(e);   // de la farine, du fil de fer, ou une dernière sonnerie
   if (VERG_TYPES.has(e.type)) vergDeath(e);   // des rayures, du poil roux, ou le butin de la pie
@@ -358,9 +361,9 @@ function botInput() {
   const zb = chzBot(); if (zb) return zb;   // la musique s'est arrêtée : droit sur une chaise libre (et assise, on ne bouge plus)
   const pb = piscBot(); if (pb) return pb;   // une vague arrive : vite, le passage (ou la plage)
   const cb = chpBot(); if (cb) return cb;   // chat perché : la souris est tout près, droit dessus avec un pâté
-  const rn = tacTarget() || chzTarget() || chpTarget() || scoubRun() || cocRun() || cacheRun() || bilRun() || veilleeTarget() || farandoleTarget() || bonhommeTarget() || haricotTarget() || rangeTarget() || dactyTarget() || selfTarget() || troupTarget() || jardTarget() || cueilTarget() || recTarget() || brevTarget() || coloTarget() || oieTarget() || scoubTarget() || cocTarget() || cerfTarget() || caletTarget() || dateurTarget() || photoTarget() || agrafTarget() || perfoTarget() || tailleTarget() || (G.refrain && G.refrain.notes[G.refrain.prog]) || figureTarget() || tresorTarget() || enluTarget() || sceauTarget() || lignesTarget() || morpionTarget() || labyTarget() || calcTarget() || marelleTarget() || rimesTarget() || agendaTarget() || motTarget() || ctrlTarget() || chambouleTarget();   // coloriage, machines égarées, refrain, figure, trésor, lettrine, sceau, lignes, morpion, labyrinthe, calcul, marelle, rimes, case à cocher, mot à signer, questions du contrôle, chamboule-tout et pompon passent avant les lettres
+  const rn = tacTarget() || chzTarget() || chpTarget() || scoubRun() || cocRun() || cacheRun() || bilRun() || veilleeTarget() || farandoleTarget() || bonhommeTarget() || haricotTarget() || rangeTarget() || dactyTarget() || selfTarget() || troupTarget() || jardTarget() || cueilTarget() || recTarget() || brevTarget() || soloTarget() || coloTarget() || oieTarget() || scoubTarget() || cocTarget() || cerfTarget() || caletTarget() || dateurTarget() || photoTarget() || agrafTarget() || perfoTarget() || tailleTarget() || (G.refrain && G.refrain.notes[G.refrain.prog]) || figureTarget() || tresorTarget() || enluTarget() || sceauTarget() || lignesTarget() || morpionTarget() || labyTarget() || calcTarget() || marelleTarget() || rimesTarget() || agendaTarget() || motTarget() || ctrlTarget() || chambouleTarget();   // coloriage, machines égarées, refrain, figure, trésor, lettrine, sceau, lignes, morpion, labyrinthe, calcul, marelle, rimes, case à cocher, mot à signer, questions du contrôle, chamboule-tout et pompon passent avant les lettres
   const toSong = rn && Math.hypot(rn.x - p.x, rn.y - p.y) < 1600;
-  const pull = toSong ? ((G.laby && !G.laby.end && rn === G.labyGoal) || rn === calcTarget() || (G.marelle && !G.marelle.end) || (G.rimes && !G.rimes.end) || rn === agendaTarget() || rn === motTarget() || rn === G.pompon || (G.colo && rn === G.colo.tgt) || (G.oie && rn === G.oie.de) || rn === G.cerf || tacPulls(rn) || chzPulls(rn) || chpPulls(rn) || scoubPulls(rn) || cocPulls(rn) || cachePulls(rn) || bilPulls(rn) || rn === G.luciT || rn === G.copain || (G.bh && (rn === G.bh.ball || rn === G.bh.spot)) || (rn && (rn.rg || rn.dacty || rn.self || rn.troup || rn.jard || rn.cueil || rn.rec || rn.brev)) || (G.ha && (rn === G.ha.can || rn === G.ha.spot || rn === G.ha.rain)) ? 5 : 3) : 1.5;   // le labyrinthe, la bonne réponse, la marelle, les rimes, la case à cocher et le mot attirent plus fort : il faut traverser la foule
+  const pull = toSong ? ((G.laby && !G.laby.end && rn === G.labyGoal) || rn === calcTarget() || (G.marelle && !G.marelle.end) || (G.rimes && !G.rimes.end) || rn === agendaTarget() || rn === motTarget() || rn === G.pompon || (G.colo && rn === G.colo.tgt) || (G.oie && rn === G.oie.de) || rn === G.cerf || tacPulls(rn) || chzPulls(rn) || chpPulls(rn) || scoubPulls(rn) || cocPulls(rn) || cachePulls(rn) || bilPulls(rn) || rn === G.luciT || rn === G.copain || (G.bh && (rn === G.bh.ball || rn === G.bh.spot)) || (rn && (rn.rg || rn.dacty || rn.self || rn.troup || rn.jard || rn.cueil || rn.rec || rn.brev || rn.solo)) || (G.ha && (rn === G.ha.can || rn === G.ha.spot || rn === G.ha.rain)) ? 5 : 3) : 1.5;   // le labyrinthe, la bonne réponse, la marelle, les rimes, la case à cocher et le mot attirent plus fort : il faut traverser la foule
   if (toSong) goal = rn;
   if (!goal) goal = { x: WORLD.w / 2 + Math.cos(G.t * 0.21) * 700, y: WORLD.h / 2 + Math.sin(G.t * 0.17) * 420 };
   const gdx = goal.x - p.x, gdy = goal.y - p.y, gl = Math.hypot(gdx, gdy) || 1;
@@ -379,6 +382,7 @@ function botInput() {
   const bltn = CH().paper === 'bulletin';   // le couloir des zéros qui roulent
   const ker = CH().paper === 'kermesse';   // là où les sacs retombent
   const dern = CH().paper === 'dernier';   // bulles de chewing-gum, courant d'air, brosse et cercles de craie
+  const scn = CH().paper === 'scene';   // le saut des marionnettes, le BOUM des tambours, le couloir du Dragon
   const pisc = CH().paper === 'piscine';   // le balai des frites, le jet des pistolets, le saut du requin et ses vagues
   const cuis = CH().paper === 'cuisine';   // le pouf de la farine, la sonnerie du minuteur, la bande du rouleau et les emporte-pièces
   const verg = CH().paper === 'verger';   // la piqûre des guêpes, les noisettes, et le cercle du pressoir
@@ -431,6 +435,7 @@ function botInput() {
       if (bib) sc -= w * bibDanger(x, y);
       if (cuis) sc -= w * cuisDanger(x, y);
       if (pisc) sc -= w * piscDanger(x, y);
+      if (scn) sc -= w * sceneDanger(x, y);
       if (verg) sc -= w * vergDanger(x, y);
       if (pota) sc -= w * potDanger(x, y);
       if (ferm) sc -= w * fermeDanger(x, y);
@@ -458,6 +463,7 @@ function botInput() {
   if (chpGoing() && !close && bestS > -40) { const X = G.chp, dx = X.cx - p.x, dy = X.cy - p.y, dd = Math.max(30, Math.hypot(dx, dy)); return { x: dx / dd, y: dy / dd, dash: false }; }   // le serre-tête : on va le mettre
   if (chzGoing() && !close && bestS > -40) { const X = G.chz, dx = X.cx - p.x, dy = X.cy - p.y, dd = Math.max(30, Math.hypot(dx, dy)); return { x: dx / dd, y: dy / dd, dash: false }; }   // le tourne-disque : on va jouer
   if (brevGoing() && !close && bestS > -40) { const X = brevTarget(), dx = X.x - p.x, dy = (X.y - p.y) * 2.5, dd = Math.max(30, Math.hypot(dx, dy)); return { x: dx / dd, y: dy / dd, dash: false }; }   // le plot, puis le mur d'en face, au milieu du couloir
+  if (soloGoing() && !close && bestS > -60) { const X = soloTarget(), dx = X.x - p.x, dy = X.y - p.y, dd = Math.max(G.solo.phase === 'danse' ? 70 : 30, Math.hypot(dx, dy)); return { x: dx / dd, y: dy / dd, dash: false }; }   // la lumière du solo : on y entre, et on y reste
   if (recGoing() && !close && bestS > -40) { const X = recTarget(), dx = X.x - p.x, dy = X.y - p.y, dd = Math.max(30, Math.hypot(dx, dy)); return { x: dx / dd, y: dy / dd, dash: false }; }   // l'ingrédient suivant, ou le saladier : on y va droit
   if (cueilGoing() && !close && bestS > -40) { const X = cueilTarget(), dx = X.x - p.x, dy = X.y - p.y, dd = Math.max(30, Math.hypot(dx, dy)); return { x: dx / dd, y: dy / dd, dash: false }; }   // sous l'ombre de la pomme qui tombe : on y court
   if (jardGoing() && !close && bestS > -40) { const X = jardTarget(), dx = X.x - p.x, dy = X.y - p.y, dd = Math.max(40, Math.hypot(dx, dy)); return { x: dx / dd, y: dy / dd, dash: false }; }   // un trou à semer ou un légume mûr : on y va droit
@@ -634,6 +640,10 @@ function stepPlay(dt) {
       stepGrandBulletin(e, dt, dx, dy, d, slow); tx = MV.x; ty = MV.y; agil = MV.agil;
     } else if (e.type === 'moufle') {
       stepMoufle(e, dt, dx, dy, d, slow); tx = MV.x; ty = MV.y; agil = MV.agil;
+    } else if (e.type === 'dragon') {
+      stepDragon(e, dt, dx, dy, d, slow); tx = MV.x; ty = MV.y; agil = MV.agil;
+    } else if (SC_TYPES.has(e.type)) {
+      stepScEnemy(e, dt, dx, dy, d, slow, hid); tx = MV.x; ty = MV.y; agil = MV.agil;
     } else if (e.type === 'requin') {
       stepRequin(e, dt, dx, dy, d, slow); tx = MV.x; ty = MV.y; agil = MV.agil;
     } else if (PISC_TYPES.has(e.type)) {
@@ -909,6 +919,8 @@ function stepPlay(dt) {
   stepTroupFx(dt);   // l'onde de laine
   stepVergFx(dt);   // noisettes et pommes en cloche, flaques de jus, et la pie qui vole une pomme du panier
   stepCueil(dt);   // la cueillette, les pommes talées et la confiture
+  stepSceneFx(dt);   // le BOUM des tambours, les flammes en crépon et le noir du Dragon
+  stepSolo(dt);   // le solo dans la lumière, et la pluie de roses
   stepPiscFx(dt);   // les vagues du Requin Gonflable
   stepBrevet(dt);   // le brevet de natation, le sillage de bulles et la grande vague
   stepCuisFx(dt);   // les emporte-pièces en cloche, les nuages de farine et la pâte étalée
@@ -1030,6 +1042,7 @@ function phrase(win) {
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
   if (!ws.length) return 'Une page presque blanche.';
   if (ws.length === 1) return win ? cap(ws[0]) + ' tint bon, jusqu’au point final.' : 'Il ne restait que ' + ws[0] + '.';
+  if (win && G.chapter === 28) return pick(['Grâce à ' + ws[0] + ', le Dragon de carton salua le public, et sous le costume, quatre copains éclatèrent de rire.', cap(ws[0]) + ' et ' + ws[1] + ' dansèrent leur solo dans la lumière, et la salle applaudit jusqu’au dernier rappel.']);
   if (win && G.chapter === 27) return pick(['Grâce à ' + ws[0] + ', le Requin Gonflable se dégonfla tout doucement, et finit en bouée pour les petits.', cap(ws[0]) + ' et ' + ws[1] + ' nagèrent leurs longueurs sans toucher le fond, et toute la classe eut son brevet.']);
   if (win && G.chapter === 26) return pick(['Grâce à ' + ws[0] + ', le Grand Rouleau retourna dans le placard, tout fariné, et toute la classe goûta la tarte.', cap(ws[0]) + ' et ' + ws[1] + ' suivirent la recette à la lettre, et il y eut une part de tarte pour chacun.']);
   if (win && G.chapter === 25) return pick(['Grâce à ' + ws[0] + ', le Grand Pressoir rangea sa vis, et tout le verger goûta le jus de pomme.', cap(ws[0]) + ' et ' + ws[1] + ' rattrapèrent toutes les pommes, et il y eut de la confiture pour tout le monde.']);

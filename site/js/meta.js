@@ -5,7 +5,7 @@
 /* =====================================================================
    MÉTA : à mettre à jour à CHAQUE itération (lu par tools/record.mjs)
    ===================================================================== */
-const GAME_META = { iteration: 53, date: '2026-12-16', title: 'Le chat perché', chapter: 'XXVII', chapterName: 'La piscine' };
+const GAME_META = { iteration: 54, date: '2026-12-17', title: 'Le spectacle', chapter: 'XXVIII', chapterName: 'Le spectacle' };
 const JOURNAL = [
   { iteration: 1, date: '2026-10-09', title: 'Le premier brouillon',
     notes: [
@@ -430,6 +430,14 @@ const JOURNAL = [
       "Trois perchoirs sur le terrain : un tabouret, un banc et une pile de dictionnaires. Perchée, une souris est à l’abri… mais trois secondes seulement, et jamais deux fois de suite sur le même perchoir. Attends-la en bas !",
       "Toutes attrapées : une pelote de laine roule à travers la page, rebondit partout et déroule son fil rouge sur les ratures. Un cœur, un bon point, cinq lettrines d’or si tu es un chat très rapide, et ton meilleur temps est gardé dans ton cahier.",
       "Le devoir du jour a un nouveau coup de pouce, « Oreilles de chat », qui fait venir le chat perché dès 0:45, et ton voisin de table s’en mêle."
+    ] },
+  { iteration: 54, date: '2026-12-17', title: 'Le spectacle',
+    notes: [
+      "Toc, toc, toc ! Un vingt-deuxième cahier, rouge velours, arrive sur le bureau. Chapitre XXVIII : le spectacle de l’école. La page est une scène de théâtre : des planches cirées, deux grands rideaux rouges, une toile de fond peinte avec un château en carton et une lune au bout d’un bâton, la rampe et ses petites lampes, le trou du souffleur… et toute la salle qui te regarde.",
+      "Ton solo : les trois coups retentissent et la poursuite s’allume sur la scène. Entre dans la lumière, la musique part, et la lumière se promène sur les planches : reste dedans assez longtemps avant que le rideau ne tombe. Les ratures qui y entrent sont éblouies.",
+      "Bravo ! La salle applaudit (regarde les mains en bas) et lance une pluie de roses en papier qui retombent sur les ratures. Un cœur, des lettres d’or, un bon point et une étoile dorée collée dans le coin de l’écran. L’acte II va plus vite, l’acte III encore plus.",
+      "De nouvelles ratures : la marionnette, qui saute au bout de ses fils et retombe dans le rond rouge ; le chapeau de magicien, qui fait sortir des foulards de soie (abracadabra !) ; et le tambour, qui lève ses baguettes avant un grand BOUM.",
+      "À 3:00, le Dragon de carton entre en scène, avec quatre paires de baskets dessous. Il gratte le plancher puis fonce dans son couloir rouge, crache des flammes en papier crépon et crie « Noir ! » : toutes les lumières s’éteignent, et seuls ses yeux brillent dans le noir. Une petite valse à trois temps, comme une boîte à musique, accompagne la page."
     ] }
 ];
 window.GAME_META = GAME_META;
