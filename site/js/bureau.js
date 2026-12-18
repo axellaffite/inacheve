@@ -101,6 +101,7 @@ function bureauChapter() { const it = bureauItems()[G.bureauSel]; return !it ? 1
 function musicChapter() {
   if (G.state === 'title') return 1;
   const chz = chzMusic(); if (chz) return chz;   // les chaises musicales : leur air, puis le silence
+  const frt = frtMusic(); if (frt) return frt;   // le furet : la chanson de la ronde, puis le silence
   if (G.sceneNoir && G.sceneNoir.t < G.sceneNoir.dur && G.state === 'play' && enScene()) return 'stop';   // « Noir ! » : la valse se tait aussi
   if (G.state === 'bureau' || (G.state === 'bestiaire' && G.bestFrom === 'bureau')) return bureauChapter();
   return CH().paper === 'textes' && G.state !== 'title' ? textesMusic() : G.chapter || 1;   // au cahier de textes : la musique de la matière de l'heure

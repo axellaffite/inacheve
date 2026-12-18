@@ -5,7 +5,7 @@
 /* =====================================================================
    MÉTA : à mettre à jour à CHAQUE itération (lu par tools/record.mjs)
    ===================================================================== */
-const GAME_META = { iteration: 54, date: '2026-12-17', title: 'Le spectacle', chapter: 'XXVIII', chapterName: 'Le spectacle' };
+const GAME_META = { iteration: 55, date: '2026-12-18', title: 'Le furet du bois joli', chapter: 'XXVIII', chapterName: 'Le spectacle' };
 const JOURNAL = [
   { iteration: 1, date: '2026-10-09', title: 'Le premier brouillon',
     notes: [
@@ -438,6 +438,14 @@ const JOURNAL = [
       "Bravo ! La salle applaudit (regarde les mains en bas) et lance une pluie de roses en papier qui retombent sur les ratures. Un cœur, des lettres d’or, un bon point et une étoile dorée collée dans le coin de l’écran. L’acte II va plus vite, l’acte III encore plus.",
       "De nouvelles ratures : la marionnette, qui saute au bout de ses fils et retombe dans le rond rouge ; le chapeau de magicien, qui fait sortir des foulards de soie (abracadabra !) ; et le tambour, qui lève ses baguettes avant un grand BOUM.",
       "À 3:00, le Dragon de carton entre en scène, avec quatre paires de baskets dessous. Il gratte le plancher puis fonce dans son couloir rouge, crache des flammes en papier crépon et crie « Noir ! » : toutes les lumières s’éteignent, et seuls ses yeux brillent dans le noir. Une petite valse à trois temps, comme une boîte à musique, accompagne la page."
+    ] },
+  { iteration: 55, date: '2026-12-18', title: 'Le furet du bois joli',
+    notes: [
+      "Sur toutes les pages, vers 2:25, une boucle de laine rouge attend par terre, avec un anneau doré enfilé dessus : le furet. Va te mettre au milieu, et des ratures prennent la laine à deux mains pour faire la ronde autour de toi.",
+      "Tant que la chanson joue (« Il court, il court, le furet… »), la ronde tourne et l’anneau court de main en main. On le voit filer sur la laine, puis il disparaît dans des poings fermés… et ressort, ou repart en arrière. Attention aux fausses passes : certaines ratures agitent les poings pour rien !",
+      "La chanson s’arrête pour de vrai : « Où est le furet ? » Va toucher la rature qui le cache. Gagné, elle quitte la ronde ; raté, elle ouvre des mains vides. Trois manches, de plus en plus vite, et la ronde change de sens à chaque fois.",
+      "Deux furets trouvés : un cœur, un bon point, et un vrai petit furet s’échappe de l’anneau pour bondir de rature en rature et les chatouiller (guili-guili !). Les trois trouvés : cinq lettrines d’or en plus. Pendant la ronde, la laine te protège des ratures du dehors.",
+      "Le devoir du jour a un nouveau coup de pouce, « Furet du bois », qui fait venir le furet dès 0:50, et ton voisin de table te souffle des indices… pas toujours justes."
     ] }
 ];
 window.GAME_META = GAME_META;

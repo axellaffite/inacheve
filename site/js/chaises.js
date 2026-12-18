@@ -38,7 +38,7 @@ const chzFree = S => S.chairs.filter(c => !c.who);
 const chzPlaying = () => !!G.chz && G.chz.phase !== 'pose' && G.chz.phase !== 'fin';
 const chzSeated = () => !!G.chz && !!G.chz.pSeat && (G.chz.phase === 'stop' || G.chz.phase === 'assis');
 function chzOthers() {
-  return (G.colo && !G.colo.end) || (G.cerf && G.cerf.phase !== 'pose') || (G.scoub && G.scoub.phase === 'tresse') || (G.coc && G.coc.phase !== 'pose') || (G.cache && G.cache.phase !== 'fin') || (G.bil && G.bil.phase !== 'fin') || jacPlaying() || tacPlaying() || chpPlaying();
+  return (G.colo && !G.colo.end) || (G.cerf && G.cerf.phase !== 'pose') || (G.scoub && G.scoub.phase === 'tresse') || (G.coc && G.coc.phase !== 'pose') || (G.cache && G.cache.phase !== 'fin') || (G.bil && G.bil.phase !== 'fin') || jacPlaying() || tacPlaying() || chpPlaying() || frtPlaying();
 }
 const chzBusy = () => G.boss || chzOthers();
 // la musique de la page : l'air des chaises tant qu'on tourne, et le silence quand il s'arrête (lu par musicChapter)

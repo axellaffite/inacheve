@@ -179,14 +179,20 @@ async function load(seed) {
 // planches (les ratures qui y entrent sont éblouies). Bravo : la salle applaudit et lance une pluie de roses en papier sur les
 // ratures. Puis l'acte II, plus rapide, la marionnette, le tambour et le chapeau de magicien, et le Dragon de carton à 3:00
 // (la charge dans son couloir, les flammes en crépon, et « Noir ! » : seuls ses yeux brillent).
+// Montage (itération 55, « Le furet du bois joli ») : à la récré (chapitre X), une boucle de laine
+// rouge attend par terre avec un anneau doré enfilé dessus. Le pilote va au milieu ; six ratures prennent la laine à deux mains
+// et font la ronde autour de lui pendant que la chanson joue. L'anneau court de main en main, se cache dans des poings fermés,
+// ressort. La chanson s'arrête : « Où est le furet ? », il touche la bonne rature (« Le voilà ! »). À la deuxième manche, il se
+// trompe exprès (« Pas ici ! » : des mains vides), et retrouve le furet à la troisième. Gagné : un vrai petit furet s'échappe de
+// l'anneau et bondit de rature en rature pour les chatouiller. Puis le Grand Sifflet à 3:00.
 const STEPS = [
-  { act: () => { const c = window.__cap; c.voisin(0); c.debloque(28); c.bureau(28); }, cap: ['Un vingt-deuxième cahier arrive sur le bureau : le spectacle'], play: 3.4 },
-  { act: () => { const c = window.__cap; c.start(28); c.skip(4); c.sanscache(); c.sanscocotte(); c.sansbilles(); c.sanscoloriage(90); c.sansjacques(); c.sanstir(150); c.sanschaises(300); c.sanschat(300); c.solo(0, true); }, cap: ['Tout le monde en scène : on joue ce soir !', 'Toc, toc, toc ! La poursuite s’allume : ton solo commence'], play: 6, need: r => r.solo >= 0 || r.solos >= 1 },
-  { cap: ['Danse dans la lumière : elle éblouit les ratures', 'Bravo ! La salle lance des roses en papier… sur les ratures !'], play: 7, need: r => r.solos >= 1 },
-  { act: () => window.__cap.solo(1, true), cap: ['Acte II : la lumière se promène plus vite…', '… et encore une pluie de roses !'], play: 13, need: r => r.solos >= 2 },
-  { skip: 18, act: () => window.__cap.sanssolo(40), cap: ['La marionnette saute au bout de ses fils, le tambour fait BOUM !', 'Et le chapeau de magicien sort ses foulards : abracadabra !'], play: 8 }
+  { act: () => { const c = window.__cap; c.voisin(0); c.start(10); c.sanscache(); c.sanscocotte(); c.sansbilles(); c.sansjacques(); c.sanstir(300); c.sanschaises(300); c.sanschat(300); c.sansfuret(300); c.sanscoloriage(300); c.sansoie(300); c.skip(8); c.furet(300, [1]); }, cap: ['À la récré, par terre : une boucle de laine rouge et un anneau doré…', 'Va au milieu : les ratures prennent la laine, la ronde commence !'], play: 5, need: r => r.frt >= 1 },
+  { cap: ['« Il court, il court, le furet… » : suis l’anneau des yeux', 'Il file sur la laine, se cache dans un poing… et ressort !'], play: 6, need: r => r.frtRound >= 1 },
+  { cap: ['La chanson s’arrête pour de vrai : « Où est le furet ? »', 'Touche la rature qui le cache : « Le voilà ! »'], play: 7, need: r => r.frtFound >= 1 },
+  { cap: ['Deuxième manche, dans l’autre sens… et des fausses passes !', '« Pas ici ! » : des mains vides…', 'Dernière manche, encore plus vite !'], play: 19, need: r => r.frtMiss >= 1 },
+  { cap: ['Deux furets trouvés : un vrai petit furet s’échappe…', '… et chatouille toutes les ratures de la page : guili-guili !'], play: 7, need: r => r.frts >= 1 }
 ];
-const BOSS_AT = 180, BOSS_FILM = 22;   // le Dragon de carton arrive à 3:00 ; secondes de combat filmées au plus (la suite est sautée)
+const BOSS_AT = 180, BOSS_FILM = 20;   // le Grand Sifflet arrive à 3:00 ; secondes de combat filmées au plus (la suite est sautée)
 const argOf = (st, s) => st.arg ? st.arg(s) : undefined;
 // Joue tout le montage en accéléré (sans filmer) pour savoir comment se termine la partie avec la graine s
 async function simulate(s) {
@@ -199,14 +205,14 @@ async function simulate(s) {
   const r = await page.evaluate(() => { for (let i = 0; i < 320; i++) { window.__cap.skip(1); const r = window.__cap.state(); if (r.state === 'victory' || r.state === 'gameover') return r; } return window.__cap.state(); });
   return { ...r, ok };
 }
-// une bonne graine : deux solos applaudis à l'écran, puis le Dragon de carton tombe avant la fin du tournage
-const good = r => r.ok && r.state === 'victory' && r.chapter === 28 && r.t <= BOSS_AT + 85;
+// une bonne graine : la partie de furet gagnée à l'écran, puis le Grand Sifflet tombe avant la fin du tournage
+const good = r => r.ok && r.state === 'victory' && r.chapter === 10 && r.t <= BOSS_AT + 85;
 let SEED = SEED_ARG ? parseInt(SEED_ARG, 10) : null;
 if (SEED === null && !SMOKE) {
   let best = null;
   for (const s of [42, 7, 5, 99, 3, 11, 23, 64, 1, 8, 13, 21]) {
     const r = await simulate(s);
-    console.log(`graine ${s} : ${r.state} à ${r.t.toFixed(0)} s (chapitre ${r.chapter}, niveau ${r.level}, ${r.hp} cœur(s), ${r.solos} solo(s) applaudi(s), ${r.rosesKills} rature(s) sous les roses, ${r.soloKills} éblouie(s), ok ${r.ok})`);
+    console.log(`graine ${s} : ${r.state} à ${r.t.toFixed(0)} s (chapitre ${r.chapter}, niveau ${r.level}, ${r.hp} cœur(s), ${r.frts} furet(s) gagné(s), ${r.frtTotal} furet(s) trouvé(s), ${r.frtKills} rature(s) biffée(s), ok ${r.ok})`);
     const score = x => (good(x) ? 1e6 : 0) + (x.ok ? 1e5 : 0) + (x.state === 'victory' ? 5e4 - x.t : x.t);
     if (!best || score(r) > score(best.r)) best = { s, r };
     if (good(r)) break;
@@ -251,6 +257,10 @@ if (SMOKE) {
     window.__cap.start(5); window.__cap.skip(4); window.__cap.chatperche(250); window.__cap.skip(6); window.__cap.patron(); for (let i = 0; i < 6; i++) { window.__cap.skip(1); window.__cap.frames(1); }
     window.__cap.voisin(0); window.__cap.devoir({ chapter: 23, consigne: 'sansPate', pouce: 'perche', seed: 23 }); for (let i = 0; i < 90; i++) { window.__cap.skip(1); if (i % 10 === 0) window.__cap.frames(1); }
     window.__cap.devoir({ chapter: 2, consigne: 'miroir', pouce: 'perche', seed: 2 }); for (let i = 0; i < 90; i++) { window.__cap.skip(1); if (i % 10 === 0) window.__cap.frames(1); }
+    for (let chapter = 1; chapter <= 28; chapter++) { window.__cap.voisin(chapter % 4 === 1 ? 1 : 0); window.__cap.start(chapter); window.__cap.skip(4); if (chapter === 16) window.__cap.veillee(); window.__cap.sanscache(); window.__cap.sansbilles(); window.__cap.sansjacques(); window.__cap.sanstir(); window.__cap.sanschaises(); window.__cap.sanschat(); window.__cap.sanscoloriage(90); window.__cap.furet(240 + chapter * 5, chapter % 3 === 0 ? [0, 1] : null); for (let i = 0; i < 44; i++) { window.__cap.skip(1); if (i % 8 === 0) window.__cap.frames(1); } }
+    window.__cap.start(6); window.__cap.skip(4); window.__cap.furet(250); window.__cap.skip(9); window.__cap.patron(); for (let i = 0; i < 6; i++) { window.__cap.skip(1); window.__cap.frames(1); }
+    window.__cap.voisin(0); window.__cap.devoir({ chapter: 20, consigne: 'sansPate', pouce: 'furet', seed: 20 }); for (let i = 0; i < 100; i++) { window.__cap.skip(1); if (i % 10 === 0) window.__cap.frames(1); }
+    window.__cap.devoir({ chapter: 4, consigne: 'miroir', pouce: 'furet', seed: 4 }); for (let i = 0; i < 100; i++) { window.__cap.skip(1); if (i % 10 === 0) window.__cap.frames(1); }
     window.__cap.start(3); window.__cap.skip(4); window.__cap.chaises(250); window.__cap.skip(9); window.__cap.patron(); for (let i = 0; i < 6; i++) { window.__cap.skip(1); window.__cap.frames(1); }
     window.__cap.voisin(0); window.__cap.devoir({ chapter: 21, consigne: 'sansPate', pouce: 'chaises', seed: 21 }); for (let i = 0; i < 90; i++) { window.__cap.skip(1); if (i % 10 === 0) window.__cap.frames(1); }
     window.__cap.devoir({ chapter: 16, consigne: 'miroir', pouce: 'chaises', seed: 16 }); for (let i = 0; i < 90; i++) { window.__cap.skip(1); if (i % 10 === 0) window.__cap.frames(1); }
@@ -316,8 +326,8 @@ while (st.state !== 'gameover' && st.state !== 'victory' && st.t < BOSS_AT - 4) 
   st = await state();
 }
 if (st.state !== 'gameover' && st.state !== 'victory') {
-  await cap('… 3:00 : le Dragon de carton entre en scène !', 2.6);
-  await cap('Il fonce dans son couloir, crache du crépon… et éteint la lumière : « Noir ! »', 5);
+  await cap('… 3:00 : le Grand Sifflet siffle la fin de la récré !', 2.6);
+  await cap('Ondes, balle au prisonnier… et « un, deux, trois… soleil ! »', 5);
   for (let i = 0; i < BOSS_FILM && st.state !== 'victory' && st.state !== 'gameover'; i++) { await grab(1); st = await state(); }
   if (st.state !== 'victory' && st.state !== 'gameover') {   // la fin du combat est sautée, pour que la vidéo reste courte
     await page.evaluate(() => { for (let i = 0; i < 300; i++) { const s = window.__cap.state(); if (s.state === 'victory' || s.state === 'gameover') break; window.__cap.skip(0.5); } });
@@ -325,7 +335,7 @@ if (st.state !== 'gameover' && st.state !== 'victory') {
     if (st.state === 'victory') await cap('Quelques pages plus tard…', 3);
   }
 }
-// l'écran de fin compte les solos applaudis
+// l'écran de fin compte les furets trouvés
 if (st.state === 'victory' || st.state === 'gameover') await grab(6.5);
 else await grab(1);
 // retour à l'écran titre

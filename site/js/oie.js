@@ -43,7 +43,7 @@ function stepOie(dt) {
   stepOieVols(dt);
   const K = G.oie;
   if (!K) {
-    if (G.t >= G.nextOie) { if (G.boss || (G.colo && !G.colo.end)) G.nextOie = G.t + 6; else startOie(); }
+    if (G.t >= G.nextOie) { if (G.boss || (G.colo && !G.colo.end) || frtPlaying()) G.nextOie = G.t + 6; else startOie(); }
     return;
   }
   if (K.end) { K.endT += dt; if (K.endT >= OIE.endDur) G.oie = null; return; }

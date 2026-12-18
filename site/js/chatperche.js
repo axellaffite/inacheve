@@ -33,7 +33,7 @@ VOISIN_SAYS.chp = ['Miaou ! Attrape-les !', 'Chat perché ! Elle a le droit…',
 const chpPlaying = () => !!G.chp && G.chp.phase !== 'pose' && G.chp.phase !== 'fin';
 const chpCat = () => !!G.chp && (G.chp.phase === 'appel' || G.chp.phase === 'chasse');   // la goutte porte les oreilles de chat
 function chpOthers() {
-  return (G.colo && !G.colo.end) || (G.cerf && G.cerf.phase !== 'pose') || (G.scoub && G.scoub.phase === 'tresse') || (G.coc && G.coc.phase !== 'pose') || (G.cache && G.cache.phase !== 'fin') || (G.bil && G.bil.phase !== 'fin') || jacPlaying() || tacPlaying() || chzPlaying();
+  return (G.colo && !G.colo.end) || (G.cerf && G.cerf.phase !== 'pose') || (G.scoub && G.scoub.phase === 'tresse') || (G.coc && G.coc.phase !== 'pose') || (G.cache && G.cache.phase !== 'fin') || (G.bil && G.bil.phase !== 'fin') || jacPlaying() || tacPlaying() || chzPlaying() || frtPlaying();
 }
 const chpBusy = () => G.boss || chpOthers();
 // les souris ne mordent pas, rien ne leur fait mal (sauf le chat), et la plume ne les vise pas
@@ -336,7 +336,7 @@ function chpBot() {
   const p = G.p, m = chpPrey(S); if (!m) return null;
   const e = m.e, d = Math.hypot(e.x - p.x, e.y - p.y);
   if (d > 460) return null;
-  for (const o of G.enemies) if (!o.dead && !o.ghost && !(chzSafe(o) || chpSafe(o)) && Math.hypot(o.x - p.x, o.y - p.y) - o.r < 46) return null;
+  for (const o of G.enemies) if (!o.dead && !o.ghost && !(chzSafe(o) || chpSafe(o) || frtSafe(o)) && Math.hypot(o.x - p.x, o.y - p.y) - o.r < 46) return null;
   for (const b of G.ebul) if ((b.x - p.x) ** 2 + (b.y - p.y) ** 2 < 70 * 70) return null;
   const tx = e.x + m.vx * 0.22 - p.x, ty = e.y + m.vy * 0.22 - p.y, l = Math.hypot(tx, ty) || 1;
   return { x: tx / l, y: ty / l, dash: d < 175 && d > 40 && p.dashCd <= 0 };

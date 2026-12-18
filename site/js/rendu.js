@@ -284,6 +284,7 @@ function drawWorld() {
   drawBilRond();   // la partie de billes : le rond à la craie, les billes et le calot, la pluie de billes
   drawChzGround();   // les chaises musicales : le tourne-disque, ses chaises et son bras
   drawChpGround();   // le chat perché : les empreintes, le terrain à la craie, les perchoirs et le fil de la pelote
+  drawFrtGround();   // le furet : le rond de la ronde et la boucle de laine rouge
   drawTacGround();   // le tir à la corde : les traits de craie, la corde et son ruban rouge
   // cercles de flammes (POINT DE FEU)
   if (G.fires) for (const f of G.fires) {
@@ -438,6 +439,7 @@ function drawWorld() {
   drawJac();   // « Jacques a dit » : le pantin de papier, sa bulle et la flèche de l'ordre
   drawChz();   // les chaises musicales : les chapeaux de fête, les notes, le « STOP ! » et le disque-frisbee
   drawChp();   // le chat perché : les oreilles, les perchées qui comptent, la pelote de laine
+  drawFrt();   // le furet : les poings de la ronde, l'anneau qui court, les paroles et le petit furet
   drawTac();   // le tir à la corde : le rond du « hisse », la jauge du ruban, les étoiles des ratures tombées
   for (const pt of G.points) {
     if (pt.done) { const k = (pt.t - pt.fall) / 0.6; ctx.strokeStyle = 'rgba(18,39,95,' + (1 - k) + ')'; ctx.lineWidth = 6 * (1 - k) + 1; ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r * ease(k), 0, TAU); ctx.stroke(); continue; }
@@ -704,6 +706,7 @@ function endTally() {
   if (G.tacs) parts.push(['tirs à la corde gagnés', G.tacs]);
   if (G.chzs) parts.push(['chaises musicales gagnées', G.chzs]);
   if (G.chps) parts.push(['chats perchés gagnés', G.chps]);
+  if (G.frts) parts.push(['parties de furet gagnées', G.frts]);
   if (parts.length > 4) parts.splice(1, parts.length - 4);   // la copie ne déborde plus : les dictées et les trois derniers exploits
   return parts.length > 1 ? [parts.map(q => q[0]).join(' · '), parts.map(q => q[1]).join(' · ')] : ['dictées réussies', G.dictees];
 }
@@ -785,6 +788,7 @@ function render() {
     drawTacArrow();
     drawChzArrow();
     drawChpArrow();
+    drawFrtArrow();
     drawHaArrow();
     drawRgArrow();
     drawDactyArrow();
