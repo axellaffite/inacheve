@@ -272,7 +272,8 @@ window.__cap = {
     solo: G.solo ? (G.solo.end ? 9 : G.solo.phase === 'attente' ? 0 : 1) : -1, soloProg: G.solo ? G.solo.prog : 0, solos: G.solos || 0, soloKills: G.soloKills || 0, rosesKills: G.rosesKills || 0,
     frt: G.frt ? FRT_PHASES.indexOf(G.frt.phase) : -1, frtRound: G.frt ? G.frt.round : 0, frtFound: G.frt ? G.frt.found : 0, frtMiss: G.frt ? G.frt.miss : 0, frtTeam: G.frt ? G.frt.team.length : 0,
     frts: G.frts || 0, frtKills: G.frtKills || 0, frtTotal: G.frtFound || 0, furetRun: G.frtRun ? 1 : 0,
-    noir: !!G.sceneNoir, scAppels: G.scAppels || 0, scFoulards: G.scFoulards || 0 }; },
+    noir: !!G.sceneNoir, scAppels: G.scAppels || 0, scFoulards: G.scFoulards || 0,
+    slalom: G.slalom ? (G.slalom.end ? 9 : G.slalom.phase === 'attente' ? 0 : 1) : -1, slalomNext: G.slalom ? G.slalom.next : 0, slaloms: G.slaloms || 0, portes: G.portes || 0, honneur: G.honneur > 0 ? 1 : 0, honneurKills: G.honneurKills || 0, paletsTires: G.paletsTires || 0, patAppels: G.patAppels || 0, glaceNeuve: G.patGlace ? G.patGlace.length : 0 }; },
   bestiaire(page) { openBestiaire(page); },
   // les bons points : en donner sans toast (préparer le montage), puis ouvrir la page des images
   bonspoints(n) { G.bonsPoints = Math.max(0, n); },
@@ -347,6 +348,13 @@ window.__cap = {
     G.solos = Math.max(G.solos || 0, n | 0); G.solo = null; startSolo(); const S = G.solo, p = G.p;
     if (pres) { S.x = clamp(p.x + (p.x < WORLD.w / 2 ? 200 : -200), SCN.x0 + 160, SCN.x1 - 160); S.y = clamp(p.y, SCN.y0 + 140, SCN.y1 - 120); S.tx = S.x; S.ty = S.y; }
   },
+  // montage : à la patinoire, un slalom tout de suite (n : slaloms déjà réussis, qui fixe la manche et le nombre de portes)
+  slalom(n) {
+    if ((G.state !== 'play' && G.state !== 'levelup') || !enPatinoire()) return;
+    G.slaloms = Math.max(G.slaloms || 0, n | 0); G.slalom = null; startSlalom();
+  },
+  // montage : le slalom suivant ne commence pas tout seul pendant la séquence filmée
+  sansslalom(s) { if (!G.slalom) G.nextSlalom = G.t + (s || 999); },
   // montage : le solo suivant ne commence pas tout seul pendant la séquence filmée
   sanssolo(s) { if (!G.solo) G.nextSolo = G.t + (s || 999); },
   // montage : le brevet suivant ne commence pas tout seul pendant la séquence filmée

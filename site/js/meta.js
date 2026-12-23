@@ -5,7 +5,7 @@
 /* =====================================================================
    MÉTA : à mettre à jour à CHAQUE itération (lu par tools/record.mjs)
    ===================================================================== */
-const GAME_META = { iteration: 55, date: '2026-12-18', title: 'Le furet du bois joli', chapter: 'XXVIII', chapterName: 'Le spectacle' };
+const GAME_META = { iteration: 56, date: '2026-12-23', title: 'La patinoire', chapter: 'XXIX', chapterName: 'La patinoire' };
 const JOURNAL = [
   { iteration: 1, date: '2026-10-09', title: 'Le premier brouillon',
     notes: [
@@ -446,6 +446,14 @@ const JOURNAL = [
       "La chanson s’arrête pour de vrai : « Où est le furet ? » Va toucher la rature qui le cache. Gagné, elle quitte la ronde ; raté, elle ouvre des mains vides. Trois manches, de plus en plus vite, et la ronde change de sens à chaque fois.",
       "Deux furets trouvés : un cœur, un bon point, et un vrai petit furet s’échappe de l’anneau pour bondir de rature en rature et les chatouiller (guili-guili !). Les trois trouvés : cinq lettrines d’or en plus. Pendant la ronde, la laine te protège des ratures du dehors.",
       "Le devoir du jour a un nouveau coup de pouce, « Furet du bois », qui fait venir le furet dès 0:50, et ton voisin de table te souffle des indices… pas toujours justes."
+    ] },
+  { iteration: 56, date: '2026-12-23', title: 'La patinoire', notes: [
+      "Lacets serrés, gants aux mains : un vingt-troisième cahier, bleu glacier, arrive sur le bureau. Chapitre XXIX : la sortie à la patinoire. La page est une grande piste de glace, avec ses lignes rouges et bleues, ses ronds, ses petites cages, la balustrade et sa main courante jaune. Tout autour : le comptoir de location des patins, la buvette du chocolat chaud et la table des juges.",
+      "Sur la glace, ça glisse pour de vrai : prends ton élan, et anticipe tes virages. Tes patins laissent deux fines rayures derrière toi. Sur le tapis, autour de la piste, tu accroches de nouveau.",
+      "Le slalom : la monitrice siffle, et des portes à deux fanions se posent sur la glace, en zigzag. Passe entre les fanions de chaque porte, dans l’ordre, du départ à l’arrivée, avant la fin du chrono. Trois manches, de plus en plus de portes.",
+      "Arrivée ! Les trois juges lèvent leurs cartons : « 6,0 ! ». Un cœur, un bon point, et c’est le tour d’honneur : pendant sept secondes, tes lames tracent un sillage doré qui brûle toutes les ratures qui le traversent.",
+      "De nouvelles ratures : le pingouin d’apprentissage, qui se couche sur le ventre et file tout droit ; la crosse de hockey, qui tire des palets qui rebondissent sur la balustrade ; la patineuse, qui pirouette en lançant des glaçons en spirale.",
+      "À 3:00, la Surfaceuse entre sur la glace, son gyrophare allumé. Elle fonce dans son couloir en lissant la piste (derrière elle, la glace neuve glisse encore plus), souffle la neige de sa cuve et klaxonne : passe les ondes d’un pâté ! Un petit air de patinoire, avec ses grelots, accompagne la page."
     ] }
 ];
 window.GAME_META = GAME_META;
