@@ -30,7 +30,8 @@ const COUPS_DE_POUCE = {
   hisse: { label: 'Gros bras', desc: 'le tir à la corde arrive dès 0:35, et revient deux fois plus vite' },
   chaises: { label: 'Tourne-disque', desc: 'les chaises musicales arrivent dès 0:40, et reviennent deux fois plus vite' },
   perche: { label: 'Oreilles de chat', desc: 'le chat perché arrive dès 0:45, et revient deux fois plus vite' },
-  furet: { label: 'Furet du bois', desc: 'le furet arrive dès 0:50, et revient deux fois plus vite' }
+  furet: { label: 'Furet du bois', desc: 'le furet arrive dès 0:50, et revient deux fois plus vite' },
+  chifoumi: { label: 'Main leste', desc: 'le chifoumi arrive dès 0:55, et revient deux fois plus vite' }
 };
 const DEVOIR = { bossT: 120, wind: 95, windTurn: 16, fogIn: 200, fogOut: 420, key: 'inacheve.devoir' };
 
@@ -107,7 +108,7 @@ function stepDevoir(dt) {
 
 /* ---------- la note ---------- */
 // les petits exploits de la page : lignes, refrains, figures, trésors, lettrines, ex-libris, morpions gagnés, labyrinthes, calculs, marelles, poèmes, devoirs cochés, mots signés, contrôles réussis, chamboule-tout gagnés, coloriages, parties de l’oie, cerfs-volants, scoubidous
-function devoirExploits() { return (G.slaloms || 0) + (G.solos || 0) + (G.brevets || 0) + (G.tartes || 0) + (G.cueillettes || 0) + (G.jardins || 0) + (G.troupeaux || 0) + (G.plateaux || 0) + (G.cocottes || 0) + (G.caches || 0) + (G.bilParties || 0) + (G.jacs || 0) + (G.tacs || 0) + (G.chzs || 0) + (G.chps || 0) + (G.frts || 0) + (G.dactys || 0) + (G.contes || 0) + (G.haricots || 0) + (G.lignes || 0) + (G.refrains || 0) + (G.figures || 0) + (G.tresors || 0) + (G.enlus || 0) + (G.sceaux || 0) + (G.morpions || 0) + (G.labys || 0) + (G.calculs || 0) + (G.marelles || 0) + (G.poemes || 0) + (G.agendas || 0) + (G.signatures || 0) + (G.controles || 0) + (G.chamboules || 0) + (G.coloriages || 0) + (G.bocaux || 0) + (G.oies || 0) + (G.rondes || 0) + (G.bonshommes || 0) + (G.cerfs || 0) + (G.scoubs || 0); }
+function devoirExploits() { return (G.slaloms || 0) + (G.solos || 0) + (G.brevets || 0) + (G.tartes || 0) + (G.cueillettes || 0) + (G.jardins || 0) + (G.troupeaux || 0) + (G.plateaux || 0) + (G.cocottes || 0) + (G.caches || 0) + (G.bilParties || 0) + (G.jacs || 0) + (G.tacs || 0) + (G.chzs || 0) + (G.chps || 0) + (G.frts || 0) + (G.chfs || 0) + (G.dactys || 0) + (G.contes || 0) + (G.haricots || 0) + (G.lignes || 0) + (G.refrains || 0) + (G.figures || 0) + (G.tresors || 0) + (G.enlus || 0) + (G.sceaux || 0) + (G.morpions || 0) + (G.labys || 0) + (G.calculs || 0) + (G.marelles || 0) + (G.poemes || 0) + (G.agendas || 0) + (G.signatures || 0) + (G.controles || 0) + (G.chamboules || 0) + (G.coloriages || 0) + (G.bocaux || 0) + (G.oies || 0) + (G.rondes || 0) + (G.bonshommes || 0) + (G.cerfs || 0) + (G.scoubs || 0); }
 function gradeDevoir(win) {
   const d = G.devoir, ex = devoirExploits();
   // gagné : au moins la moyenne (11), puis dictées, exploits, cœurs restants et difficulté de la consigne ; perdu : jamais la moyenne

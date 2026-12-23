@@ -5,7 +5,7 @@
 /* =====================================================================
    MÉTA : à mettre à jour à CHAQUE itération (lu par tools/record.mjs)
    ===================================================================== */
-const GAME_META = { iteration: 56, date: '2026-12-23', title: 'La patinoire', chapter: 'XXIX', chapterName: 'La patinoire' };
+const GAME_META = { iteration: 57, date: '2026-12-23', title: 'Pierre, feuille, ciseaux', chapter: 'XXIX', chapterName: 'La patinoire' };
 const JOURNAL = [
   { iteration: 1, date: '2026-10-09', title: 'Le premier brouillon',
     notes: [
@@ -454,6 +454,15 @@ const JOURNAL = [
       "Arrivée ! Les trois juges lèvent leurs cartons : « 6,0 ! ». Un cœur, un bon point, et c’est le tour d’honneur : pendant sept secondes, tes lames tracent un sillage doré qui brûle toutes les ratures qui le traversent.",
       "De nouvelles ratures : le pingouin d’apprentissage, qui se couche sur le ventre et file tout droit ; la crosse de hockey, qui tire des palets qui rebondissent sur la balustrade ; la patineuse, qui pirouette en lançant des glaçons en spirale.",
       "À 3:00, la Surfaceuse entre sur la glace, son gyrophare allumé. Elle fonce dans son couloir en lissant la piste (derrière elle, la glace neuve glisse encore plus), souffle la neige de sa cuve et klaxonne : passe les ondes d’un pâté ! Un petit air de patinoire, avec ses grelots, accompagne la page."
+    ] },
+  { iteration: 57, date: '2026-12-23', title: 'Pierre, feuille, ciseaux',
+    notes: [
+      "Sur toutes les pages, vers 2:35, un terrain se dessine à la craie par terre, avec trois cases : une pierre, une feuille, des ciseaux. Entre sur le terrain, et une rature vient te défier.",
+      "« Chi… fou… mi ! » Au « mi ! », la case où tu te tiens, c’est ton coup. La pierre casse les ciseaux, la feuille enveloppe la pierre, les ciseaux coupent la feuille. Égalité ? On rejoue.",
+      "Le secret : pendant le compte, la rature hésite, et sa main s’ouvre une fraction de seconde sur le coup qu’elle va jouer. Ouvre l’œil, et cours sur la case qui le bat ! À chaque point, on compte un peu plus vite.",
+      "Chaque rature a sa manie, écrite sous elle : la têtue rejoue souvent le même coup, la copieuse imite le tien, la maligne joue ce qui bat ton dernier coup, la rêveuse joue au petit bonheur.",
+      "Trois points gagnent la partie : un cœur, un bon point, et ton dernier coup prend vie pour filer à travers la page. La pierre roule et cogne fort, la feuille enveloppe les ratures, les ciseaux vont plus loin : clac, clac ! Trois à zéro : cinq lettrines d’or en plus.",
+      "Le devoir du jour a un nouveau coup de pouce, « Main leste », qui fait venir le chifoumi dès 0:55."
     ] }
 ];
 window.GAME_META = GAME_META;

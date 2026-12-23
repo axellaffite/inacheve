@@ -190,15 +190,20 @@ async function load(seed) {
 // du départ à l'arrivée ; les juges lèvent leurs cartons « 6,0 » et le tour d'honneur trace un sillage doré qui brûle les
 // ratures. Puis la manche II, six portes, le pingouin qui file sur le ventre, la crosse et ses palets, la patineuse et ses
 // glaçons, et la Surfaceuse à 3:00 (le couloir lissé, la neige soufflée, et les ondes du klaxon).
+// Montage (itération 57, « Pierre, feuille, ciseaux ») : à la récré (chapitre X), un terrain de craie se dessine par terre,
+// avec trois cases : une pierre, une feuille, des ciseaux. Le pilote y entre ; une rature vient le défier (la têtue). « Chi…
+// fou… mi ! » : pendant le compte, sa main hésite et s'ouvre un instant sur son coup ; il va sur la case qui le bat. Il rate exprès
+// le deuxième coup, puis gagne trois points à un : son dernier coup prend vie et file de rature en rature. Une revanche contre la
+// maligne, puis le Grand Sifflet à 3:00.
 const STEPS = [
-  { act: () => { const c = window.__cap; c.voisin(0); c.debloque(29); c.bureau(29); }, cap: ['Un vingt-troisième cahier arrive sur le bureau : la patinoire'], play: 3.4 },
-  { act: () => { const c = window.__cap; c.start(29); c.skip(4); c.sanscache(); c.sanscocotte(); c.sansbilles(); c.sanscoloriage(90); c.sansjacques(); c.sanstir(150); c.sanschaises(300); c.sanschat(300); c.sansfuret(300); c.slalom(0); }, cap: ['Tout le monde sur la glace : ça glisse !', 'Coup de sifflet : un slalom ! Passe entre les fanions de chaque porte'], play: 6, need: r => r.slalom >= 1 || r.slaloms >= 1 },
-  { cap: ['Sur la glace, on glisse : prends tes virages de loin…', 'Arrivée ! Les juges lèvent leurs cartons : six, zéro !'], play: 8, need: r => r.slaloms >= 1 },
-  { cap: ['Tour d’honneur : un sillage doré qui brûle les ratures !'], play: 5 },
-  { act: () => window.__cap.slalom(1), cap: ['Manche II : six portes, et le chrono file plus vite…', '… et encore six, zéro !'], play: 12, need: r => r.slaloms >= 2 },
-  { skip: 18, act: () => window.__cap.sansslalom(40), cap: ['Le pingouin file sur le ventre, la crosse tire des palets qui rebondissent', 'Et la patineuse pirouette en lançant des glaçons !'], play: 8 }
+  { act: () => { const c = window.__cap; c.voisin(0); c.start(10); c.sanscache(); c.sanscocotte(); c.sansbilles(); c.sansjacques(); c.sanstir(300); c.sanschaises(300); c.sanschat(300); c.sansfuret(300); c.sanscoloriage(300); c.sansoie(300); c.sanschifoumi(300); c.skip(8); c.chifoumi(300, [1], 'tetue'); }, cap: ['À la récré, trois cases à la craie : pierre, feuille, ciseaux…', 'On entre sur le terrain : une rature vient te défier !'], play: 3.2, need: r => r.chf >= 1 },
+  { cap: ['« Chi… fou… mi ! » Regarde bien sa main : elle hésite…', '… et s’ouvre un instant sur le coup qu’elle va jouer !'], play: 3.4, need: r => r.chfMine >= 1 },
+  { cap: ['Raté, cette fois : elle prend le point…'], play: 2.8, need: r => r.chfHers >= 1 },
+  { cap: ['Elle, c’est la têtue : elle rejoue souvent le même coup', 'Plus vite à chaque point… trois points, gagné !'], play: 6.4, need: r => r.chfs >= 1 },
+  { cap: ['Ton dernier coup prend vie et file à travers la page !'], play: 5 },
+  { skip: 6, act: () => window.__cap.chifoumi(300, [0], 'maligne'), cap: ['Une revanche ? Cette fois, c’est la maligne…', '… elle joue ce qui bat ton dernier coup !'], play: 10, need: r => r.chfThrows >= 2 || r.chfs >= 2 }
 ];
-const BOSS_AT = 180, BOSS_FILM = 22;   // la Surfaceuse arrive à 3:00 ; secondes de combat filmées au plus (la suite est sautée)
+const BOSS_AT = 180, BOSS_FILM = 20;   // le Grand Sifflet arrive à 3:00 ; secondes de combat filmées au plus (la suite est sautée)
 const argOf = (st, s) => st.arg ? st.arg(s) : undefined;
 // Joue tout le montage en accéléré (sans filmer) pour savoir comment se termine la partie avec la graine s
 async function simulate(s) {
@@ -211,14 +216,14 @@ async function simulate(s) {
   const r = await page.evaluate(() => { for (let i = 0; i < 320; i++) { window.__cap.skip(1); const r = window.__cap.state(); if (r.state === 'victory' || r.state === 'gameover') return r; } return window.__cap.state(); });
   return { ...r, ok };
 }
-// une bonne graine : deux slaloms réussis à l'écran, puis la Surfaceuse tombe avant la fin du tournage
-const good = r => r.ok && r.state === 'victory' && r.chapter === 29 && r.t <= BOSS_AT + 85;
+// une bonne graine : la première partie de chifoumi gagnée à l'écran, puis le Grand Sifflet tombe avant la fin du tournage
+const good = r => r.ok && r.state === 'victory' && r.chapter === 10 && r.t <= BOSS_AT + 85;
 let SEED = SEED_ARG ? parseInt(SEED_ARG, 10) : null;
 if (SEED === null && !SMOKE) {
   let best = null;
   for (const s of [42, 7, 5, 99, 3, 11, 23, 64, 1, 8, 13, 21]) {
     const r = await simulate(s);
-    console.log(`graine ${s} : ${r.state} à ${r.t.toFixed(0)} s (chapitre ${r.chapter}, niveau ${r.level}, ${r.hp} cœur(s), ${r.slaloms} slalom(s), ${r.portes} porte(s), ${r.honneurKills} rature(s) brûlée(s) au tour d’honneur, ok ${r.ok})`);
+    console.log(`graine ${s} : ${r.state} à ${r.t.toFixed(0)} s (chapitre ${r.chapter}, niveau ${r.level}, ${r.hp} cœur(s), ${r.chfs} chifoumi(s) gagné(s), ${r.chfPoints} point(s), ${r.chfKills} rature(s) biffée(s), ok ${r.ok})`);
     const score = x => (good(x) ? 1e6 : 0) + (x.ok ? 1e5 : 0) + (x.state === 'victory' ? 5e4 - x.t : x.t);
     if (!best || score(r) > score(best.r)) best = { s, r };
     if (good(r)) break;
@@ -268,6 +273,10 @@ if (SMOKE) {
     window.__cap.start(6); window.__cap.skip(4); window.__cap.furet(250); window.__cap.skip(9); window.__cap.patron(); for (let i = 0; i < 6; i++) { window.__cap.skip(1); window.__cap.frames(1); }
     window.__cap.voisin(0); window.__cap.devoir({ chapter: 20, consigne: 'sansPate', pouce: 'furet', seed: 20 }); for (let i = 0; i < 100; i++) { window.__cap.skip(1); if (i % 10 === 0) window.__cap.frames(1); }
     window.__cap.devoir({ chapter: 4, consigne: 'miroir', pouce: 'furet', seed: 4 }); for (let i = 0; i < 100; i++) { window.__cap.skip(1); if (i % 10 === 0) window.__cap.frames(1); }
+    for (let chapter = 1; chapter <= 29; chapter++) { window.__cap.voisin(chapter % 4 === 2 ? 1 : 0); window.__cap.start(chapter); window.__cap.skip(4); if (chapter === 16) window.__cap.veillee(); window.__cap.sanscache(); window.__cap.sansbilles(); window.__cap.sansjacques(); window.__cap.sanstir(); window.__cap.sanschaises(); window.__cap.sanschat(); window.__cap.sansfuret(); window.__cap.sanscoloriage(90); window.__cap.chifoumi(240 + chapter * 5, chapter % 3 === 0 ? [0, 1, 2] : null, ['tetue', 'copieuse', 'maligne', 'reveuse'][chapter % 4]); for (let i = 0; i < 26; i++) { window.__cap.skip(1); if (i % 6 === 0) window.__cap.frames(1); } }
+    window.__cap.start(7); window.__cap.skip(4); window.__cap.chifoumi(250); window.__cap.skip(6); window.__cap.patron(); for (let i = 0; i < 6; i++) { window.__cap.skip(1); window.__cap.frames(1); }
+    window.__cap.voisin(0); window.__cap.devoir({ chapter: 22, consigne: 'sansPate', pouce: 'chifoumi', seed: 22 }); for (let i = 0; i < 100; i++) { window.__cap.skip(1); if (i % 10 === 0) window.__cap.frames(1); }
+    window.__cap.devoir({ chapter: 3, consigne: 'miroir', pouce: 'chifoumi', seed: 3 }); for (let i = 0; i < 100; i++) { window.__cap.skip(1); if (i % 10 === 0) window.__cap.frames(1); }
     window.__cap.start(3); window.__cap.skip(4); window.__cap.chaises(250); window.__cap.skip(9); window.__cap.patron(); for (let i = 0; i < 6; i++) { window.__cap.skip(1); window.__cap.frames(1); }
     window.__cap.voisin(0); window.__cap.devoir({ chapter: 21, consigne: 'sansPate', pouce: 'chaises', seed: 21 }); for (let i = 0; i < 90; i++) { window.__cap.skip(1); if (i % 10 === 0) window.__cap.frames(1); }
     window.__cap.devoir({ chapter: 16, consigne: 'miroir', pouce: 'chaises', seed: 16 }); for (let i = 0; i < 90; i++) { window.__cap.skip(1); if (i % 10 === 0) window.__cap.frames(1); }
@@ -333,8 +342,8 @@ while (st.state !== 'gameover' && st.state !== 'victory' && st.t < BOSS_AT - 4) 
   st = await state();
 }
 if (st.state !== 'gameover' && st.state !== 'victory') {
-  await cap('… 3:00 : la Surfaceuse entre sur la glace !', 2.6);
-  await cap('Elle lisse la glace en fonçant, souffle sa neige… et klaxonne : pouet pouet !', 5);
+  await cap('… 3:00 : le Grand Sifflet siffle la fin de la récré !', 2.6);
+  await cap('Ondes, balle au prisonnier… et « un, deux, trois… soleil ! »', 5);
   for (let i = 0; i < BOSS_FILM && st.state !== 'victory' && st.state !== 'gameover'; i++) { await grab(1); st = await state(); }
   if (st.state !== 'victory' && st.state !== 'gameover') {   // la fin du combat est sautée, pour que la vidéo reste courte
     await page.evaluate(() => { for (let i = 0; i < 300; i++) { const s = window.__cap.state(); if (s.state === 'victory' || s.state === 'gameover') break; window.__cap.skip(0.5); } });
@@ -342,7 +351,7 @@ if (st.state !== 'gameover' && st.state !== 'victory') {
     if (st.state === 'victory') await cap('Quelques pages plus tard…', 3);
   }
 }
-// l'écran de fin compte les slaloms réussis
+// l'écran de fin compte les parties de chifoumi gagnées
 if (st.state === 'victory' || st.state === 'gameover') await grab(6.5);
 else await grab(1);
 // retour à l'écran titre

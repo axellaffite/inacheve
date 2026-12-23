@@ -272,6 +272,8 @@ window.__cap = {
     solo: G.solo ? (G.solo.end ? 9 : G.solo.phase === 'attente' ? 0 : 1) : -1, soloProg: G.solo ? G.solo.prog : 0, solos: G.solos || 0, soloKills: G.soloKills || 0, rosesKills: G.rosesKills || 0,
     frt: G.frt ? FRT_PHASES.indexOf(G.frt.phase) : -1, frtRound: G.frt ? G.frt.round : 0, frtFound: G.frt ? G.frt.found : 0, frtMiss: G.frt ? G.frt.miss : 0, frtTeam: G.frt ? G.frt.team.length : 0,
     frts: G.frts || 0, frtKills: G.frtKills || 0, frtTotal: G.frtFound || 0, furetRun: G.frtRun ? 1 : 0,
+    chf: G.chf ? CHF_PHASES.indexOf(G.chf.phase) : -1, chfMine: G.chf ? G.chf.mine : 0, chfHers: G.chf ? G.chf.hers : 0, chfThrows: G.chf ? G.chf.throws : 0,
+    chfs: G.chfs || 0, chfKills: G.chfKills || 0, chfPoints: G.chfPoints || 0, chfFly: G.chfFly ? 1 : 0,
     noir: !!G.sceneNoir, scAppels: G.scAppels || 0, scFoulards: G.scFoulards || 0,
     slalom: G.slalom ? (G.slalom.end ? 9 : G.slalom.phase === 'attente' ? 0 : 1) : -1, slalomNext: G.slalom ? G.slalom.next : 0, slaloms: G.slaloms || 0, portes: G.portes || 0, honneur: G.honneur > 0 ? 1 : 0, honneurKills: G.honneurKills || 0, paletsTires: G.paletsTires || 0, patAppels: G.patAppels || 0, glaceNeuve: G.patGlace ? G.patGlace.length : 0 }; },
   bestiaire(page) { openBestiaire(page); },
@@ -456,6 +458,10 @@ window.__cap = {
   furet(near, misses) { if (G.state === 'play' || G.state === 'levelup') { if (G.frt) frtRelease(G.frt, 0); G.frt = null; startFrt(near || 300, misses); } },
   // montage : le prochain furet ne commence pas tout seul pendant la séquence filmée
   sansfuret(s) { G.nextFrt = G.t + (s || 999); },
+  // montage : un terrain de chifoumi se dessine tout de suite (near : distance ; misses : les coups que le pilote rate exprès ; perso : la manie de la rature)
+  chifoumi(near, misses, perso) { if (G.state === 'play' || G.state === 'levelup') { if (G.chf) chfRelease(G.chf, 0); G.chf = null; startChf(near || 300, misses, perso); } },
+  // montage : le prochain chifoumi ne commence pas tout seul pendant la séquence filmée
+  sanschifoumi(s) { G.nextChf = G.t + (s || 999); },
   // montage : le prochain jeu de l'oie ne s'imprime pas tout seul pendant la séquence filmée
   sansoie(s) { if (!G.oie) G.nextOie = G.t + (s || 999); },
   // montage : le prochain coloriage magique ne s'imprime pas tout seul pendant la séquence filmée

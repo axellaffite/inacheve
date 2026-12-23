@@ -37,7 +37,7 @@ const frtWrap = a => { while (a > Math.PI) a -= TAU; while (a < -Math.PI) a += T
 const frtMod = a => ((a % TAU) + TAU) % TAU;
 const frtPlaying = () => !!G.frt && G.frt.phase !== 'pose' && G.frt.phase !== 'fin';
 function frtOthers() {
-  return (G.colo && !G.colo.end) || (G.cerf && G.cerf.phase !== 'pose') || (G.scoub && G.scoub.phase === 'tresse') || (G.coc && G.coc.phase !== 'pose') || (G.cache && G.cache.phase !== 'fin') || (G.bil && G.bil.phase !== 'fin') || jacPlaying() || tacPlaying() || chzPlaying() || chpPlaying();
+  return (G.colo && !G.colo.end) || (G.cerf && G.cerf.phase !== 'pose') || (G.scoub && G.scoub.phase === 'tresse') || (G.coc && G.coc.phase !== 'pose') || (G.cache && G.cache.phase !== 'fin') || (G.bil && G.bil.phase !== 'fin') || jacPlaying() || tacPlaying() || chzPlaying() || chpPlaying() || chfPlaying();
 }
 const frtBusy = () => G.boss || frtOthers();
 // les ratures de la ronde ne mordent pas, rien ne leur fait mal, et la plume ne les vise pas
@@ -132,7 +132,7 @@ function stepFrt(dt) {
 // on se met au milieu : jusqu'à six ratures prennent la laine et font la ronde (s'il en manque, d'autres accourent)
 function frtJoin(S) {
   const R2 = FRT.callR * FRT.callR;
-  const list = G.enemies.filter(e => !e.dead && !e.isBoss && !e.ghost && !ERRANTES.has(e.type) && !(e.pin > 0) && !(e.fall > 0) && !e.chpTeam && !e.chzTeam && !e.tacTeam && (e.x - S.cx) ** 2 + (e.y - S.cy) ** 2 < R2)
+  const list = G.enemies.filter(e => !e.dead && !e.isBoss && !e.ghost && !ERRANTES.has(e.type) && !(e.pin > 0) && !(e.fall > 0) && !e.chpTeam && !e.chzTeam && !e.tacTeam && !e.chfTeam && (e.x - S.cx) ** 2 + (e.y - S.cy) ** 2 < R2)
     .sort((a, b) => ((a.x - S.cx) ** 2 + (a.y - S.cy) ** 2) - ((b.x - S.cx) ** 2 + (b.y - S.cy) ** 2)).slice(0, FRT.n);
   for (let k = 0; list.length < FRT.minTeam && k < FRT.n; k++) {
     let type = CH().pick(G.t, rand());

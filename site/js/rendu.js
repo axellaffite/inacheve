@@ -289,6 +289,7 @@ function drawWorld() {
   drawChzGround();   // les chaises musicales : le tourne-disque, ses chaises et son bras
   drawChpGround();   // le chat perché : les empreintes, le terrain à la craie, les perchoirs et le fil de la pelote
   drawFrtGround();   // le furet : le rond de la ronde et la boucle de laine rouge
+  drawChfGround();   // pierre, feuille, ciseaux : le terrain à la craie et ses trois cases
   drawTacGround();   // le tir à la corde : les traits de craie, la corde et son ruban rouge
   // cercles de flammes (POINT DE FEU)
   if (G.fires) for (const f of G.fires) {
@@ -448,6 +449,7 @@ function drawWorld() {
   drawChz();   // les chaises musicales : les chapeaux de fête, les notes, le « STOP ! » et le disque-frisbee
   drawChp();   // le chat perché : les oreilles, les perchées qui comptent, la pelote de laine
   drawFrt();   // le furet : les poings de la ronde, l'anneau qui court, les paroles et le petit furet
+  drawChf();   // pierre, feuille, ciseaux : la main qui hésite, « chi-fou-mi ! », le score et le coup gagnant qui s'envole
   drawTac();   // le tir à la corde : le rond du « hisse », la jauge du ruban, les étoiles des ratures tombées
   for (const pt of G.points) {
     if (pt.done) { const k = (pt.t - pt.fall) / 0.6; ctx.strokeStyle = 'rgba(18,39,95,' + (1 - k) + ')'; ctx.lineWidth = 6 * (1 - k) + 1; ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r * ease(k), 0, TAU); ctx.stroke(); continue; }
@@ -717,6 +719,7 @@ function endTally() {
   if (G.chzs) parts.push(['chaises musicales gagnées', G.chzs]);
   if (G.chps) parts.push(['chats perchés gagnés', G.chps]);
   if (G.frts) parts.push(['parties de furet gagnées', G.frts]);
+  if (G.chfs) parts.push(['parties de chifoumi gagnées', G.chfs]);
   if (parts.length > 4) parts.splice(1, parts.length - 4);   // la copie ne déborde plus : les dictées et les trois derniers exploits
   return parts.length > 1 ? [parts.map(q => q[0]).join(' · '), parts.map(q => q[1]).join(' · ')] : ['dictées réussies', G.dictees];
 }
@@ -799,6 +802,7 @@ function render() {
     drawChzArrow();
     drawChpArrow();
     drawFrtArrow();
+    drawChfArrow();
     drawHaArrow();
     drawRgArrow();
     drawDactyArrow();
